@@ -1,0 +1,32 @@
+/* Стилови за играта „Крстозбор“ */
+.kr-root { max-width: 980px; margin: 0 auto; }
+.kr-now { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: var(--accent, #fff1e6); font-weight: 600; min-height: 1.4em; }
+.kr-gridwrap { overflow: auto; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; }
+.kr-grid { display: grid; gap: 2px; width: max-content; margin: 0 auto; }
+.kr-cell { position: relative; width: var(--cs, 34px); height: var(--cs, 34px); }
+.kr-block { background: transparent; }
+.kr-cell input {
+  width: 100%; height: 100%; padding: 0; text-align: center; border: 2px solid #cdbfb4; border-radius: 6px;
+  background: var(--card, #fff); color: var(--text, #2a1f2d); font-weight: 700; font-size: calc(var(--cs, 34px) * .52); font-family: inherit; line-height: 1; text-transform: uppercase;
+  caret-color: transparent; cursor: pointer; box-sizing: border-box;
+}
+.kr-cell input:focus { outline: none; }
+.kr-cell.kr-word input { background: #ffe9d8; border-color: #f0a878; }
+.kr-cell.kr-active input { background: #ffd2b0; border-color: var(--primary, #c2410c); box-shadow: 0 0 0 2px rgba(194, 65, 12, .25); }
+.kr-cell.kr-ok input { background: var(--good-bg, #e3f6ea); border-color: var(--good, #2e9e5b); }
+.kr-cell.kr-bad input { background: var(--bad-bg, #fde8e8); border-color: var(--bad, #d64545); }
+.kr-cell.kr-rev input { color: #1d6fb0; border-color: #8cbfe6; background: #eaf4fc; }
+.kr-num { position: absolute; top: 1px; left: 3px; font-size: calc(var(--cs, 34px) * .27); line-height: 1; color: var(--muted, #6b5b6e); pointer-events: none; z-index: 1; font-weight: 600; }
+.kr-status { text-align: center; color: var(--muted, #6b5b6e); font-size: .9rem; margin: 6px 0; }
+.kr-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+.kr-msg { text-align: center; font-weight: 700; min-height: 1.4em; margin-bottom: 10px; }
+.kr-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
+.kr-col h4 { margin: 0 0 6px; }
+.kr-list { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow: auto; }
+.kr-clue { padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: .92rem; line-height: 1.3; }
+.kr-clue:hover, .kr-clue:focus { background: #fff1e6; outline: none; }
+.kr-clue.on { background: #ffd2b0; }
+@media (max-width: 680px) {
+  .kr-lists { grid-template-columns: 1fr; }
+  .kr-list { max-height: 220px; }
+}

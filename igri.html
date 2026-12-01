@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="imenuvanje.css">
   <link rel="stylesheet" href="bezbednost.css">
   <link rel="stylesheet" href="ezero.css">
+  <link rel="stylesheet" href="krstozbor.css">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#2d1b4e">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -54,6 +55,7 @@
         <button class="tab" role="tab" id="tab-besilka" data-tab="besilka" aria-selected="false" aria-controls="panel-besilka" type="button">✏️ Бесилка</button>
         <button class="tab" role="tab" id="tab-bezbednost" data-tab="bezbednost" aria-selected="false" aria-controls="panel-bezbednost" type="button">🦺 Безбедност</button>
         <button class="tab" role="tab" id="tab-ezero" data-tab="ezero" aria-selected="false" aria-controls="panel-ezero" type="button">🌊 Езеро</button>
+        <button class="tab" role="tab" id="tab-krstozbor" data-tab="krstozbor" aria-selected="false" aria-controls="panel-krstozbor" type="button">🧩 Крстозбор</button>
       </div>
 
       <div class="tab-panel" id="panel-anagram" role="tabpanel">
@@ -140,6 +142,11 @@
         <p class="section-sub">Задача: за 10 години спаси го животот во езерото од кисел дожд и затоплување. Секоја година купи мерки со поените (вар, филтри, сончева енергија, дрвја), па кликни „Следна година“. Види дали pH и температурата на водата одговараат на секој вид (зелено = добро).</p>
         <div class="quiz ez-wrap" id="ez-root"></div>
       </div>
+      <div class="tab-panel" id="panel-krstozbor" role="tabpanel" hidden>
+        <h3 class="game-title">Крстозбор</h3>
+        <p class="section-sub">Решавај го крстозборот од цела хемија. Кликни на ќелија (повторен клик ја менува насоката) или на индиција, па пишувај. Секоја нова табла е различна.</p>
+        <div class="quiz kr-root" id="kr-root"></div>
+      </div>
     </section>
 
   </main>
@@ -160,6 +167,8 @@
   <script src="imenuvanje.js"></script>
   <script src="bezbednost.js"></script>
   <script src="ezero.js"></script>
+  <script src="krstozbor-data.js"></script>
+  <script src="krstozbor.js"></script>
   <script>
     // Табови за игрите: се гледа една по една
     (function () {

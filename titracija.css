@@ -43,3 +43,14 @@
 .ti-bulb.sq { transform: scale(1.1, .78); }
 .ti-dropper.in { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ti-dropper { transition: none; } }
+
+/* Теорија и дополнителни вежби */
+.in-theory { margin: 0 0 12px; border: 2px solid #eadfd6; border-radius: 12px; background: #fff; padding: 2px 14px; }
+.in-theory > summary { cursor: pointer; font-weight: 800; padding: 10px 0; }
+.in-theory-b { padding-bottom: 8px; }
+.in-theory-b h5 { margin: 14px 0 4px; font-size: 1rem; }
+.in-theory-b p, .in-theory-b li { margin: 4px 0; line-height: 1.5; }
+.in-theory-b ul { margin: 4px 0; padding-left: 20px; }
+.ti-h5 { margin: 14px 0 4px; font-size: 1rem; }
+.ti-modes { margin-top: 8px; }
+.ti-modes .btn { padding: 6px 12px; }

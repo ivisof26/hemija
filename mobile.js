@@ -1,7 +1,7 @@
 // Долна навигација за телефони (се гради од една листа, па е иста на сите страници)
 (function () {
   var items = [
-    ["index.html", "🏠", "Почетна"], ["teme.html", "📚", "Теми"], ["kvizovi.html", "❓", "Квизови"],
+    ["index.html", "🏠", "Почетна"], ["temi.html", "📚", "Теми"], ["kvizovi.html", "❓", "Квизови"],
     ["igri.html", "🎮", "Игри"], ["testovi.html", "📝", "Тестови"], ["alatki.html", "🧮", "Алатки"]
   ];
   var file = (location.pathname.split("/").pop() || "index.html");

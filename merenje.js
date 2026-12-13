@@ -29,7 +29,7 @@
 
   /* ---------- Задачи (генератори) ---------- */
   const TOPICS = [
-    { id: "razl", label: "Мерење по разлика", vezba: "Вежба 1–2", test: "прашање 5",
+    { id: "razl", label: "Мерење по разлика", vezba: "Вежба 1–2",
       gen() {
         const m2 = rnd(10, 20, 4), m = rnd(0.8, 2.6, 4), m1 = Math.round((m2 + m) * 1e4) / 1e4, md = Math.round((m1 - m2) * 1e4) / 1e4;
         return {
@@ -41,7 +41,7 @@
           sol: [`m = m₁ − m₂ = ${fmt(m1, 4)} g − ${fmt(m2, 4)} g = ${fmt(md, 4)} g`, `Вагата дава 4 децимали (± 0,0001 g), па ${fmt(md, 4)} g има ${sig(fmt(md, 4))} значајни цифри.`] };
       } },
 
-    { id: "std", label: "Маса за стандарден раствор", vezba: "Вежба 2", test: "прашање 4",
+    { id: "std", label: "Маса за стандарден раствор", vezba: "Вежба 2",
       gen() {
         const S = pick([{ n: "Na₂CO₃", M: 105.99 }, { n: "KHP (KHC₈H₄O₄)", M: 204.22 }, { n: "NaCl", M: 58.44 }]);
         const V = pick([100, 250, 500]), c = pick([0.02, 0.05, 0.1]);
@@ -55,7 +55,7 @@
           sol: [`n = c · V = ${fmt(c, 3)} mol/L · ${fmt(V / 1000, 3)} L = ${fmt(n, 5)} mol`, `m = n · M = ${fmt(n, 5)} mol · ${fmt(S.M, 2)} g/mol = ${fmt(m, 4)} g`] };
       } },
 
-    { id: "tocna", label: "Точна концентрација на стандарден раствор", vezba: "Вежба 2", test: "прашања 4–5",
+    { id: "tocna", label: "Точна концентрација на стандарден раствор", vezba: "Вежба 2",
       gen() {
         const M = 105.99, V = pick([250, 500]), c0 = pick([0.05, 0.1]), m0 = c0 * V / 1000 * M;
         const m2 = rnd(12, 18, 4), md = Math.round((m0 * (1 + rnd(-0.04, 0.04, 3))) * 1e4) / 1e4, m1 = Math.round((m2 + md) * 1e4) / 1e4, mm = Math.round((m1 - m2) * 1e4) / 1e4;
@@ -69,7 +69,7 @@
           sol: [`m = ${fmt(m1, 4)} g − ${fmt(m2, 4)} g = ${fmt(mm, 4)} g`, `c = m / (M · V) = ${fmt(mm, 4)} g / (${fmt(M, 2)} g/mol · ${fmt(V / 1000, 3)} L) = ${fmt(c, 5)} mol/L`, `Резултатот се дава со онолку значајни цифри колку што има масата (${sig(fmt(mm, 4))}).`] };
       } },
 
-    { id: "razr", label: "Разредување на концентрирана киселина", vezba: "Вежба 3", test: "прашања 6–7",
+    { id: "razr", label: "Разредување на концентрирана киселина", vezba: "Вежба 3",
       gen() {
         const A = pick([{ n: "HCl", M: 36.46, w: 0.37, r: 1.19 }, { n: "HNO₃", M: 63.01, w: 0.65, r: 1.40 }, { n: "H₂SO₄", M: 98.08, w: 0.96, r: 1.84 }]);
         const V = pick([250, 500, 1000]), c = pick([0.1, 0.2, 0.5]);
@@ -84,7 +84,7 @@
           sol: [`m(${A.n}) = c · V · M = ${fmt(c, 2)} mol/L · ${fmt(V / 1000, 3)} L · ${fmt(A.M, 2)} g/mol = ${fmt(m, 3)} g`, `m(раствор) = m / w = ${fmt(m, 3)} g / ${fmt(A.w, 2)} = ${fmt(mr, 3)} g`, `V = m(раствор) / ρ = ${fmt(mr, 3)} g / ${fmt(A.r, 2)} g/mL = ${fmt(Vk, 2)} mL`] };
       } },
 
-    { id: "stdhcl", label: "Стандардизација на HCl со Na₂CO₃", vezba: "Вежба 3", test: "прашање 9",
+    { id: "stdhcl", label: "Стандардизација на HCl со Na₂CO₃", vezba: "Вежба 3",
       gen() {
         const cs = pick([0.0400, 0.0500]), Vp = pick([20, 25]), ct = rnd(0.092, 0.108, 4), Vt = Math.round(2 * cs * Vp / ct * 100) / 100;
         const n1 = cs * Vp, n2 = 2 * n1, c = n2 / Vt;
@@ -98,7 +98,7 @@
           sol: [`n(Na₂CO₃) = c · V = ${fmt(cs, 4)} mol/L · ${fmt((Vp) / 1000, 5)} L = ${fmt((n1) / 1000, 6)} mol = ${fmt(n1, 3)} mmol`, `n(HCl) = 2 · n(Na₂CO₃) = 2 · ${fmt(n1, 3)} mmol = ${fmt(n2, 3)} mmol = ${fmt(n2 / 1000, 6)} mol`, `c(HCl) = n / V = ${fmt(n2 / 1000, 6)} mol / ${fmt(Vt / 1000, 5)} L = ${fmt(c, 4)} mol/L`] };
       } },
 
-    { id: "naoh", label: "Маса на NaOH во проба", vezba: "Вежба 4", test: "прашање 12",
+    { id: "naoh", label: "Маса на NaOH во проба", vezba: "Вежба 4",
       gen() {
         const ct = pick([0.1000, 0.0500]), Vt = rnd(14, 24, 2), M = 40.00, Va = 20, Vf = pick([100, 250]);
         const n = ct * Vt, m20 = n * M / 1000, mf = m20 * Vf / Va;
@@ -112,7 +112,7 @@
           sol: [`n(NaOH) = c · V = ${fmt(ct, 4)} mol/L · ${fmt((Vt) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 3)} mmol`, `m(пипетирана проба) = n · M = ${fmt((n) / 1000, 6)} mol · ${fmt(M, 2)} g/mol = ${fmt(m20, 4)} g = ${fmt(m20 * 1000, 1)} mg`, `m(колба) = ${fmt(m20, 4)} g · (${Vf} mL / ${fmt(Va, 2)} mL) = ${fmt(mf, 4)} g`] };
       } },
 
-    { id: "karb", label: "Карбонатна тврдина: °dH и °F", vezba: "Вежба 5", test: "прашања 13–15",
+    { id: "karb", label: "Карбонатна тврдина: °dH и °F", vezba: "Вежба 5",
       gen() {
         const c = pick([0.0500, 0.1000]), D = rnd(3, 14, 1);
         const V = Math.round(D * 2 / (c * 56.08) * 100) / 100;   // D = 1/2 · c · V · M(CaO)
@@ -129,7 +129,7 @@
           sol: [`n(HCl) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 3)} mmol`, useF ? `m(CaCO₃) = ½ · n · M = ½ · ${fmt((n) / 1000, 6)} mol · 100,09 g/mol = ${fmt((mCaCO3) / 1000, 5)} g = ${fmt(mCaCO3, 2)} mg во 100 mL` : `m(CaO) = ½ · n · M = ½ · ${fmt((n) / 1000, 6)} mol · 56,08 g/mol = ${fmt((mCaO) / 1000, 5)} g = ${fmt(mCaO, 2)} mg во 100 mL`, useF ? `1 °F = 1 mg CaCO₃ / 100 mL, па тврдината е ${fmt(F, 1)} °F` : `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(dH, 1)} °dH`, `Врска: 1 °dH ≈ 1,78 °F`] };
       } },
 
-    { id: "vkupna", label: "Вкупна тврдина со EDTA", vezba: "Вежба 6", test: "прашање 18",
+    { id: "vkupna", label: "Вкупна тврдина со EDTA", vezba: "Вежба 6",
       gen() {
         const c = pick([0.0100, 0.0200]), D = rnd(5, 18, 1), V = Math.round(D / (c * 56.08) * 100) / 100;
         const n = c * V, m = n * 56.08;
@@ -143,7 +143,7 @@
           sol: [`n = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `m(CaO) = n · M = ${fmt((n) / 1000, 6)} mol · 56,08 g/mol = ${fmt((m) / 1000, 5)} g = ${fmt(m, 2)} mg во 100 mL`, `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(m, 1)} °dH`] };
       } },
 
-    { id: "camg", label: "Ca²⁺ и Mg²⁺ во смеса (V₁ и V₂)", vezba: "Вежба 7", test: "прашање 19",
+    { id: "camg", label: "Ca²⁺ и Mg²⁺ во смеса (V₁ и V₂)", vezba: "Вежба 7",
       gen() {
         const c = 0.0100, V2 = rnd(8, 16, 1), VMg = rnd(3, 9, 1), V1 = Math.round((V2 + VMg) * 10) / 10;
         const mCa = c * V2 * 40.08, mMg = c * (V1 - V2) * 24.31;
@@ -157,7 +157,7 @@
           sol: [`V(Mg) = V₁ − V₂ = ${fmt(V1, 1)} mL − ${fmt(V2, 1)} mL = ${fmt(V1 - V2, 1)} mL`, `n(Ca²⁺) = c · V₂ = ${fmt(c, 4)} mol/L · ${fmt(V2 / 1000, 5)} L = ${fmt(c * V2 / 1000, 6)} mol`, `m(Ca²⁺) = n · M = ${fmt(c * V2 / 1000, 6)} mol · 40,08 g/mol = ${fmt(mCa / 1000, 5)} g = ${fmt(mCa, 2)} mg`, `n(Mg²⁺) = c · (V₁ − V₂) = ${fmt(c, 4)} mol/L · ${fmt((V1 - V2) / 1000, 5)} L = ${fmt(c * (V1 - V2) / 1000, 6)} mol`, `m(Mg²⁺) = n · M = ${fmt(c * (V1 - V2) / 1000, 6)} mol · 24,31 g/mol = ${fmt(mMg / 1000, 5)} g = ${fmt(mMg, 2)} mg`] };
       } },
 
-    { id: "cu", label: "Бакар со EDTA", vezba: "Вежба 8", test: "прашање 20",
+    { id: "cu", label: "Бакар со EDTA", vezba: "Вежба 8",
       gen() {
         const c = pick([0.0100, 0.0200]), V = rnd(8, 20, 2), n = c * V, m20 = n * 63.55, mf = m20 * 5;
         return {
@@ -170,7 +170,7 @@
           sol: [`n(Cu²⁺) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `m(20 mL) = n · M = ${fmt((n) / 1000, 6)} mol · 63,55 g/mol = ${fmt((m20) / 1000, 5)} g = ${fmt(m20, 2)} mg`, `m(100 mL) = ${fmt(m20, 2)} mg · (100 mL / 20 mL) = ${fmt(mf, 1)} mg`] };
       } },
 
-    { id: "mn", label: "Манган со KMnO₄ (метод со ZnO)", vezba: "Вежба 9", test: "прашање 22",
+    { id: "mn", label: "Манган со KMnO₄ (метод со ZnO)", vezba: "Вежба 9",
       gen() {
         const c = pick([0.0200, 0.0250, 0.0100]), V = rnd(15, 28, 2), n = c * V, nMn = 1.5 * n, m = nMn * 54.94;
         return {
@@ -183,7 +183,7 @@
           sol: [`n(KMnO₄) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `n(Mn) = 3/2 · n(KMnO₄) = 3/2 · ${fmt(n / 1000, 6)} mol = ${fmt(nMn / 1000, 6)} mol = ${fmt(nMn, 4)} mmol`, `m(Mn) = n · M = ${fmt((nMn) / 1000, 6)} mol · 54,94 g/mol = ${fmt((m) / 1000, 5)} g = ${fmt(m, 2)} mg`] };
       } },
 
-    { id: "hlor", label: "Хлориди по Mohr: волумен на вода", vezba: "Вежба 10", test: "прашање 23–24",
+    { id: "hlor", label: "Хлориди по Mohr: волумен на вода", vezba: "Вежба 10",
       gen() {
         const c = 0.0100;
         let g, V, n, m, Vw;
@@ -198,7 +198,7 @@
           sol: [`n(Cl⁻) = n(AgNO₃) = c · V = ${fmt(c, 4)} mol/L · ${fmt(V / 1000, 5)} L = ${fmt(n / 1000, 6)} mol = ${fmt(n, 3)} mmol`, `m(Cl⁻) = n · M = ${fmt(n / 1000, 6)} mol · 35,45 g/mol = ${fmt(m / 1000, 5)} g = ${fmt(m, 2)} mg`, `V(вода) = m / γ = ${fmt(m, 2)} mg / ${g} mg/L = ${fmt(Vw / 1000, 4)} L = ${fmt(Vw, 1)} mL`] };
       } },
 
-    { id: "sredna", label: "Средна вредност од титрации", vezba: "Секоја вежба", test: "резервно прашање R5",
+    { id: "sredna", label: "Средна вредност од титрации", vezba: "Секоја вежба",
       gen() {
         const base = rnd(15, 25, 2), a = base, b = Math.round((base + pick([-0.05, 0.05, 0.1, -0.1])) * 100) / 100, c = Math.round((base + pick([-0.05, 0.05, 0.1])) * 100) / 100;
         const out = Math.random() < 0.5, d = Math.round((base + pick([0.8, -0.8, 1.2])) * 100) / 100;
@@ -242,8 +242,6 @@
   function render() {
     card.innerHTML = "";
     card.appendChild(el("h4", "", cur.label));
-    const tag = el("p", "at-note mer-tag"); tag.innerHTML = `📝 Поврзано со тестот: <b>${cur.vezba}</b>, ${cur.test} (форми А и Б).`;
-    card.appendChild(tag);
     const p = el("p", ""); p.innerHTML = task.text; card.appendChild(p);
     const f = el("div", "in-eq mer-f"); f.textContent = task.formula; card.appendChild(f);
     const fields = el("div", "in-fields");

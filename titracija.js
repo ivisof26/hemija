@@ -565,7 +565,7 @@
           fields: [{ label: "c(C₂O₄²⁻), mol/L", exp: c, dec: 4, tit: true }, { label: "w(Na₂C₂O₄) во примерокот, %", exp: w, dec: 1 }],
           sol: [`c = 2,5 · ${fmt(S.ct, 4)} · ${fmt(V, 2)} / ${fmt(VA, 2)} = ${fmt(c, 4)} mol/L`, `w = ${fmt(c, 4)} · ${fmt(i.Vf, 3)} L · ${fmt(i.M, 2)} g/mol / ${fmt(i.m, 4)} g = ${fmt(w, 1)} %`] }; },
       intro: S => `<b>${fmt(S.info.m, 4)} g</b> технички Na₂C₂O₄ (M = ${fmt(S.info.M, 2)} g/mol) е растворен и разреден до <b>${fmt(S.info.Vf * 1000, 1)} mL</b>. Во ерленмаер има <b>${fmt(VA, 2)} mL</b> од тој раствор, закиселен со H₂SO₄ и загреан. Титрирај со <b>${S.sys.titrant}</b>, c = <b>${fmt(S.sys.ct, 4)} mol/L</b>. ${S.sys.data}` },
-    { id: "h2o2", grp: "Редокс", label: "H₂O₂ (аптечен) со KMnO₄", sym: "H₂O₂", sample: "разредена водородна пероксид (H₂O₂), закиселена со H₂SO₄", titrant: "калиум перманганат (KMnO₄)", tshort: "KMnO₄",
+    { id: "h2o2", grp: "Редокс", label: "H₂O₂ со KMnO₄", sym: "H₂O₂", sample: "разредена водородна пероксид (H₂O₂), закиселена со H₂SO₄", titrant: "калиум перманганат (KMnO₄)", tshort: "KMnO₄",
       ct: 0.02, ctDec: 4, nu: 2.5, crange: [0.03, 0.04], dir: 1, sig: SG.e, mk: ct => mnGen(0.68, 2, 2.5, ct),
       gen: () => { const ca = rnd(0.03, 0.04, 5); return { ca, info: { fac: 25 } }; },
       inds: [
@@ -579,9 +579,9 @@
       qa: [["Зошто H₂O₂ може да се титрира со KMnO₄ без индикатор?", "MnO₄⁻ е интензивно виолетов, а Mn²⁺ е речиси безбоен, па првата вишок капка го обојува растворот (самоиндикатор)."]],
       calc: (S, V) => { const c = 2.5 * S.ct * V / VA, g = c * S.info.fac * 34.01;
         return { hint: "n(H₂O₂) = 2,5 · n(MnO₄⁻), па c(H₂O₂) = 2,5 · c(KMnO₄) · V / V(аликвот). Примерокот е разреден 25 пати.",
-          fields: [{ label: "c(H₂O₂) во разредениот раствор, mol/L", exp: c, dec: 4, tit: true }, { label: "γ(H₂O₂) во аптечниот раствор, g/L", exp: g, dec: 1 }],
+          fields: [{ label: "c(H₂O₂) во разредениот раствор, mol/L", exp: c, dec: 4, tit: true }, { label: "γ(H₂O₂) во растворот, g/L", exp: g, dec: 1 }],
           sol: [`c = 2,5 · ${fmt(S.ct, 4)} · ${fmt(V, 2)} / ${fmt(VA, 2)} = ${fmt(c, 4)} mol/L`, `γ = ${fmt(c, 4)} · 25 · 34,01 = ${fmt(g, 1)} g/L`] }; },
-      intro: S => `<b>10,00 mL</b> аптечен раствор на H₂O₂ е разреден до <b>250,0 mL</b>. Во ерленмаер има <b>${fmt(VA, 2)} mL</b> од тој раствор, закиселен со H₂SO₄. Титрирај со <b>${S.sys.titrant}</b>, c = <b>${fmt(S.sys.ct, 4)} mol/L</b>. ${S.sys.data}` },
+      intro: S => `<b>10,00 mL</b> раствор на H₂O₂ е разреден до <b>250,0 mL</b>. Во ерленмаер има <b>${fmt(VA, 2)} mL</b> од тој раствор, закиселен со H₂SO₄. Титрирај со <b>${S.sys.titrant}</b>, c = <b>${fmt(S.sys.ct, 4)} mol/L</b>. ${S.sys.data}` },
 
     // ===== Повратна титрација =====
     { id: "caco3", grp: "Киселинско-базни", label: "CaCO₃ повратно: вишок HCl со NaOH", sym: "HCl (вишок)", sample: "раствор со вишок хлороводородна киселина (HCl)", titrant: "натриум хидроксид (NaOH)", tshort: "NaOH",

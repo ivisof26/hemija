@@ -41,7 +41,7 @@
     <section class="page-head">
       <div class="container">
         <h1>Вежби и алатки</h1>
-        <p>Алатки и симулации за вежбање: периоден систем, калкулатор, pH, квалитативна анализа, титрации, хроматографија, масени спектри, симетрија на молекули и инструментални методи.</p>
+        <p>Алатки и симулации за вежбање: периоден систем, калкулатор, pH, квалитативна анализа, мерење и раствори, титрации, хроматографија, масени спектри, симетрија на молекули и инструментални методи.</p>
         </div>
     </section>
 
@@ -52,6 +52,7 @@
         <button class="at-tab" role="tab" id="at-tab-ph" data-tab="ph" aria-selected="false" aria-controls="at-panel-ph" type="button">💧 pH</button>
         <button class="at-tab" role="tab" id="at-tab-ep" data-tab="ep" aria-selected="false" aria-controls="at-panel-ep" type="button">🧪 Квалитативна анализа на катјони</button>
         <button class="at-tab" role="tab" id="at-tab-an" data-tab="an" aria-selected="false" aria-controls="at-panel-an" type="button">🧫 Квалитативна анализа на анјони</button>
+        <button class="at-tab" role="tab" id="at-tab-mer" data-tab="mer" aria-selected="false" aria-controls="at-panel-mer" type="button">⚖️ Мерење и раствори</button>
         <button class="at-tab" role="tab" id="at-tab-tit" data-tab="tit" aria-selected="false" aria-controls="at-panel-tit" type="button">🥼 Титрации</button>
         <button class="at-tab" role="tab" id="at-tab-chr" data-tab="chr" aria-selected="false" aria-controls="at-panel-chr" type="button">🧫 Хроматографија</button>
         <button class="at-tab" role="tab" id="at-tab-ms" data-tab="ms" aria-selected="false" aria-controls="at-panel-ms" type="button">🔎 Масени спектри</button>
@@ -224,10 +225,16 @@
         <p class="at-note">Реакциите се од „Квалитативна аналитичка хемија. Практикум“, поглавје 3: Анализа на анјони. ★ = реакција за идентификација. Равенките се јонски. Групите се според Бунзен (врз основа на однесувањето кон Ag⁺ и Ba²⁺). Во режимот „Непознат раствор“ ★ и равенките не се гледаат додека не го дадеш одговорот.</p>
       </div>
 
+      <!-- МЕРЕЊЕ И РАСТВОРИ -->
+      <div class="at-panel" id="at-panel-mer" role="tabpanel" hidden>
+        <div id="mer-root"></div>
+        <p class="at-note">Задачите се со случајни бројки. Единиците се дел од одговорот. Моларните маси: M(Na₂CO₃) = 105,99; M(HCl) = 36,46; M(NaOH) = 40,00; M(CaO) = 56,08; M(CaCO₃) = 100,09; M(Cl) = 35,45; M(Mn) = 54,94; M(Cu) = 63,55 g/mol.</p>
+      </div>
+
       <!-- ТИТРАЦИИ СО ИНДИКАТОР -->
       <div class="at-panel" id="at-panel-tit" role="tabpanel" hidden>
         <div id="tit-root"></div>
-        <p class="at-note">Симулацијата користи теоретски пресметани криви на титрација: киселинско-базни (силни и слаби киселини и бази, Na₂CO₃, H₃PO₄, стандардизација на NaOH, повратна титрација на CaCO₃), комплексометриски (EDTA, тврдина на вода), таложни (Mohr, Volhard, Fajans) и редокс (KMnO₄, K₂Cr₂O₇, јодометрија). Концентрацијата на непознатиот раствор е случајна во секоја задача. Потенцијалите се формални, а кривите се идеализирани.</p>
+        <p class="at-note">Симулацијата користи теоретски пресметани криви на титрација: киселинско-базни (силни и слаби киселини и бази, Na₂CO₃, H₃PO₄, стандардизација на NaOH и HCl, карбонатна тврдина, повратна титрација на CaCO₃; кај Na₂CO₃ и карбонатната тврдина има и „🔥 решо“: загревање до вриење за да се истера CO₂ и да се врати бојата), комплексометриски (EDTA, тврдина на вода, Ca²⁺ и Mg²⁺ во смеса, бакар), таложни (Mohr, Volhard, Fajans) и редокс (KMnO₄, Mn²⁺ со ZnO, K₂Cr₂O₇, јодометрија). Концентрацијата на непознатиот раствор е случајна во секоја задача. Потенцијалите се формални, а кривите се идеализирани.</p>
       </div>
 
       <!-- ХРОМАТОГРАФИЈА: ТСХ, колонска, GC -->
@@ -271,6 +278,7 @@
   <script src="epruveta.js"></script>
   <script src="model.js"></script>
   <script src="instrumentalna.js"></script>
+  <script src="merenje.js"></script>
   <script src="titracija.js"></script>
   <script src="hromatografija.js"></script>
   <script src="hr-tlc.js"></script>

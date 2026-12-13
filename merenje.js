@@ -95,7 +95,7 @@
             { label: "Количество Na₂CO₃ во пробата", kind: "n", unit: "mmol", exp: n1, dec: 3, tol: 0.005 },
             { label: "Количество HCl", kind: "n", unit: "mmol", exp: n2, dec: 3, tol: 0.005 },
             { label: "Концентрација c(HCl)", kind: "c", unit: "mol/L", exp: c, dec: 4, tol: 0.005 }],
-          sol: [`n(Na₂CO₃) = c · V = ${fmt(cs, 4)} mol/L · ${fmt(Vp, 2)} mL = ${fmt(n1, 3)} mmol`, `n(HCl) = 2 · ${fmt(n1, 3)} mmol = ${fmt(n2, 3)} mmol`, `c(HCl) = ${fmt(n2, 3)} mmol / ${fmt(Vt, 2)} mL = ${fmt(c, 4)} mol/L`] };
+          sol: [`n(Na₂CO₃) = c · V = ${fmt(cs, 4)} mol/L · ${fmt((Vp) / 1000, 5)} L = ${fmt((n1) / 1000, 6)} mol = ${fmt(n1, 3)} mmol`, `n(HCl) = 2 · n(Na₂CO₃) = 2 · ${fmt(n1, 3)} mmol = ${fmt(n2, 3)} mmol = ${fmt(n2 / 1000, 6)} mol`, `c(HCl) = n / V = ${fmt(n2 / 1000, 6)} mol / ${fmt(Vt / 1000, 5)} L = ${fmt(c, 4)} mol/L`] };
       } },
 
     { id: "naoh", label: "Маса на NaOH во проба", vezba: "Вежба 4", test: "прашање 12",
@@ -109,7 +109,7 @@
             { label: "Количество NaOH во пипетираната проба, n", kind: "n", unit: "mmol", exp: n, dec: 3, tol: 0.005 },
             { label: "Маса на NaOH во пипетираната проба", kind: "m", unit: "g", exp: m20, dec: 4, tol: 0.005 },
             { label: "Маса на NaOH во целата колба", kind: "m", unit: "g", exp: mf, dec: 4, tol: 0.005 }],
-          sol: [`n(NaOH) = c · V = ${fmt(ct, 4)} mol/L · ${fmt(Vt, 2)} mL = ${fmt(n, 3)} mmol`, `m(пипетирана проба) = n · M = ${fmt(n, 3)} mmol · ${fmt(M, 2)} g/mol = ${fmt(m20 * 1000, 1)} mg = ${fmt(m20, 4)} g`, `m(колба) = ${fmt(m20, 4)} g · (${Vf} mL / ${fmt(Va, 2)} mL) = ${fmt(mf, 4)} g`] };
+          sol: [`n(NaOH) = c · V = ${fmt(ct, 4)} mol/L · ${fmt((Vt) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 3)} mmol`, `m(пипетирана проба) = n · M = ${fmt((n) / 1000, 6)} mol · ${fmt(M, 2)} g/mol = ${fmt(m20, 4)} g = ${fmt(m20 * 1000, 1)} mg`, `m(колба) = ${fmt(m20, 4)} g · (${Vf} mL / ${fmt(Va, 2)} mL) = ${fmt(mf, 4)} g`] };
       } },
 
     { id: "karb", label: "Карбонатна тврдина: °dH и °F", vezba: "Вежба 5", test: "прашања 13–15",
@@ -126,7 +126,7 @@
             { label: "Количество HCl, n", kind: "n", unit: "mmol", exp: n, dec: 3, tol: 0.005 },
             useF ? { label: "Маса на CaCO₃ во 100 mL вода, m", kind: "m", unit: "mg", exp: mCaCO3, dec: 2, tol: 0.01 } : { label: "Маса на CaO во 100 mL вода, m", kind: "m", unit: "mg", exp: mCaO, dec: 2, tol: 0.01 },
             useF ? { label: "Карбонатна тврдина", kind: "F", unit: "°F", exp: F, dec: 1, tol: 0.01 } : { label: "Карбонатна тврдина", kind: "dH", unit: "°dH", exp: dH, dec: 1, tol: 0.01 }],
-          sol: [`n(HCl) = c · V = ${fmt(c, 4)} mol/L · ${fmt(V, 2)} mL = ${fmt(n, 3)} mmol`, useF ? `m(CaCO₃) = ½ · n · M = ½ · ${fmt(n, 3)} mmol · 100,09 g/mol = ${fmt(mCaCO3, 2)} mg во 100 mL` : `m(CaO) = ½ · n · M = ½ · ${fmt(n, 3)} mmol · 56,08 g/mol = ${fmt(mCaO, 2)} mg во 100 mL`, useF ? `1 °F = 1 mg CaCO₃ / 100 mL, па тврдината е ${fmt(F, 1)} °F` : `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(dH, 1)} °dH`, `Врска: 1 °dH ≈ 1,78 °F`] };
+          sol: [`n(HCl) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 3)} mmol`, useF ? `m(CaCO₃) = ½ · n · M = ½ · ${fmt((n) / 1000, 6)} mol · 100,09 g/mol = ${fmt((mCaCO3) / 1000, 5)} g = ${fmt(mCaCO3, 2)} mg во 100 mL` : `m(CaO) = ½ · n · M = ½ · ${fmt((n) / 1000, 6)} mol · 56,08 g/mol = ${fmt((mCaO) / 1000, 5)} g = ${fmt(mCaO, 2)} mg во 100 mL`, useF ? `1 °F = 1 mg CaCO₃ / 100 mL, па тврдината е ${fmt(F, 1)} °F` : `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(dH, 1)} °dH`, `Врска: 1 °dH ≈ 1,78 °F`] };
       } },
 
     { id: "vkupna", label: "Вкупна тврдина со EDTA", vezba: "Вежба 6", test: "прашање 18",
@@ -140,7 +140,7 @@
             { label: "Количество EDTA (= n(Ca²⁺) + n(Mg²⁺))", kind: "n", unit: "mmol", exp: n, dec: 4, tol: 0.005 },
             { label: "Маса на CaO во 100 mL вода (еквивалент)", kind: "m", unit: "mg", exp: m, dec: 2, tol: 0.01 },
             { label: "Вкупна тврдина", kind: "dH", unit: "°dH", exp: m, dec: 1, tol: 0.01 }],
-          sol: [`n = c · V = ${fmt(c, 4)} mol/L · ${fmt(V, 2)} mL = ${fmt(n, 4)} mmol`, `m(CaO) = n · M = ${fmt(n, 4)} mmol · 56,08 g/mol = ${fmt(m, 2)} mg во 100 mL`, `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(m, 1)} °dH`] };
+          sol: [`n = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `m(CaO) = n · M = ${fmt((n) / 1000, 6)} mol · 56,08 g/mol = ${fmt((m) / 1000, 5)} g = ${fmt(m, 2)} mg во 100 mL`, `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(m, 1)} °dH`] };
       } },
 
     { id: "camg", label: "Ca²⁺ и Mg²⁺ во смеса (V₁ и V₂)", vezba: "Вежба 7", test: "прашање 19",
@@ -154,7 +154,7 @@
             { label: "Волумен на EDTA потрошен за Mg²⁺, V₁ − V₂", kind: "V", unit: "mL", exp: V1 - V2, dec: 1, tol: 0.01 },
             { label: "Маса на Ca²⁺ во 20 mL", kind: "m", unit: "mg", exp: mCa, dec: 2, tol: 0.01 },
             { label: "Маса на Mg²⁺ во 20 mL", kind: "m", unit: "mg", exp: mMg, dec: 2, tol: 0.01 }],
-          sol: [`V(Mg) = V₁ − V₂ = ${fmt(V1, 1)} mL − ${fmt(V2, 1)} mL = ${fmt(V1 - V2, 1)} mL`, `m(Ca²⁺) = c · V₂ · M = ${fmt(c, 4)} mol/L · ${fmt(V2, 1)} mL · 40,08 g/mol = ${fmt(mCa, 2)} mg`, `m(Mg²⁺) = c · (V₁ − V₂) · M = ${fmt(c, 4)} mol/L · ${fmt(V1 - V2, 1)} mL · 24,31 g/mol = ${fmt(mMg, 2)} mg`] };
+          sol: [`V(Mg) = V₁ − V₂ = ${fmt(V1, 1)} mL − ${fmt(V2, 1)} mL = ${fmt(V1 - V2, 1)} mL`, `n(Ca²⁺) = c · V₂ = ${fmt(c, 4)} mol/L · ${fmt(V2 / 1000, 5)} L = ${fmt(c * V2 / 1000, 6)} mol`, `m(Ca²⁺) = n · M = ${fmt(c * V2 / 1000, 6)} mol · 40,08 g/mol = ${fmt(mCa / 1000, 5)} g = ${fmt(mCa, 2)} mg`, `n(Mg²⁺) = c · (V₁ − V₂) = ${fmt(c, 4)} mol/L · ${fmt((V1 - V2) / 1000, 5)} L = ${fmt(c * (V1 - V2) / 1000, 6)} mol`, `m(Mg²⁺) = n · M = ${fmt(c * (V1 - V2) / 1000, 6)} mol · 24,31 g/mol = ${fmt(mMg / 1000, 5)} g = ${fmt(mMg, 2)} mg`] };
       } },
 
     { id: "cu", label: "Бакар со EDTA", vezba: "Вежба 8", test: "прашање 20",
@@ -167,7 +167,7 @@
             { label: "Количество Cu²⁺ во 20 mL", kind: "n", unit: "mmol", exp: n, dec: 4, tol: 0.005 },
             { label: "Маса на Cu²⁺ во 20 mL", kind: "m", unit: "mg", exp: m20, dec: 2, tol: 0.01 },
             { label: "Маса на Cu²⁺ во целата колба од 100 mL", kind: "m", unit: "mg", exp: mf, dec: 1, tol: 0.01 }],
-          sol: [`n(Cu²⁺) = c · V = ${fmt(c, 4)} mol/L · ${fmt(V, 2)} mL = ${fmt(n, 4)} mmol`, `m(20 mL) = n · M = ${fmt(n, 4)} mmol · 63,55 g/mol = ${fmt(m20, 2)} mg`, `m(100 mL) = ${fmt(m20, 2)} mg · (100 mL / 20 mL) = ${fmt(mf, 1)} mg`] };
+          sol: [`n(Cu²⁺) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `m(20 mL) = n · M = ${fmt((n) / 1000, 6)} mol · 63,55 g/mol = ${fmt((m20) / 1000, 5)} g = ${fmt(m20, 2)} mg`, `m(100 mL) = ${fmt(m20, 2)} mg · (100 mL / 20 mL) = ${fmt(mf, 1)} mg`] };
       } },
 
     { id: "mn", label: "Манган со KMnO₄ (метод со ZnO)", vezba: "Вежба 9", test: "прашање 22",
@@ -180,21 +180,22 @@
             { label: "Количество KMnO₄", kind: "n", unit: "mmol", exp: n, dec: 4, tol: 0.005 },
             { label: "Количество Mn²⁺", kind: "n", unit: "mmol", exp: nMn, dec: 4, tol: 0.005 },
             { label: "Маса на манганот", kind: "m", unit: "mg", exp: m, dec: 2, tol: 0.01 }],
-          sol: [`n(KMnO₄) = c · V = ${fmt(c, 4)} mol/L · ${fmt(V, 2)} mL = ${fmt(n, 4)} mmol`, `n(Mn) = 3/2 · n(KMnO₄) = ${fmt(nMn, 4)} mmol`, `m(Mn) = n · M = ${fmt(nMn, 4)} mmol · 54,94 g/mol = ${fmt(m, 2)} mg`] };
+          sol: [`n(KMnO₄) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `n(Mn) = 3/2 · n(KMnO₄) = 3/2 · ${fmt(n / 1000, 6)} mol = ${fmt(nMn / 1000, 6)} mol = ${fmt(nMn, 4)} mmol`, `m(Mn) = n · M = ${fmt((nMn) / 1000, 6)} mol · 54,94 g/mol = ${fmt((m) / 1000, 5)} g = ${fmt(m, 2)} mg`] };
       } },
 
-    { id: "hlor", label: "Хлориди по Mohr: волумен на вода", vezba: "Вежба 10", test: "прашање 24",
+    { id: "hlor", label: "Хлориди по Mohr: волумен на вода", vezba: "Вежба 10", test: "прашање 23–24",
       gen() {
-        const g = pick([10, 25, 15, 50]), c = 0.0500, V = pick([10, 15, 20, 25]);
-        const n = c * V, m = n * 35.45, Vw = m / g;
+        const c = 0.0100;
+        let g, V, n, m, Vw;
+        do { g = pick([60, 80, 100, 120, 150, 200, 250]); V = pick([10, 12, 15, 18, 20]); n = c * V; m = n * 35.45; Vw = m / g * 1000; } while (Vw < 10 || Vw > 100);
         return {
-          formula: "Cl⁻ + Ag⁺ → AgCl      n(Cl⁻) = n(AgNO₃) = c · V      m = n · M      V(вода) = m / γ",
-          text: `Просечната концентрација на хлориди во водата е <b>γ = ${g} mg/L</b>. Колку литри вода треба да се земат ако при титрацијата со Mohr сакаме да се потрошат <b>${fmt(V, 2)} mL</b> AgNO₃ со <b>c = ${fmt(c, 4)} mol/L</b>? M(Cl) = 35,45 g/mol.`,
+          formula: "Cl⁻ + Ag⁺ → AgCl      n(Cl⁻) = n(AgNO₃) = c · V      m(Cl⁻) = n · M      V(вода) = m / γ",
+          text: `Во вода има хлориди со концентрација <b>γ = ${g} mg/L</b>. Колку mL вода (најмногу 100 mL) треба да се земат ако при титрацијата со Mohr сакаме да се потрошат <b>${fmt(V, 2)} mL</b> AgNO₃ со <b>c = ${fmt(c, 4)} mol/L</b>? M(Cl) = 35,45 g/mol.`,
           fields: [
             { label: "Количество Cl⁻, n", kind: "n", unit: "mmol", exp: n, dec: 3, tol: 0.005 },
             { label: "Маса на Cl⁻", kind: "m", unit: "mg", exp: m, dec: 2, tol: 0.01 },
-            { label: "Волумен на водата, V", kind: "V", unit: "L", exp: Vw, dec: 2, tol: 0.01 }],
-          sol: [`n(Cl⁻) = n(AgNO₃) = ${fmt(c, 4)} mol/L · ${fmt(V, 2)} mL = ${fmt(n, 3)} mmol`, `m(Cl⁻) = ${fmt(n, 3)} mmol · 35,45 g/mol = ${fmt(m, 2)} mg`, `V(вода) = m / γ = ${fmt(m, 2)} mg / ${g} mg/L = ${fmt(Vw, 2)} L`] };
+            { label: "Волумен на водата, V", kind: "V", unit: "mL", exp: Vw, dec: 1, tol: 0.01 }],
+          sol: [`n(Cl⁻) = n(AgNO₃) = c · V = ${fmt(c, 4)} mol/L · ${fmt(V / 1000, 5)} L = ${fmt(n / 1000, 6)} mol = ${fmt(n, 3)} mmol`, `m(Cl⁻) = n · M = ${fmt(n / 1000, 6)} mol · 35,45 g/mol = ${fmt(m / 1000, 5)} g = ${fmt(m, 2)} mg`, `V(вода) = m / γ = ${fmt(m, 2)} mg / ${g} mg/L = ${fmt(Vw / 1000, 4)} L = ${fmt(Vw, 1)} mL`] };
       } },
 
     { id: "sredna", label: "Средна вредност од титрации", vezba: "Секоја вежба", test: "резервно прашање R5",
@@ -241,6 +242,8 @@
   function render() {
     card.innerHTML = "";
     card.appendChild(el("h4", "", cur.label));
+    const tag = el("p", "at-note mer-tag"); tag.innerHTML = `📝 Поврзано со тестот: <b>${cur.vezba}</b>, ${cur.test} (форми А и Б).`;
+    card.appendChild(tag);
     const p = el("p", ""); p.innerHTML = task.text; card.appendChild(p);
     const f = el("div", "in-eq mer-f"); f.textContent = task.formula; card.appendChild(f);
     const fields = el("div", "in-fields");

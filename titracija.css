@@ -64,17 +64,14 @@
 .mer-unit.bad { border-color: #d64545; }
 .mer-tag, .ti-test { font-weight: 700; }
 .mer-f { white-space: normal; overflow-wrap: anywhere; }
-
 /* решо и вриење */
-.ti-hot .coil { fill: #6b6b75; transition: fill .6s; }
-.ti-hot.on .coil { fill: #ff5a1f; filter: drop-shadow(0 0 5px #ff7a3a); }
-.ti-bubs circle, .ti-steam path { opacity: 0; fill: rgba(255,255,255,.8); stroke: none; }
-.ti-steam path { fill: none; stroke: rgba(150,165,185,.8); stroke-width: 2.2; stroke-linecap: round; }
-.ti-flask.boil .ti-bubs circle { animation: tiBub .9s linear infinite; }
-.ti-flask.boil .ti-bubs circle:nth-child(2) { animation-delay: .25s; } .ti-flask.boil .ti-bubs circle:nth-child(3) { animation-delay: .5s; }
-.ti-flask.boil .ti-bubs circle:nth-child(4) { animation-delay: .7s; } .ti-flask.boil .ti-bubs circle:nth-child(5) { animation-delay: .15s; }
-.ti-flask.boil .ti-steam path { animation: tiSteam 1.4s ease-out infinite; }
-.ti-flask.boil .ti-steam path:nth-child(2) { animation-delay: .5s; }
-@keyframes tiBub { 0% { opacity: .9; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-34px); } }
-@keyframes tiSteam { 0% { opacity: 0; transform: translateY(8px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
-@media (prefers-reduced-motion: reduce) { .ti-flask.boil .ti-bubs circle, .ti-flask.boil .ti-steam path { animation: none; opacity: .7; } }
+.ti-hp-glow { fill: #64748b; transition: fill .6s; }
+.ti-svg.boiling .ti-hp-glow, .ti-svg.hot .ti-hp-glow { fill: #f97316; filter: drop-shadow(0 0 3px #f97316); }
+.ti-bub { fill: #fff; fill-opacity: .75; opacity: 0; }
+.ti-svg.boiling .ti-bub { animation: ti-bub .8s linear infinite; }
+.ti-svg.boiling .ti-bub.b2 { animation-delay: .2s; animation-duration: .7s; }
+.ti-svg.boiling .ti-bub.b3 { animation-delay: .45s; }
+.ti-svg.boiling .ti-bub.b4 { animation-delay: .1s; animation-duration: .9s; }
+.ti-svg.boiling .ti-bub.b5 { animation-delay: .6s; animation-duration: .65s; }
+@keyframes ti-bub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .85; } 100% { transform: translateY(-36px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ti-svg.boiling .ti-bub { animation: none; opacity: .6; } }

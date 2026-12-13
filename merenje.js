@@ -29,19 +29,19 @@
 
   /* ---------- Задачи (генератори) ---------- */
   const TOPICS = [
-    { id: "razl", label: "Мерење по разлика", vezba: "Вежба 1–2",
+    { id: "razl", label: "Маса на одмерен примерок", vezba: "Вежба 1–2",
       gen() {
         const m2 = rnd(10, 20, 4), m = rnd(0.8, 2.6, 4), m1 = Math.round((m2 + m) * 1e4) / 1e4, md = Math.round((m1 - m2) * 1e4) / 1e4;
         return {
           formula: "m = m₁ − m₂   (m₁ = маса на полното сатче, m₂ = маса на сатчето по префрлањето; во g)",
-          text: `Сатчето со супстанца е изваган на аналитичка вага пред префрлањето во колбата: <b>m₁ = ${fmt(m1, 4)} g</b>. По префрлањето, сатчето (со можен остаток од супстанцата) е повторно изваган: <b>m₂ = ${fmt(m2, 4)} g</b>. Колкава е масата на префрлената супстанца и колку значајни цифри има?`,
+          text: `Сатчето со супстанца е извагано на аналитичка вага пред префрлањето во колбата: <b>m₁ = ${fmt(m1, 4)} g</b>. По префрлањето, сатчето (со можен остаток од супстанцата) е повторно извагано: <b>m₂ = ${fmt(m2, 4)} g</b>. Колкава е масата на префрлената супстанца и колку значајни цифри има?`,
           fields: [
             { label: "Маса на префрлената супстанца, m", kind: "m", unit: "g", exp: md, dec: 4, tol: 0.0005 },
             { label: "Број на значајни цифри на m (запиши како g со 4 децимали)", kind: "int", exp: sig(fmt(md, 4)) }],
           sol: [`m = m₁ − m₂ = ${fmt(m1, 4)} g − ${fmt(m2, 4)} g = ${fmt(md, 4)} g`, `Вагата дава 4 децимали (± 0,0001 g), па ${fmt(md, 4)} g има ${sig(fmt(md, 4))} значајни цифри.`] };
       } },
 
-    { id: "std", label: "Маса за стандарден раствор", vezba: "Вежба 2",
+    { id: "std", label: "Подготовка на примарен стандарден раствор", vezba: "Вежба 2",
       gen() {
         const S = pick([{ n: "Na₂CO₃", M: 105.99 }, { n: "KHP (KHC₈H₄O₄)", M: 204.22 }, { n: "NaCl", M: 58.44 }]);
         const V = pick([100, 250, 500]), c = pick([0.02, 0.05, 0.1]);
@@ -55,7 +55,7 @@
           sol: [`n = c · V = ${fmt(c, 3)} mol/L · ${fmt(V / 1000, 3)} L = ${fmt(n, 5)} mol`, `m = n · M = ${fmt(n, 5)} mol · ${fmt(S.M, 2)} g/mol = ${fmt(m, 4)} g`] };
       } },
 
-    { id: "tocna", label: "Точна концентрација на стандарден раствор", vezba: "Вежба 2",
+    { id: "tocna", label: "Концентрација на примарен стандарден раствор", vezba: "Вежба 2",
       gen() {
         const M = 105.99, V = pick([250, 500]), c0 = pick([0.05, 0.1]), m0 = c0 * V / 1000 * M;
         const m2 = rnd(12, 18, 4), md = Math.round((m0 * (1 + rnd(-0.04, 0.04, 3))) * 1e4) / 1e4, m1 = Math.round((m2 + md) * 1e4) / 1e4, mm = Math.round((m1 - m2) * 1e4) / 1e4;
@@ -69,7 +69,7 @@
           sol: [`m = ${fmt(m1, 4)} g − ${fmt(m2, 4)} g = ${fmt(mm, 4)} g`, `c = m / (M · V) = ${fmt(mm, 4)} g / (${fmt(M, 2)} g/mol · ${fmt(V / 1000, 3)} L) = ${fmt(c, 5)} mol/L`, `Резултатот се дава со онолку значајни цифри колку што има масата (${sig(fmt(mm, 4))}).`] };
       } },
 
-    { id: "razr", label: "Разредување на концентрирана киселина", vezba: "Вежба 3",
+    { id: "razr", label: "Подготовка на раствор со разредување", vezba: "Вежба 3",
       gen() {
         const A = pick([{ n: "HCl", M: 36.46, w: 0.37, r: 1.19 }, { n: "HNO₃", M: 63.01, w: 0.65, r: 1.40 }, { n: "H₂SO₄", M: 98.08, w: 0.96, r: 1.84 }]);
         const V = pick([250, 500, 1000]), c = pick([0.1, 0.2, 0.5]);
@@ -112,7 +112,7 @@
           sol: [`n(NaOH) = c · V = ${fmt(ct, 4)} mol/L · ${fmt((Vt) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 3)} mmol`, `m(пипетирана проба) = n · M = ${fmt((n) / 1000, 6)} mol · ${fmt(M, 2)} g/mol = ${fmt(m20, 4)} g = ${fmt(m20 * 1000, 1)} mg`, `m(колба) = ${fmt(m20, 4)} g · (${Vf} mL / ${fmt(Va, 2)} mL) = ${fmt(mf, 4)} g`] };
       } },
 
-    { id: "karb", label: "Карбонатна тврдина: °dH и °F", vezba: "Вежба 5",
+    { id: "karb", label: "Карбонатна тврдина на вода", vezba: "Вежба 5",
       gen() {
         const c = pick([0.0500, 0.1000]), D = rnd(3, 14, 1);
         const V = Math.round(D * 2 / (c * 56.08) * 100) / 100;   // D = 1/2 · c · V · M(CaO)
@@ -129,7 +129,7 @@
           sol: [`n(HCl) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 3)} mmol`, useF ? `m(CaCO₃) = ½ · n · M = ½ · ${fmt((n) / 1000, 6)} mol · 100,09 g/mol = ${fmt((mCaCO3) / 1000, 5)} g = ${fmt(mCaCO3, 2)} mg во 100 mL` : `m(CaO) = ½ · n · M = ½ · ${fmt((n) / 1000, 6)} mol · 56,08 g/mol = ${fmt((mCaO) / 1000, 5)} g = ${fmt(mCaO, 2)} mg во 100 mL`, useF ? `1 °F = 1 mg CaCO₃ / 100 mL, па тврдината е ${fmt(F, 1)} °F` : `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(dH, 1)} °dH`, `Врска: 1 °dH ≈ 1,78 °F`] };
       } },
 
-    { id: "vkupna", label: "Вкупна тврдина со EDTA", vezba: "Вежба 6",
+    { id: "vkupna", label: "Вкупна тврдина на вода", vezba: "Вежба 6",
       gen() {
         const c = pick([0.0100, 0.0200]), D = rnd(5, 18, 1), V = Math.round(D / (c * 56.08) * 100) / 100;
         const n = c * V, m = n * 56.08;
@@ -143,7 +143,7 @@
           sol: [`n = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `m(CaO) = n · M = ${fmt((n) / 1000, 6)} mol · 56,08 g/mol = ${fmt((m) / 1000, 5)} g = ${fmt(m, 2)} mg во 100 mL`, `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(m, 1)} °dH`] };
       } },
 
-    { id: "camg", label: "Ca²⁺ и Mg²⁺ во смеса (V₁ и V₂)", vezba: "Вежба 7",
+    { id: "camg", label: "Ca²⁺ и Mg²⁺ во смеса", vezba: "Вежба 7",
       gen() {
         const c = 0.0100, V2 = rnd(8, 16, 1), VMg = rnd(3, 9, 1), V1 = Math.round((V2 + VMg) * 10) / 10;
         const mCa = c * V2 * 40.08, mMg = c * (V1 - V2) * 24.31;
@@ -157,7 +157,7 @@
           sol: [`V(Mg) = V₁ − V₂ = ${fmt(V1, 1)} mL − ${fmt(V2, 1)} mL = ${fmt(V1 - V2, 1)} mL`, `n(Ca²⁺) = c · V₂ = ${fmt(c, 4)} mol/L · ${fmt(V2 / 1000, 5)} L = ${fmt(c * V2 / 1000, 6)} mol`, `m(Ca²⁺) = n · M = ${fmt(c * V2 / 1000, 6)} mol · 40,08 g/mol = ${fmt(mCa / 1000, 5)} g = ${fmt(mCa, 2)} mg`, `n(Mg²⁺) = c · (V₁ − V₂) = ${fmt(c, 4)} mol/L · ${fmt((V1 - V2) / 1000, 5)} L = ${fmt(c * (V1 - V2) / 1000, 6)} mol`, `m(Mg²⁺) = n · M = ${fmt(c * (V1 - V2) / 1000, 6)} mol · 24,31 g/mol = ${fmt(mMg / 1000, 5)} g = ${fmt(mMg, 2)} mg`] };
       } },
 
-    { id: "cu", label: "Бакар со EDTA", vezba: "Вежба 8",
+    { id: "cu", label: "Определување на бакар", vezba: "Вежба 8",
       gen() {
         const c = pick([0.0100, 0.0200]), V = rnd(8, 20, 2), n = c * V, m20 = n * 63.55, mf = m20 * 5;
         return {
@@ -170,7 +170,7 @@
           sol: [`n(Cu²⁺) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `m(20 mL) = n · M = ${fmt((n) / 1000, 6)} mol · 63,55 g/mol = ${fmt((m20) / 1000, 5)} g = ${fmt(m20, 2)} mg`, `m(100 mL) = ${fmt(m20, 2)} mg · (100 mL / 20 mL) = ${fmt(mf, 1)} mg`] };
       } },
 
-    { id: "mn", label: "Манган со KMnO₄ (метод со ZnO)", vezba: "Вежба 9",
+    { id: "mn", label: "Определување на Mn²⁺ (перманганометрија)", vezba: "Вежба 9",
       gen() {
         const c = pick([0.0200, 0.0250, 0.0100]), V = rnd(15, 28, 2), n = c * V, nMn = 1.5 * n, m = nMn * 54.94;
         return {
@@ -183,7 +183,7 @@
           sol: [`n(KMnO₄) = c · V = ${fmt(c, 4)} mol/L · ${fmt((V) / 1000, 5)} L = ${fmt((n) / 1000, 6)} mol = ${fmt(n, 4)} mmol`, `n(Mn) = 3/2 · n(KMnO₄) = 3/2 · ${fmt(n / 1000, 6)} mol = ${fmt(nMn / 1000, 6)} mol = ${fmt(nMn, 4)} mmol`, `m(Mn) = n · M = ${fmt((nMn) / 1000, 6)} mol · 54,94 g/mol = ${fmt((m) / 1000, 5)} g = ${fmt(m, 2)} mg`] };
       } },
 
-    { id: "hlor", label: "Хлориди по Mohr: волумен на вода", vezba: "Вежба 10",
+    { id: "hlor", label: "Хлориди по Мор (волумен на проба)", vezba: "Вежба 10",
       gen() {
         const c = 0.0100;
         let g, V, n, m, Vw;
@@ -214,14 +214,31 @@
 
   /* ---------- Интерфејс ---------- */
   let cur = null, task = null, solved = 0, tried = 0;
-  const bar = el("div", "in-row mer-topics");
+  const GROUPS = [
+    ["Вага и раствори", ["razl", "std", "tocna", "razr"]],
+    ["Киселини и бази", ["stdhcl", "naoh"]],
+    ["Тврдина на вода", ["karb", "vkupna", "camg"]],
+    ["Определувања (EDTA, KMnO₄, Мор)", ["cu", "mn", "hlor"]],
+    ["Обработка на резултати", ["sredna"]]
+  ];
+  const bar = el("div", "mer-topics");
+  bar.style.cssText = "display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px";
+  const pickLbl = el("label", "", "Избери задача:");
+  pickLbl.style.cssText = "font-weight:700";
+  const topicSel = el("select", "mer-pick"); topicSel.setAttribute("aria-label", "Тип на задача");
+  topicSel.style.cssText = "flex:1;min-width:240px;max-width:100%;padding:10px 12px;border:1.5px solid #e8d5cc;border-radius:12px;background:#fff;font:inherit;font-weight:600;cursor:pointer";
+  GROUPS.forEach(([name, ids]) => {
+    const g = el("optgroup"); g.label = name;
+    ids.forEach(id => {
+      const t = TOPICS.find(x => x.id === id);
+      if (t) { const o = el("option", "", t.label); o.value = t.id; g.appendChild(o); }
+    });
+    topicSel.appendChild(g);
+  });
+  topicSel.addEventListener("change", () => start(topicSel.value));
+  bar.append(pickLbl, topicSel);
   const card = el("div", "in-step");
   root.append(bar, card);
-
-  TOPICS.forEach(t => {
-    const b = btn(t.label, "btn ghost", () => start(t.id));
-    b.dataset.id = t.id; bar.appendChild(b);
-  });
 
   function unitSel(kind) {
     const s = el("select", "mer-unit"); s.setAttribute("aria-label", "Единица");
@@ -233,7 +250,7 @@
   function start(id) {
     cur = TOPICS.find(t => t.id === id) || TOPICS[0];
     task = cur.gen();
-    bar.querySelectorAll("button").forEach(b => b.className = b.dataset.id === cur.id ? "btn" : "btn ghost");
+    topicSel.value = cur.id;
     render();
   }
 

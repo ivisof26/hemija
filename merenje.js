@@ -206,8 +206,7 @@
         const good = [a, b, c];
         const mean = good.reduce((s, x) => s + x, 0) / good.length;
         return {
-          formula: "Во средната вредност се земаат само титрациите што се согласуваат (разлика ≤ 0,10 mL)",
-          text: `Од титрациите се добиени волумени: <b>${vals.map(x => fmt(x, 2)).join(" mL; ")} mL</b>. ${out ? "Една од титрациите силно отстапува (претитрирање или грешка при читање)." : ""} Колкава е средната вредност што се користи за пресметка?`,
+          text: `Од титрациите се добиени волумени: <b>${vals.map(x => fmt(x, 2)).join(" mL; ")} mL</b>. Колкава е средната вредност што се користи за пресметка?`,
           fields: [{ label: "Средна вредност, V", kind: "V", unit: "mL", exp: mean, dec: 2, tol: 0.001 }],
           sol: [out ? `Вредноста ${fmt(d, 2)} mL отстапува за повеќе од 0,10 mL, па не се користи.` : "Сите титрации се согласуваат (разлика ≤ 0,10 mL).", `V(просек) = (${good.map(x => fmt(x, 2)).join(" + ")}) mL / 3 = ${fmt(mean, 2)} mL`] };
       } }
@@ -215,10 +214,9 @@
 
   /* ---------- Интерфејс ---------- */
   let cur = null, task = null, solved = 0, tried = 0;
-  const intro = el("p", "at-note", "Вежбање на пресметките од практикумот: вага и мерење, стандардни раствори, разредување на киселини, тврдина на вода, EDTA, KMnO₄ и Mohr. За секоја величина запиши број и избери единица. Единиците се дел од одговорот, затоа внимавај на mol / mmol, g / mg и mL / L.");
   const bar = el("div", "in-row mer-topics");
   const card = el("div", "in-step");
-  root.append(intro, bar, card);
+  root.append(bar, card);
 
   TOPICS.forEach(t => {
     const b = btn(t.label, "btn ghost", () => start(t.id));
@@ -243,7 +241,7 @@
     card.innerHTML = "";
     card.appendChild(el("h4", "", cur.label));
     const p = el("p", ""); p.innerHTML = task.text; card.appendChild(p);
-    const f = el("div", "in-eq mer-f"); f.textContent = task.formula; card.appendChild(f);
+    if (task.formula) { const f = el("div", "in-eq mer-f"); f.textContent = task.formula; card.appendChild(f); }
     const fields = el("div", "in-fields");
     const ins = task.fields.map(fd => {
       const lab = el("label", "", fd.label);

@@ -1414,10 +1414,10 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     secX.append(wB, fB, rB, fbB);
   }
 
-    /* ---------- Волуметриска колба: дополни до ознаката (пред титрацијата) ---------- */
-  const FL_PATH = "M188,0 L188,115 C188,140 125,150 125,235 C125,285 155,312 200,312 C245,312 275,285 275,235 C275,150 212,140 212,115 L212,0 Z";
-  const FL_BULB = 0.92, FL_K = 937.5, FL_MAXF = FL_BULB + 115 / FL_K;   // дел од капацитетот во топчестиот дел; px по единица дел во вратот; највисоко ниво
-  const flY = (v, cap) => { const f = v / cap; return Math.max(0, f <= FL_BULB ? 312 - f / FL_BULB * 197 : 115 - (f - FL_BULB) * FL_K); };
+        /* ---------- Волуметриска колба: дополни до ознаката (пред титрацијата) ---------- */
+  const FL_PATH = "M188,0 L188,240 C188,275 112,300 105,350 C100,385 140,398 200,398 C260,398 300,385 295,350 C288,300 212,275 212,240 L212,0 Z";
+  const FL_BULB = 0.90, FL_K = 1700, FL_MAXF = FL_BULB + 240 / FL_K;   // дел од капацитетот под вратот; px по единица дел во вратот; највисоко ниво
+  const flY = (v, cap) => { const f = v / cap; return Math.max(0, f <= FL_BULB ? 398 - f / FL_BULB * 158 : 240 - (f - FL_BULB) * FL_K); };
   const FL_BK_REST = "translate(120px,-150px) rotate(0deg)", FL_BK_POUR = "translate(200px,-12px) rotate(40deg)";
   let FL = null;
   (function () {
@@ -1430,11 +1430,11 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   })();
 
   function flaskSVG(cap) {
-    return `<svg viewBox="0 -160 560 510" role="img" aria-label="Волуметриска колба од ${cap} mL со лупа за менискусот">
+    return `<svg viewBox="0 -160 620 600" role="img" aria-label="Волуметриска колба од ${cap} mL со лупа за менискусот">
   <defs>
     <clipPath id="tiFlIn"><path d="${FL_PATH}"/></clipPath>
-    <clipPath id="tiFlLens"><circle cx="420" cy="130" r="108"/></clipPath>
-    <clipPath id="tiFlNeck"><rect x="360" y="-300" width="120" height="900"/></clipPath>
+    <clipPath id="tiFlLens"><circle cx="490" cy="130" r="108"/></clipPath>
+    <clipPath id="tiFlNeck"><rect x="430" y="-300" width="120" height="900"/></clipPath>
   </defs>
   <g class="ti-vfl-bk" data-r="beaker" style="transform:${FL_BK_REST}">
     <path d="M-107,40 L-105,110 Q-104,116 -96,116 L-14,116 Q-6,116 -5,110 L-3,40 Z" fill="#4aa3ff" fill-opacity=".55"/>
@@ -1448,24 +1448,29 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   </g>
   <g clip-path="url(#tiFlIn)"><path data-r="water" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
   <path d="${FL_PATH}" fill="none" stroke="#6b7a8c" stroke-width="3.5" stroke-linejoin="round"/>
-  <line x1="188" y1="40" x2="212" y2="40" stroke="#111" stroke-width="2"/>
-  <text x="182" y="44" font-size="12" text-anchor="end" fill="#2a1f2d" font-weight="700">${cap} mL</text>
+  <line x1="188" y1="70" x2="212" y2="70" stroke="#111" stroke-width="2"/>
+  <text x="182" y="74" font-size="12" text-anchor="end" fill="#2a1f2d" font-weight="700">${cap} mL</text>
+  <g data-r="stopper" style="transform:translateY(-46px);opacity:0;transition:transform .5s ease-out,opacity .3s">
+    <path d="M192,-2 L208,-2 L205,18 L195,18 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M178,-12 L222,-12 L222,-2 L178,-2 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M184,-12 L189,-25 L211,-25 L216,-12 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
+  </g>
   <line data-r="stream" x1="200" y1="-12" x2="200" y2="100" stroke="#4aa3ff" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" display="none"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur=".45s" repeatCount="indefinite"/></line>
   <g data-r="fx"></g>
-  <circle cx="200" cy="40" r="19" fill="none" stroke="#8b7a8f" stroke-width="1.3" stroke-dasharray="3 3"/>
-  <path d="M214,27 L330,70 M214,53 L330,190" fill="none" stroke="#8b7a8f" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="200" cy="70" r="19" fill="none" stroke="#8b7a8f" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <path d="M214,57 L400,70 M214,83 L400,190" fill="none" stroke="#8b7a8f" stroke-width="1.2" stroke-dasharray="3 3"/>
   <g clip-path="url(#tiFlLens)">
-    <rect x="312" y="22" width="216" height="216" fill="#fff"/>
+    <rect x="382" y="22" width="216" height="216" fill="#fff"/>
     <g clip-path="url(#tiFlNeck)"><path data-r="lwater" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
-    <line x1="360" y1="22" x2="360" y2="238" stroke="#6b7a8c" stroke-width="3.5"/>
-    <line x1="480" y1="22" x2="480" y2="238" stroke="#6b7a8c" stroke-width="3.5"/>
-    <line x1="360" y1="130" x2="480" y2="130" stroke="#111" stroke-width="2.5"/>
+    <line x1="430" y1="22" x2="430" y2="238" stroke="#6b7a8c" stroke-width="3.5"/>
+    <line x1="550" y1="22" x2="550" y2="238" stroke="#6b7a8c" stroke-width="3.5"/>
+    <line x1="430" y1="130" x2="550" y2="130" stroke="#111" stroke-width="2.5"/>
   </g>
-  <circle cx="420" cy="130" r="108" fill="none" stroke="#6b7a8c" stroke-width="4"/>
-  <text x="486" y="125" font-size="11" fill="#2a1f2d" font-weight="700">ознака</text>
-  <text data-r="lhint" x="420" y="288" font-size="13" text-anchor="middle" fill="#b91c1c" font-weight="700"></text>
-  <text x="420" y="266" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Лупа: ниво на очи</text>
-  <text x="200" y="338" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Волуметриска колба ${cap} mL</text>
+  <circle cx="490" cy="130" r="108" fill="none" stroke="#6b7a8c" stroke-width="4"/>
+  <text x="556" y="125" font-size="11" fill="#2a1f2d" font-weight="700">ознака</text>
+  <text x="490" y="266" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Лупа: ниво на очи</text>
+  <text data-r="lhint" x="490" y="288" font-size="13" text-anchor="middle" fill="#b91c1c" font-weight="700"></text>
+  <text x="200" y="424" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Волуметриска колба ${cap} mL</text>
 </svg>`;
   }
 
@@ -1491,11 +1496,11 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
 
     const paint = () => {
       const y = flY(F.Vd, cap);
-      q("water").setAttribute("d", y >= 115
-        ? `M0,330 L420,330 L420,${y} L0,${y} Z`
-        : `M0,330 L420,330 L420,${y - 5} L212,${y - 5} Q200,${y + 5} 188,${y - 5} L0,${y - 5} Z`);
-      const yl = 130 + (y - 40) * 5;
-      q("lwater").setAttribute("d", `M330,400 L510,400 L510,${yl - 25} L480,${yl - 25} Q420,${yl + 25} 360,${yl - 25} L330,${yl - 25} Z`);
+      q("water").setAttribute("d", y >= 240
+        ? `M0,410 L420,410 L420,${y} L0,${y} Z`
+        : `M0,410 L420,410 L420,${y - 5} L212,${y - 5} Q200,${y + 5} 188,${y - 5} L0,${y - 5} Z`);
+      const yl = 130 + (y - 70) * 5;
+      q("lwater").setAttribute("d", `M390,400 L600,400 L600,${yl - 25} L550,${yl - 25} Q490,${yl + 25} 430,${yl - 25} L390,${yl - 25} Z`);
       q("lhint").textContent = yl > 225 ? "↓ нивото е под ознаката" : yl < 35 ? "↑ нивото е над ознаката" : "";
       q("stream").setAttribute("y2", y);
     };
@@ -1566,6 +1571,7 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
       msg.innerHTML = "";
       if (d < -tol) { msg.appendChild(el("p", "in-fb-bad", `✘ Уште не е дополнето: менискусот е ${d < -cap * 0.01 ? "значително" : "малку"} под ознаката. Додај уште вода (при крајот капка по капка).`)); return; }
       F.done = true; lock(); clearInterval(F.dropTimer);
+      const sp = q("stopper"); sp.style.transform = "none"; sp.style.opacity = "1";
       msg.appendChild(el("p", "in-fb-ok", `✔ Точно: долниот раб на менискусот ја допира ознаката (V = ${fmt(F.V, 2)} mL).`));
       msg.appendChild(btn("▶ Продолжи со титрацијата", "btn", finish));
     });

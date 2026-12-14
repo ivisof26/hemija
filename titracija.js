@@ -302,7 +302,7 @@
         return { hint: "n(CaO) = ½ · n(HCl); m(CaO) = n(CaO) · M(CaO) во 100 mL; 1 °dH = 1 mg CaO / 100 mL; 1 °F = 1 mg CaCO₃ / 100 mL.",
           fields: [{ label: "Количество n(HCl), mmol", exp: n, dec: 3 }, { label: "Маса на CaO во 100 mL вода, mg", exp: mO, dec: 2 }, { label: "Карбонатна тврдина, °dH", exp: mO, dec: 1, tit: true }, { label: "Карбонатна тврдина, °F", exp: mC, dec: 1 }], truth: S.info.D, truthName: "карбонатната тврдина", unit: "°dH", tdec: 1,
           sol: [`n(HCl) = c · V = ${fmt(S.ct, 4)} mol/L · ${fmt(V / 1000, 5)} L = ${fmt(n / 1000, 6)} mol = ${fmt(n, 3)} mmol`, `m(CaO) = ½ · n · M = ½ · ${fmt(n / 1000, 6)} mol · 56,08 g/mol = ${fmt(mO / 1000, 5)} g = ${fmt(mO, 2)} mg во 100 mL`, `1 °dH = 1 mg CaO / 100 mL, па тврдината е ${fmt(mO, 1)} °dH`, `m(CaCO₃) = ½ · ${fmt(n / 1000, 6)} mol · 100,09 g/mol = ${fmt(mC / 1000, 5)} g = ${fmt(mC, 2)} mg / 100 mL, па ${fmt(mC, 1)} °F`] }; },
-      intro: S => `Пробата вода е добиена во одмерна колба од 250 mL. Во ерленмаер има <b>${fmt(VA, 2)} mL</b> од неа (метил црвено). Титрирај со <b>${S.sys.titrant}</b>, c = <b>${fmt(S.sys.ct, 4)} mol/L</b>. ${S.sys.data}` },
+      intro: S => `Пробата вода е добиена во волуметриска колба од 250 mL. Во ерленмаер има <b>${fmt(VA, 2)} mL</b> од неа (метил црвено). Титрирај со <b>${S.sys.titrant}</b>, c = <b>${fmt(S.sys.ct, 4)} mol/L</b>. ${S.sys.data}` },
     { id: "camg", grp: "Комплексометриски (EDTA)", va: 20, thr: [0.3, 0.8], label: "Ca²⁺ и Mg²⁺ во смеса: V₁ (pH 10, EBT)", sym: "Ca²⁺ + Mg²⁺", sample: "проба од смеса на Ca²⁺ и Mg²⁺ во амонијачен пуфер (pH 10)", titrant: "EDTA (комплексон III)", tshort: "EDTA",
       ct: 0.01, ctDec: 4, nu: 1, crange: [0.007, 0.012], dir: 1, sig: SG.pmg, mk: (ct, info) => hardness(info.frac, 1.8e10, 1.7e8, ct),
       gen: () => { const ca = rnd(0.007, 0.012, 5), frac = rnd(0.5, 0.75, 3), V2 = Math.round(frac * ca * VA / 0.01 * 20) / 20; return { ca, info: { frac, V2 } }; },
@@ -1303,7 +1303,7 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
       { t: "Чашата за полнење на биретата е влажна од дејонизирана вода, па во неа се става титрантот.", a: "up", e: "Малку вода го разредува титрантот, па вистинската концентрација е пониска од означената. Се троши поголем волумен и пресметаниот резултат е повисок." },
       { t: "Пипетата е исплакната со малку од пробата што ќе се пипетира.", a: "none", e: "Ѕидовите на пипетата се обложени со истиот раствор, па нема разредување. Ова е правилната постапка." },
       { t: "Биретата е исплакната со малку од титрантот пред полнењето.", a: "none", e: "Остатоците од водата се исплакнуваат со титрантот, па концентрацијата во биретата е онаква каква што е означена. Ова е правилната постапка." },
-      { t: "Одмерната колба во која се подготвува стандарден раствор е влажна од дејонизирана вода.", a: "none", e: "Колбата се дополнува со вода до цртата, па влагата не го менува n на растворената супстанца." }
+      { t: "Волуметриската колба во која се подготвува стандарден раствор е влажна од дејонизирана вода.", a: "none", e: "Колбата се дополнува со вода до ознаката, па влагата не го менува n на растворената супстанца." }
     ];
     const wetBox = el("div", "in-qa"); wetBox.style.cssText = "padding:10px 12px;margin:12px 0 6px";
     wetBox.appendChild(el("h4", "", "🤔 Размисли: влажни садови"));
@@ -1414,63 +1414,64 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     secX.append(wB, fB, rB, fbB);
   }
 
-  /* ---------- Одмерна колба: дополни до цртата (пред титрацијата) ---------- */
-  const FL_PATH = "M108,6 L108,150 C108,168 40,190 40,265 C40,330 70,362 120,362 C170,362 200,330 200,265 C200,190 132,168 132,150 L132,6 Z";
-  const FL_BULB = 0.92, FL_MAXF = 1.0352;          // дел од капацитетот во топчестиот дел; највисоко ниво (прелевање)
-  const flY = (v, cap) => { const f = v / cap; return Math.max(6, f <= FL_BULB ? 362 - f / FL_BULB * 212 : 150 - (f - FL_BULB) * 1250); };
+    /* ---------- Волуметриска колба: дополни до ознаката (пред титрацијата) ---------- */
+  const FL_PATH = "M188,0 L188,115 C188,140 125,150 125,235 C125,285 155,312 200,312 C245,312 275,285 275,235 C275,150 212,140 212,115 L212,0 Z";
+  const FL_BULB = 0.92, FL_K = 937.5, FL_MAXF = FL_BULB + 115 / FL_K;   // дел од капацитетот во топчестиот дел; px по единица дел во вратот; највисоко ниво
+  const flY = (v, cap) => { const f = v / cap; return Math.max(0, f <= FL_BULB ? 312 - f / FL_BULB * 197 : 115 - (f - FL_BULB) * FL_K); };
+  const FL_BK_REST = "translate(120px,-150px) rotate(0deg)", FL_BK_POUR = "translate(200px,-12px) rotate(40deg)";
   let FL = null;
   (function () {
-    if (document.getElementById("ti-vflask-css")) return;
-    const st = document.createElement("style"); st.id = "ti-vflask-css";
-    st.textContent = ".ti-vflask{max-width:560px;margin:6px auto 4px}.ti-vflask svg{display:block;width:100%;height:auto}" +
+    if (document.getElementById("ti-flask-css")) return;
+    const st = document.createElement("style"); st.id = "ti-flask-css";
+    st.textContent = ".ti-vflask{max-width:520px;margin:6px auto 4px}.ti-vflask svg{display:block;width:100%;height:auto}" +
       ".ti-vfl-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ti-vfl-hold{touch-action:none;user-select:none;-webkit-user-select:none}" +
-      ".ti-vfl-bk{transform-origin:70px -70px;transition:transform .3s ease-out}";
+      ".ti-vfl-bk{transition:transform .3s ease-out}";
     document.head.appendChild(st);
   })();
 
   function flaskSVG(cap) {
-    return `<svg viewBox="0 -80 470 470" role="img" aria-label="Одмерна колба од ${cap} mL со лупа за менискусот">
+    return `<svg viewBox="0 -160 560 510" role="img" aria-label="Волуметриска колба од ${cap} mL со лупа за менискусот">
   <defs>
     <clipPath id="tiFlIn"><path d="${FL_PATH}"/></clipPath>
-    <clipPath id="tiFlLens"><circle cx="340" cy="125" r="98"/></clipPath>
-    <clipPath id="tiFlNeck"><rect x="292" y="-300" width="96" height="900"/></clipPath>
+    <clipPath id="tiFlLens"><circle cx="420" cy="130" r="108"/></clipPath>
+    <clipPath id="tiFlNeck"><rect x="360" y="-300" width="120" height="900"/></clipPath>
   </defs>
-  <g class="ti-vfl-bk" data-r="beaker">
-    <path d="M12,-45 L15,-12 Q16,-8 22,-8 L58,-8 Q64,-8 65,-12 L68,-45 Z" fill="#4aa3ff" fill-opacity=".55"/>
-    <path d="M10,-70 L14,-12 Q15,-6 21,-6 L59,-6 Q65,-6 66,-12 L70,-70" fill="none" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
-    <text x="40" y="-22" font-size="12" text-anchor="middle" fill="#14406b" font-weight="700">H₂O</text>
+  <g class="ti-vfl-bk" data-r="beaker" style="transform:${FL_BK_REST}">
+    <path d="M-107,40 L-105,110 Q-104,116 -96,116 L-14,116 Q-6,116 -5,110 L-3,40 Z" fill="#4aa3ff" fill-opacity=".55"/>
+    <path d="M-110,0 L-106,112 Q-105,120 -96,120 L-14,120 Q-5,120 -4,112 L0,0" fill="none" stroke="#6b7a8c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="-55" y="88" font-size="16" text-anchor="middle" fill="#14406b" font-weight="700">H₂O</text>
   </g>
   <g data-r="dropper" opacity="0">
-    <circle cx="120" cy="-62" r="9" fill="#d64545"/>
-    <rect x="116.5" y="-54" width="7" height="34" rx="2" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
-    <path d="M116.5,-20 L123.5,-20 L120,-12 Z" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
+    <circle cx="200" cy="-84" r="11" fill="#d64545"/>
+    <rect x="196" y="-73" width="8" height="42" rx="2" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
+    <path d="M196,-31 L204,-31 L200,-21 Z" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
   </g>
   <g clip-path="url(#tiFlIn)"><path data-r="water" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
-  <path d="${FL_PATH}" fill="none" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
-  <line x1="100" y1="50" x2="140" y2="50" stroke="#111" stroke-width="2"/>
-  <text x="94" y="54" font-size="12" text-anchor="end" fill="#2a1f2d" font-weight="700">${cap} mL</text>
-  <line data-r="stream" x1="118" y1="-16" x2="120" y2="100" stroke="#4aa3ff" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" display="none"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur=".45s" repeatCount="indefinite"/></line>
+  <path d="${FL_PATH}" fill="none" stroke="#6b7a8c" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="188" y1="40" x2="212" y2="40" stroke="#111" stroke-width="2"/>
+  <text x="182" y="44" font-size="12" text-anchor="end" fill="#2a1f2d" font-weight="700">${cap} mL</text>
+  <line data-r="stream" x1="200" y1="-12" x2="200" y2="100" stroke="#4aa3ff" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" display="none"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur=".45s" repeatCount="indefinite"/></line>
   <g data-r="fx"></g>
-  <circle cx="120" cy="50" r="17" fill="none" stroke="#8b7a8f" stroke-width="1.3" stroke-dasharray="3 3"/>
-  <path d="M134,38 L270,56 M134,62 L270,194" fill="none" stroke="#8b7a8f" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="200" cy="40" r="19" fill="none" stroke="#8b7a8f" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <path d="M214,27 L330,70 M214,53 L330,190" fill="none" stroke="#8b7a8f" stroke-width="1.2" stroke-dasharray="3 3"/>
   <g clip-path="url(#tiFlLens)">
-    <rect x="242" y="27" width="196" height="196" fill="#fff"/>
+    <rect x="312" y="22" width="216" height="216" fill="#fff"/>
     <g clip-path="url(#tiFlNeck)"><path data-r="lwater" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
-    <line x1="292" y1="27" x2="292" y2="223" stroke="#6b7a8c" stroke-width="3"/>
-    <line x1="388" y1="27" x2="388" y2="223" stroke="#6b7a8c" stroke-width="3"/>
-    <line x1="262" y1="125" x2="418" y2="125" stroke="#111" stroke-width="2.5"/>
+    <line x1="360" y1="22" x2="360" y2="238" stroke="#6b7a8c" stroke-width="3.5"/>
+    <line x1="480" y1="22" x2="480" y2="238" stroke="#6b7a8c" stroke-width="3.5"/>
+    <line x1="360" y1="130" x2="480" y2="130" stroke="#111" stroke-width="2.5"/>
   </g>
-  <circle cx="340" cy="125" r="98" fill="none" stroke="#6b7a8c" stroke-width="4"/>
-  <text x="402" y="119" font-size="11" fill="#2a1f2d" font-weight="700">цртка</text>
-  <text data-r="lhint" x="340" y="205" font-size="12" text-anchor="middle" fill="#7f1d1d" font-weight="700"></text>
-  <text x="340" y="246" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Лупа: ниво на очи</text>
-  <text x="120" y="384" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Одмерна колба ${cap} mL</text>
+  <circle cx="420" cy="130" r="108" fill="none" stroke="#6b7a8c" stroke-width="4"/>
+  <text x="486" y="125" font-size="11" fill="#2a1f2d" font-weight="700">ознака</text>
+  <text data-r="lhint" x="420" y="288" font-size="13" text-anchor="middle" fill="#b91c1c" font-weight="700"></text>
+  <text x="420" y="266" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Лупа: ниво на очи</text>
+  <text x="200" y="338" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Волуметриска колба ${cap} mL</text>
 </svg>`;
   }
 
   function stopFlask() {
     if (!FL) return;
-    clearInterval(FL.timer); clearTimeout(FL.dtm); cancelAnimationFrame(FL.raf); FL.dead = true; FL = null;
+    clearInterval(FL.timer); clearInterval(FL.dropTimer); clearTimeout(FL.dtm); cancelAnimationFrame(FL.raf); FL.dead = true; FL = null;
   }
 
   function showFlask() {
@@ -1478,10 +1479,10 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     const cap = VA >= 100 ? 250 : 100;
     const step = cap * 0.005, small = cap * 0.01, drop = cap * 0.0005, tol = cap * 0.001;
     const V0 = Math.round(cap * (0.28 + Math.random() * 0.14) * 10) / 10;
-    const F = FL = { V: V0, Vd: V0, over: false, done: false, pouring: false, timer: null, dtm: null, raf: 0, dead: false, ptr: false };
+    const F = FL = { V: V0, Vd: V0, over: false, done: false, pouring: false, timer: null, dropTimer: null, dtm: null, raf: 0, dead: false, ptr: false };
     secFlask.hidden = false; secFlask.innerHTML = "";
-    secFlask.appendChild(el("h4", "", "2. Дополни ја одмерната колба"));
-    secFlask.appendChild(el("p", "in-hint", `Пробата е растворена во одмерна колба од ${cap} mL (од неа се пипетира ${fmt(VA, 2)} mL). Дополни ја со дејонизирана вода до цртата: долниот раб на менискусот мора да ја допира цртата, ни пониско ни повисоко. Нивото го гледаш во лупата. Налевај брзо до близу, па додавај капка по капка. Ако ја преполниш, почнуваш одново.`));
+    secFlask.appendChild(el("h4", "", "2. Дополни ја волуметриската колба"));
+    secFlask.appendChild(el("p", "in-hint", `Пробата е растворена во волуметриска колба од ${cap} mL (од неа се пипетира ${fmt(VA, 2)} mL). Дополни ја со дејонизирана вода до ознаката: долниот раб на менискусот мора да ја допира ознаката, ни пониско ни повисоко. Нивото го гледаш во лупата. Налевај брзо до близу, па додавај капка по капка. Ако ја преполниш, почнуваш одново.`));
     const wrap = el("div", "ti-vflask");
     wrap.innerHTML = flaskSVG(cap);
     const svg = wrap.querySelector("svg");
@@ -1490,12 +1491,12 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
 
     const paint = () => {
       const y = flY(F.Vd, cap);
-      q("water").setAttribute("d", y >= 150
-        ? `M0,370 L240,370 L240,${y} L0,${y} Z`
-        : `M0,370 L240,370 L240,${y - 5} L132,${y - 5} Q120,${y + 5} 108,${y - 5} L0,${y - 5} Z`);
-      const yl = 125 + (y - 50) * 4;
-      q("lwater").setAttribute("d", `M270,300 L410,300 L410,${yl - 20} L388,${yl - 20} Q340,${yl + 20} 292,${yl - 20} L270,${yl - 20} Z`);
-      q("lhint").textContent = yl > 215 ? "↓ нивото е уште подолу" : yl < 35 ? "↑ нивото е над лупата" : "";
+      q("water").setAttribute("d", y >= 115
+        ? `M0,330 L420,330 L420,${y} L0,${y} Z`
+        : `M0,330 L420,330 L420,${y - 5} L212,${y - 5} Q200,${y + 5} 188,${y - 5} L0,${y - 5} Z`);
+      const yl = 130 + (y - 40) * 5;
+      q("lwater").setAttribute("d", `M330,400 L510,400 L510,${yl - 25} L480,${yl - 25} Q420,${yl + 25} 360,${yl - 25} L330,${yl - 25} Z`);
+      q("lhint").textContent = yl > 225 ? "↓ нивото е под ознаката" : yl < 35 ? "↑ нивото е над ознаката" : "";
       q("stream").setAttribute("y2", y);
     };
     const kick = () => {
@@ -1512,16 +1513,16 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     const setPour = on => {
       F.pouring = on;
       q("stream").setAttribute("display", on ? "inline" : "none");
-      q("beaker").style.transform = on ? "translate(48px,52px) rotate(38deg)" : "none";
+      q("beaker").style.transform = on ? FL_BK_POUR : FL_BK_REST;
     };
     const stopPour = () => { clearInterval(F.timer); F.timer = null; if (F.pouring) setPour(false); };
     const ctl = [];
     const lock = () => ctl.forEach(b => (b.disabled = true));
     const overfill = () => {
       if (F.done) return;
-      F.over = true; stopPour(); lock();
+      F.over = true; stopPour(); clearInterval(F.dropTimer); lock();
       msg.innerHTML = "";
-      msg.appendChild(el("p", "in-fb-bad", `✘ Преполнето! Менискусот е ${fmt(Math.max(0, F.V - cap), 2)} mL над цртата. Течност не смее да се вади од колбата, па мора да почнеш одново („Исфрли и почни одново“).`));
+      msg.appendChild(el("p", "in-fb-bad", `✘ Преполнето! Менискусот е ${fmt(Math.max(0, F.V - cap), 2)} mL над ознаката. Течност не смее да се вади од колбата, па мора да почнеш одново („Исфрли и почни одново“).`));
     };
     const add = (dv, how) => {
       if (F.dead || F.done || F.over) return;
@@ -1529,7 +1530,7 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
       if (how === "drop") {
         const dp = q("dropper"); dp.setAttribute("opacity", "1");
         clearTimeout(F.dtm); F.dtm = setTimeout(() => dp.setAttribute("opacity", "0"), 700);
-        fall("#4aa3ff", 120, -12, flY(F.Vd, cap), 320, q("fx"));
+        fall("#4aa3ff", 200, -18, flY(F.Vd, cap), 320, q("fx"));
       }
       if (F.V > cap + tol) overfill();
       kick();
@@ -1557,15 +1558,15 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     dropBtn.addEventListener("click", () => { if (F.ptr) { F.ptr = false; return; } add(drop, "drop"); });
 
     const finish = () => { stopFlask(); secLab.hidden = false; renderLab(); };
-    const chk = btn("✔ Менискусот е на цртата", "btn", () => {
+    const chk = btn("✔ Менискусот е на ознаката", "btn", () => {
       if (F.dead || F.done) return;
       stopPour();
       const d = F.V - cap;
       if (F.over || d > tol) { overfill(); return; }
       msg.innerHTML = "";
-      if (d < -tol) { msg.appendChild(el("p", "in-fb-bad", `✘ Уште не е дополнето: менискусот е ${d < -cap * 0.01 ? "значително" : "малку"} под цртата. Додај уште вода (при крајот капка по капка).`)); return; }
+      if (d < -tol) { msg.appendChild(el("p", "in-fb-bad", `✘ Уште не е дополнето: менискусот е ${d < -cap * 0.01 ? "значително" : "малку"} под ознаката. Додај уште вода (при крајот капка по капка).`)); return; }
       F.done = true; lock(); clearInterval(F.dropTimer);
-      msg.appendChild(el("p", "in-fb-ok", `✔ Точно: долниот раб на менискусот ја допира цртата (V = ${fmt(F.V, 2)} mL). Колбата се затвора со тапа и растворот се промешува со превртување. Продолжи кон титрацијата.`));
+      msg.appendChild(el("p", "in-fb-ok", `✔ Точно: долниот раб на менискусот ја допира ознаката (V = ${fmt(F.V, 2)} mL).`));
       msg.appendChild(btn("▶ Продолжи со титрацијата", "btn", finish));
     });
     const again = btn("↺ Исфрли и почни одново", "btn ghost", showFlask);

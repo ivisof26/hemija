@@ -565,7 +565,7 @@
           fields: [{ label: "c(C₂O₄²⁻), mol/L", exp: c, dec: 4, tit: true }, { label: "w(Na₂C₂O₄) во примерокот, %", exp: w, dec: 1 }],
           sol: [`c = 2,5 · ${fmt(S.ct, 4)} · ${fmt(V, 2)} / ${fmt(VA, 2)} = ${fmt(c, 4)} mol/L`, `w = ${fmt(c, 4)} · ${fmt(i.Vf, 3)} L · ${fmt(i.M, 2)} g/mol / ${fmt(i.m, 4)} g = ${fmt(w, 1)} %`] }; },
       intro: S => `<b>${fmt(S.info.m, 4)} g</b> технички Na₂C₂O₄ (M = ${fmt(S.info.M, 2)} g/mol) е растворен и разреден до <b>${fmt(S.info.Vf * 1000, 1)} mL</b>. Во ерленмаер има <b>${fmt(VA, 2)} mL</b> од тој раствор, закиселен со H₂SO₄ и загреан. Титрирај со <b>${S.sys.titrant}</b>, c = <b>${fmt(S.sys.ct, 4)} mol/L</b>. ${S.sys.data}` },
-    { id: "h2o2", grp: "Редокс", label: "H₂O₂ со KMnO₄", sym: "H₂O₂", sample: "разредена водородна пероксид (H₂O₂), закиселена со H₂SO₄", titrant: "калиум перманганат (KMnO₄)", tshort: "KMnO₄",
+    { id: "h2o2", grp: "Редокс", label: "H₂O₂ (аптечен) со KMnO₄", sym: "H₂O₂", sample: "разредена водородна пероксид (H₂O₂), закиселена со H₂SO₄", titrant: "калиум перманганат (KMnO₄)", tshort: "KMnO₄",
       ct: 0.02, ctDec: 4, nu: 2.5, crange: [0.03, 0.04], dir: 1, sig: SG.e, mk: ct => mnGen(0.68, 2, 2.5, ct),
       gen: () => { const ca = rnd(0.03, 0.04, 5); return { ca, info: { fac: 25 } }; },
       inds: [
@@ -579,9 +579,9 @@
       qa: [["Зошто H₂O₂ може да се титрира со KMnO₄ без индикатор?", "MnO₄⁻ е интензивно виолетов, а Mn²⁺ е речиси безбоен, па првата вишок капка го обојува растворот (самоиндикатор)."]],
       calc: (S, V) => { const c = 2.5 * S.ct * V / VA, g = c * S.info.fac * 34.01;
         return { hint: "n(H₂O₂) = 2,5 · n(MnO₄⁻), па c(H₂O₂) = 2,5 · c(KMnO₄) · V / V(аликвот). Примерокот е разреден 25 пати.",
-          fields: [{ label: "c(H₂O₂) во разредениот раствор, mol/L", exp: c, dec: 4, tit: true }, { label: "γ(H₂O₂) во растворот, g/L", exp: g, dec: 1 }],
+          fields: [{ label: "c(H₂O₂) во разредениот раствор, mol/L", exp: c, dec: 4, tit: true }, { label: "γ(H₂O₂) во аптечниот раствор, g/L", exp: g, dec: 1 }],
           sol: [`c = 2,5 · ${fmt(S.ct, 4)} · ${fmt(V, 2)} / ${fmt(VA, 2)} = ${fmt(c, 4)} mol/L`, `γ = ${fmt(c, 4)} · 25 · 34,01 = ${fmt(g, 1)} g/L`] }; },
-      intro: S => `<b>10,00 mL</b> раствор на H₂O₂ е разреден до <b>250,0 mL</b>. Во ерленмаер има <b>${fmt(VA, 2)} mL</b> од тој раствор, закиселен со H₂SO₄. Титрирај со <b>${S.sys.titrant}</b>, c = <b>${fmt(S.sys.ct, 4)} mol/L</b>. ${S.sys.data}` },
+      intro: S => `<b>10,00 mL</b> аптечен раствор на H₂O₂ е разреден до <b>250,0 mL</b>. Во ерленмаер има <b>${fmt(VA, 2)} mL</b> од тој раствор, закиселен со H₂SO₄. Титрирај со <b>${S.sys.titrant}</b>, c = <b>${fmt(S.sys.ct, 4)} mol/L</b>. ${S.sys.data}` },
 
     // ===== Повратна титрација =====
     { id: "caco3", grp: "Киселинско-базни", label: "CaCO₃ повратно: вишок HCl со NaOH", sym: "HCl (вишок)", sample: "раствор со вишок хлороводородна киселина (HCl)", titrant: "натриум хидроксид (NaOH)", tshort: "NaOH",
@@ -879,11 +879,12 @@
   /* ---------- Десна страна ---------- */
   const secTask = el("div", "in-step");
   const secInd = el("div", "in-step");
-  const secLab = el("div", "in-step"); secLab.hidden = true;
+  const secFlask = el("div", "in-step"); secFlask.hidden = true;
+const secLab = el("div", "in-step"); secLab.hidden = true;
   const secCalc = el("div", "in-step"); secCalc.hidden = true;
   const secX = el("div", "in-step"); secX.hidden = true;
   const secQ = el("div", "in-qs"); secQ.hidden = true;
-  right.append(secTask, secInd, secLab, secCalc, secX, secQ);
+  right.append(secTask, secInd, secFlask, secLab, secCalc, secX, secQ);
 
   function renderTask() {
     const s = S.sys;
@@ -971,8 +972,7 @@
     }
     if (S.passed) {
       indCards.forEach(c => (c.disabled = true));
-      secLab.hidden = false;
-      renderLab();
+      showFlask();
     }
   }
   function chartSVG(ind) {
@@ -1015,7 +1015,7 @@
     const ind = S.sys.inds[S.picked];
     secLab.innerHTML = "";
     stepBtns = {}; dispBtns = [];
-    secLab.appendChild(el("h4", "", "2. Титрација"));
+    secLab.appendChild(el("h4", "", "3. Титрација"));
     secLab.appendChild(el("p", "in-hint", "Следи ги чекорите по ред. Првата титрација може да ти биде ориентациона (додавај од титрантот побрзо); во следните при крајот титрирај капка по капка."));
     const sb = el("div", "in-stepbtns");
     stepBtns.pip = btn("① Со одмерна пипета пренеси " + fmt(VA, 2) + " mL од растворот на аналитот во ерленмаерот", "btn", doPip);
@@ -1225,7 +1225,7 @@
     secCalc.innerHTML = "";
     if (S.runs.length < 2) { secCalc.hidden = true; return; }
     secCalc.hidden = false;
-    secCalc.appendChild(el("h4", "", "3. Пресметка"));
+    secCalc.appendChild(el("h4", "", "4. Пресметка"));
     const avg = bestAvg();
     if (!avg) {
       secCalc.appendChild(el("p", "in-fb-bad", "Повторените титрации се разликуваат за повеќе од 0,10 mL. Направи уште една титрација (внимателно, капка по капка при крајот)."));
@@ -1360,7 +1360,7 @@
   function renderX() {
     const s = S.sys, ind = s.inds[S.picked], g = s.sig, ve = s.veq(S.ca);
     secX.innerHTML = ""; secX.hidden = false;
-    secX.appendChild(el("h4", "", "4. Дополнителни вежби"));
+    secX.appendChild(el("h4", "", "5. Дополнителни вежби"));
     /* А) грешка на индикаторот */
     const vk = S.ev.vk, err = (vk - ve) / ve * 100;
     secX.appendChild(el("h5", "ti-h5", "А) Грешка на индикаторот"));
@@ -1414,16 +1414,180 @@
     secX.append(wB, fB, rB, fbB);
   }
 
+  /* ---------- Одмерна колба: дополни до цртата (пред титрацијата) ---------- */
+  const FL_PATH = "M108,6 L108,150 C108,168 40,190 40,265 C40,330 70,362 120,362 C170,362 200,330 200,265 C200,190 132,168 132,150 L132,6 Z";
+  const FL_BULB = 0.92, FL_MAXF = 1.0352;          // дел од капацитетот во топчестиот дел; највисоко ниво (прелевање)
+  const flY = (v, cap) => { const f = v / cap; return Math.max(6, f <= FL_BULB ? 362 - f / FL_BULB * 212 : 150 - (f - FL_BULB) * 1250); };
+  let FL = null;
+  (function () {
+    if (document.getElementById("ti-vflask-css")) return;
+    const st = document.createElement("style"); st.id = "ti-vflask-css";
+    st.textContent = ".ti-vflask{max-width:560px;margin:6px auto 4px}.ti-vflask svg{display:block;width:100%;height:auto}" +
+      ".ti-vfl-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ti-vfl-hold{touch-action:none;user-select:none;-webkit-user-select:none}" +
+      ".ti-vfl-bk{transform-origin:70px -70px;transition:transform .3s ease-out}";
+    document.head.appendChild(st);
+  })();
+
+  function flaskSVG(cap) {
+    return `<svg viewBox="0 -80 470 470" role="img" aria-label="Одмерна колба од ${cap} mL со лупа за менискусот">
+  <defs>
+    <clipPath id="tiFlIn"><path d="${FL_PATH}"/></clipPath>
+    <clipPath id="tiFlLens"><circle cx="340" cy="125" r="98"/></clipPath>
+    <clipPath id="tiFlNeck"><rect x="292" y="-300" width="96" height="900"/></clipPath>
+  </defs>
+  <g class="ti-vfl-bk" data-r="beaker">
+    <path d="M12,-45 L15,-12 Q16,-8 22,-8 L58,-8 Q64,-8 65,-12 L68,-45 Z" fill="#4aa3ff" fill-opacity=".55"/>
+    <path d="M10,-70 L14,-12 Q15,-6 21,-6 L59,-6 Q65,-6 66,-12 L70,-70" fill="none" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
+    <text x="40" y="-22" font-size="12" text-anchor="middle" fill="#14406b" font-weight="700">H₂O</text>
+  </g>
+  <g data-r="dropper" opacity="0">
+    <circle cx="120" cy="-62" r="9" fill="#d64545"/>
+    <rect x="116.5" y="-54" width="7" height="34" rx="2" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
+    <path d="M116.5,-20 L123.5,-20 L120,-12 Z" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
+  </g>
+  <g clip-path="url(#tiFlIn)"><path data-r="water" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
+  <path d="${FL_PATH}" fill="none" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="100" y1="50" x2="140" y2="50" stroke="#111" stroke-width="2"/>
+  <text x="94" y="54" font-size="12" text-anchor="end" fill="#2a1f2d" font-weight="700">${cap} mL</text>
+  <line data-r="stream" x1="118" y1="-16" x2="120" y2="100" stroke="#4aa3ff" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" display="none"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur=".45s" repeatCount="indefinite"/></line>
+  <g data-r="fx"></g>
+  <circle cx="120" cy="50" r="17" fill="none" stroke="#8b7a8f" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <path d="M134,38 L270,56 M134,62 L270,194" fill="none" stroke="#8b7a8f" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <g clip-path="url(#tiFlLens)">
+    <rect x="242" y="27" width="196" height="196" fill="#fff"/>
+    <g clip-path="url(#tiFlNeck)"><path data-r="lwater" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
+    <line x1="292" y1="27" x2="292" y2="223" stroke="#6b7a8c" stroke-width="3"/>
+    <line x1="388" y1="27" x2="388" y2="223" stroke="#6b7a8c" stroke-width="3"/>
+    <line x1="262" y1="125" x2="418" y2="125" stroke="#111" stroke-width="2.5"/>
+  </g>
+  <circle cx="340" cy="125" r="98" fill="none" stroke="#6b7a8c" stroke-width="4"/>
+  <text x="402" y="119" font-size="11" fill="#2a1f2d" font-weight="700">цртка</text>
+  <text data-r="lhint" x="340" y="205" font-size="12" text-anchor="middle" fill="#7f1d1d" font-weight="700"></text>
+  <text x="340" y="246" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Лупа: ниво на очи</text>
+  <text x="120" y="384" font-size="12" text-anchor="middle" fill="#2a1f2d" font-weight="700">Одмерна колба ${cap} mL</text>
+</svg>`;
+  }
+
+  function stopFlask() {
+    if (!FL) return;
+    clearInterval(FL.timer); clearTimeout(FL.dtm); cancelAnimationFrame(FL.raf); FL.dead = true; FL = null;
+  }
+
+  function showFlask() {
+    stopFlask();
+    const cap = VA >= 100 ? 250 : 100;
+    const step = cap * 0.005, small = cap * 0.01, drop = cap * 0.0005, tol = cap * 0.001;
+    const V0 = Math.round(cap * (0.28 + Math.random() * 0.14) * 10) / 10;
+    const F = FL = { V: V0, Vd: V0, over: false, done: false, pouring: false, timer: null, dtm: null, raf: 0, dead: false, ptr: false };
+    secFlask.hidden = false; secFlask.innerHTML = "";
+    secFlask.appendChild(el("h4", "", "2. Дополни ја одмерната колба"));
+    secFlask.appendChild(el("p", "in-hint", `Пробата е растворена во одмерна колба од ${cap} mL (од неа се пипетира ${fmt(VA, 2)} mL). Дополни ја со дејонизирана вода до цртата: долниот раб на менискусот мора да ја допира цртата, ни пониско ни повисоко. Нивото го гледаш во лупата. Налевај брзо до близу, па додавај капка по капка. Ако ја преполниш, почнуваш одново.`));
+    const wrap = el("div", "ti-vflask");
+    wrap.innerHTML = flaskSVG(cap);
+    const svg = wrap.querySelector("svg");
+    const q = k => svg.querySelector('[data-r="' + k + '"]');
+    const msg = el("div", "in-feedback");
+
+    const paint = () => {
+      const y = flY(F.Vd, cap);
+      q("water").setAttribute("d", y >= 150
+        ? `M0,370 L240,370 L240,${y} L0,${y} Z`
+        : `M0,370 L240,370 L240,${y - 5} L132,${y - 5} Q120,${y + 5} 108,${y - 5} L0,${y - 5} Z`);
+      const yl = 125 + (y - 50) * 4;
+      q("lwater").setAttribute("d", `M270,300 L410,300 L410,${yl - 20} L388,${yl - 20} Q340,${yl + 20} 292,${yl - 20} L270,${yl - 20} Z`);
+      q("lhint").textContent = yl > 215 ? "↓ нивото е уште подолу" : yl < 35 ? "↑ нивото е над лупата" : "";
+      q("stream").setAttribute("y2", y);
+    };
+    const kick = () => {
+      if (F.raf) return;
+      const tick = () => {
+        F.raf = 0; if (F.dead) return;
+        const d = F.V - F.Vd;
+        if (reduce || Math.abs(d) < cap * 1e-5) F.Vd = F.V; else F.Vd += d * 0.3;
+        paint();
+        if (F.Vd !== F.V) F.raf = requestAnimationFrame(tick);
+      };
+      F.raf = requestAnimationFrame(tick);
+    };
+    const setPour = on => {
+      F.pouring = on;
+      q("stream").setAttribute("display", on ? "inline" : "none");
+      q("beaker").style.transform = on ? "translate(48px,52px) rotate(38deg)" : "none";
+    };
+    const stopPour = () => { clearInterval(F.timer); F.timer = null; if (F.pouring) setPour(false); };
+    const ctl = [];
+    const lock = () => ctl.forEach(b => (b.disabled = true));
+    const overfill = () => {
+      if (F.done) return;
+      F.over = true; stopPour(); lock();
+      msg.innerHTML = "";
+      msg.appendChild(el("p", "in-fb-bad", `✘ Преполнето! Менискусот е ${fmt(Math.max(0, F.V - cap), 2)} mL над цртата. Течност не смее да се вади од колбата, па мора да почнеш одново („Исфрли и почни одново“).`));
+    };
+    const add = (dv, how) => {
+      if (F.dead || F.done || F.over) return;
+      F.V = Math.min(cap * FL_MAXF, Math.round((F.V + dv) * 1e4) / 1e4);
+      if (how === "drop") {
+        const dp = q("dropper"); dp.setAttribute("opacity", "1");
+        clearTimeout(F.dtm); F.dtm = setTimeout(() => dp.setAttribute("opacity", "0"), 700);
+        fall("#4aa3ff", 120, -12, flY(F.Vd, cap), 320, q("fx"));
+      }
+      if (F.V > cap + tol) overfill();
+      kick();
+    };
+
+    const hold = btn("💧 Држи за да налеваш вода", "btn ti-vfl-hold");
+    const startPour = e => {
+      if (F.dead || F.done || F.over || F.timer) return;
+      if (e && e.pointerId !== undefined && hold.setPointerCapture) { try { hold.setPointerCapture(e.pointerId); } catch (x) {} }
+      setPour(true); add(step, "pour");
+      if (!F.over) F.timer = setInterval(() => add(step, "pour"), 60);
+    };
+    hold.addEventListener("pointerdown", startPour);
+    ["pointerup", "pointercancel", "pointerleave", "blur"].forEach(t => hold.addEventListener(t, stopPour));
+    hold.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startPour(); } });
+    hold.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") stopPour(); });
+
+    const plus = btn(`＋ ${fmt(small, 2)} mL`, "btn ghost", () => { setPour(true); add(small, "pour"); later(() => { if (!F.timer) setPour(false); }, 450); });
+    const dropBtn = btn(`🧴 Капалка: 1 капка (${fmt(drop, 2)} mL)`, "btn ghost");
+    dropBtn.addEventListener("pointerdown", () => {
+      F.ptr = true; add(drop, "drop");
+      clearInterval(F.dropTimer); F.dropTimer = setInterval(() => add(drop, "drop"), 220);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(t => dropBtn.addEventListener(t, () => clearInterval(F.dropTimer)));
+    dropBtn.addEventListener("click", () => { if (F.ptr) { F.ptr = false; return; } add(drop, "drop"); });
+
+    const finish = () => { stopFlask(); secLab.hidden = false; renderLab(); };
+    const chk = btn("✔ Менискусот е на цртата", "btn", () => {
+      if (F.dead || F.done) return;
+      stopPour();
+      const d = F.V - cap;
+      if (F.over || d > tol) { overfill(); return; }
+      msg.innerHTML = "";
+      if (d < -tol) { msg.appendChild(el("p", "in-fb-bad", `✘ Уште не е дополнето: менискусот е ${d < -cap * 0.01 ? "значително" : "малку"} под цртата. Додај уште вода (при крајот капка по капка).`)); return; }
+      F.done = true; lock(); clearInterval(F.dropTimer);
+      msg.appendChild(el("p", "in-fb-ok", `✔ Точно: долниот раб на менискусот ја допира цртата (V = ${fmt(F.V, 2)} mL). Колбата се затвора со тапа и растворот се промешува со превртување. Продолжи кон титрацијата.`));
+      msg.appendChild(btn("▶ Продолжи со титрацијата", "btn", finish));
+    });
+    const again = btn("↺ Исфрли и почни одново", "btn ghost", showFlask);
+    const skip = btn("Прескокни ➜", "btn ghost", () => { stopFlask(); secFlask.hidden = true; secFlask.innerHTML = ""; secLab.hidden = false; renderLab(); });
+    ctl.push(hold, plus, dropBtn, chk);
+    const row = el("div", "ti-vfl-row"); row.append(hold, plus, dropBtn);
+    const row2 = el("div", "ti-vfl-row"); row2.append(chk, again, skip);
+    secFlask.append(wrap, row, row2, msg);
+    paint();
+  }
+
   /* ---------- Старт ---------- */
   function start(id) {
     newTask(id);
     sceneReset();
     renderTask(); renderInd();
+    stopFlask(); secFlask.hidden = true; secFlask.innerHTML = "";
     secLab.hidden = true; secLab.innerHTML = "";
     secCalc.hidden = true; secCalc.innerHTML = "";
     secX.hidden = true; secX.innerHTML = ""; chartMode = 0;
     secQ.hidden = true; renderQ();
   }
   start("");
-  window.__titracija = { indColor, css, SYS, evalInd, Vat, Vend, curNow, getS: () => S, start };
+  window.__titracija = { indColor, css, SYS, evalInd, Vat, Vend, curNow, getS: () => S, start, getFlask: () => FL };
 })();

@@ -1415,7 +1415,7 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   }
 
           /* ---------- Волуметриска колба: дополни до ознаката (пред титрацијата) ---------- */
-  const FL_PATH = "M170,0 L170,215 C170,250 108,275 105,325 C102,365 140,385 190,385 C240,385 278,365 275,325 C272,275 210,250 210,215 L210,0 Z";
+  const FL_PATH = "M170,0 L170,215 C170,262 92,268 92,328 C92,368 104,385 130,385 L250,385 C276,385 288,368 288,328 C288,268 210,262 210,215 L210,0 Z";
   const FL_BULB = 0.90, FL_K = 1550, FL_MAXF = FL_BULB + 215 / FL_K;   // дел од капацитетот под вратот; px по единица дел во вратот; највисоко ниво
   const flY = (v, cap) => { const f = v / cap; return Math.max(0, f <= FL_BULB ? 385 - f / FL_BULB * 170 : 215 - (f - FL_BULB) * FL_K); };
   const FL_BK_REST = "translate(120px,-150px) rotate(0deg)", FL_BK_POUR = "translate(190px,-12px) rotate(40deg)";
@@ -1448,6 +1448,8 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   </g>
   <g clip-path="url(#tiFlIn)"><path data-r="water" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
   <path d="${FL_PATH}" fill="none" stroke="#6b7a8c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M112,318 C108,340 112,358 124,370 M178,6 L178,200" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M163,0 L217,0" fill="none" stroke="#6b7a8c" stroke-width="6" stroke-linecap="round"/>
   <line x1="170" y1="60" x2="210" y2="60" stroke="#111" stroke-width="2.5"/>
   <text x="222" y="66" font-size="15" fill="#2a1f2d" font-weight="700">${cap} mL</text>
   <g data-r="stopper" style="transform:translateY(-46px);opacity:0;transition:transform .5s ease-out,opacity .3s">

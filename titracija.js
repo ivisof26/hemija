@@ -1415,9 +1415,12 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   }
 
           /* ---------- Волуметриска колба: дополни до ознаката (пред титрацијата) ---------- */
-  const FL_PATH = "M170,0 L170,215 C170,262 92,268 92,328 C92,368 104,385 130,385 L250,385 C276,385 288,368 288,328 C288,268 210,262 210,215 L210,0 Z";
+  const FL_BOT = 430;   // дното на колбата (y)
+  const FL_BODY = "L170,215 C170,256 100,272 100,350 C100,402 128,430 162,430 L218,430 C252,430 280,402 280,350 C280,272 210,256 210,215 L210,0";
+  const FL_PATH = "M170,0 " + FL_BODY + " L210,0 Z";   // затворена форма (за исечок на водата)
+  const FL_OUT = "M170,0 " + FL_BODY;   // видлива контура (отворена на врвот)
   const FL_BULB = 0.90, FL_K = 1550, FL_MAXF = FL_BULB + 215 / FL_K;   // дел од капацитетот под вратот; px по единица дел во вратот; највисоко ниво
-  const flY = (v, cap) => { const f = v / cap; return Math.max(0, f <= FL_BULB ? 385 - f / FL_BULB * 170 : 215 - (f - FL_BULB) * FL_K); };
+  const flY = (v, cap) => { const f = v / cap; return Math.max(0, f <= FL_BULB ? FL_BOT - f / FL_BULB * (FL_BOT - 215) : 215 - (f - FL_BULB) * FL_K); };
   const FL_BK_REST = "translate(120px,-150px) rotate(0deg)", FL_BK_POUR = "translate(190px,-12px) rotate(40deg)";
   let FL = null;
   (function () {
@@ -1430,9 +1433,10 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   })();
 
   function flaskSVG(cap) {
-    return `<svg viewBox="0 -160 560 590" role="img" aria-label="Волуметриска колба од ${cap} mL со лупа за менискусот">
+    return `<svg viewBox="0 -160 560 645" role="img" aria-label="Волуметриска колба од ${cap} mL со лупа за менискусот">
   <defs>
     <clipPath id="tiFlIn"><path d="${FL_PATH}"/></clipPath>
+    <linearGradient id="tiFlGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dbe9f6" stop-opacity=".55"/><stop offset=".5" stop-color="#f4f9fe" stop-opacity=".25"/><stop offset="1" stop-color="#c9dcec" stop-opacity=".5"/></linearGradient>
     <clipPath id="tiFlLens"><circle cx="440" cy="130" r="105"/></clipPath>
     <clipPath id="tiFlNeck"><rect x="360" y="-300" width="160" height="900"/></clipPath>
   </defs>
@@ -1447,10 +1451,17 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     <path d="M185,-30 L195,-30 L190,-20 Z" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
   </g>
   <g clip-path="url(#tiFlIn)"><path data-r="water" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
-  <path d="${FL_PATH}" fill="none" stroke="#6b7a8c" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M112,318 C108,340 112,358 124,370 M178,6 L178,200" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
-  <path d="M163,0 L217,0" fill="none" stroke="#6b7a8c" stroke-width="6" stroke-linecap="round"/>
-  <line x1="170" y1="60" x2="210" y2="60" stroke="#111" stroke-width="2.5"/>
+  <path d="${FL_PATH}" fill="url(#tiFlGlass)" stroke="none"/>
+  <path d="M115,356 C116,392 130,414 154,423" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/>
+  <path d="M122,318 C127,300 145,287 163,280" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M176,24 L176,190" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M166,424 L214,424" fill="none" stroke="#6b7a8c" stroke-opacity=".35" stroke-width="2"/>
+  <path d="${FL_OUT}" fill="none" stroke="#6b7a8c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="190" cy="0" rx="22" ry="4.5" fill="#eef5fb" fill-opacity=".8" stroke="#6b7a8c" stroke-width="3.5"/>
+  <text x="190" y="366" font-size="17" text-anchor="middle" fill="#3b4a5c" font-weight="700" opacity=".8">${cap} mL</text>
+  <text x="190" y="386" font-size="13" text-anchor="middle" fill="#3b4a5c" opacity=".8">20 °C</text>
+  <path d="M170,60 Q190,52 210,60" fill="none" stroke="#111" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M170,60 Q190,68 210,60" fill="none" stroke="#111" stroke-width="2.6"/>
   <text x="222" y="66" font-size="15" fill="#2a1f2d" font-weight="700">${cap} mL</text>
   <g data-r="stopper" style="transform:translateY(-46px);opacity:0;transition:transform .5s ease-out,opacity .3s">
     <path d="M174,-2 L206,-2 L202,18 L178,18 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
@@ -1472,7 +1483,7 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   <text x="440" y="119" font-size="13" text-anchor="middle" fill="#2a1f2d" font-weight="700">ознака</text>
   <text x="440" y="266" font-size="15" text-anchor="middle" fill="#2a1f2d" font-weight="700">Лупа: ниво на очи</text>
   <text data-r="lhint" x="440" y="292" font-size="15" text-anchor="middle" fill="#b91c1c" font-weight="700"></text>
-  <text x="190" y="418" font-size="15" text-anchor="middle" fill="#2a1f2d" font-weight="700">Волуметриска колба ${cap} mL</text>
+  <text x="190" y="473" font-size="15" text-anchor="middle" fill="#2a1f2d" font-weight="700">Волуметриска колба ${cap} mL</text>
 </svg>`;
   }
 
@@ -1499,8 +1510,8 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     const paint = () => {
       const y = flY(F.Vd, cap);
       q("water").setAttribute("d", y >= 215
-        ? `M0,400 L400,400 L400,${y} L0,${y} Z`
-        : `M0,400 L400,400 L400,${y - 7} L210,${y - 7} Q190,${y + 7} 170,${y - 7} L0,${y - 7} Z`);
+        ? `M0,500 L400,500 L400,${y} L0,${y} Z`
+        : `M0,500 L400,500 L400,${y - 7} L210,${y - 7} Q190,${y + 7} 170,${y - 7} L0,${y - 7} Z`);
       const yl = 130 + (y - 60) * 4;
       q("lwater").setAttribute("d", `M340,400 L550,400 L550,${yl - 28} L520,${yl - 28} Q440,${yl + 28} 360,${yl - 28} L340,${yl - 28} Z`);
       q("lhint").textContent = yl > 230 ? "↓ нивото е под ознаката" : yl < 35 ? "↑ нивото е над ознаката" : "";

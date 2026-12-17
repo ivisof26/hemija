@@ -1421,7 +1421,38 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   const FL_OUT = "M170,0 " + FL_BODY;   // видлива контура (отворена на врвот)
   const FL_BULB = 0.90, FL_K = 1550, FL_MAXF = FL_BULB + 215 / FL_K;   // дел од капацитетот под вратот; px по единица дел во вратот; највисоко ниво
   const flY = (v, cap) => { const f = v / cap; return Math.max(0, f <= FL_BULB ? FL_BOT - f / FL_BULB * (FL_BOT - 215) : 215 - (f - FL_BULB) * FL_K); };
-  const FL_BK_REST = "translate(120px,-150px) rotate(0deg)", FL_BK_POUR = "translate(190px,-12px) rotate(40deg)";
+  const FL_BK_REST = "translate(120px,-150px) rotate(0deg)", FL_BK_POUR = "translate(171.2px,-62px) rotate(40deg)";
+  const FL_BW_REST = "rotate(0deg) translate(0px,40px)", FL_BW_POUR = "rotate(-40deg) translate(0px,-2.5px)";   // вода во чашата: останува хоризонтална кога чашата се навалува
+  // млаз: излегува хоризонтално од работ на чашата, прави лак и паѓа во средината на вратот
+  const FL_X0 = 181, FL_Y0 = -59.5, FL_A = 9.5, FL_TAU = 13, FL_G = 0.17;   // хоризонтална брзина при работ и забрзување надолу (парабола)
+  const flT = y => Math.sqrt(Math.max(0, (y - FL_Y0 - 1.8) / FL_G));
+  const flStreamX = y => FL_X0 + FL_A * (1 - Math.exp(-flT(y) / FL_TAU));
+  const flW = y => 2.2 + 4.2 * Math.pow(1 + Math.max(0, y - FL_Y0 - 1.8) / 14, -0.8);   // млазот се стенчува додека паѓа и забрзува
+  function flStream(yEnd) {
+    const P = [];   // [x, y, ширина]
+    for (let i = 0; i <= 14; i++) {
+      const u = i / 14, px = FL_X0 - 36 + 36 * u, d = Math.min(1, Math.max(0, (px - 171.2 + 24) / 33.8)), dip = 3.6 * d * d * (3 - 2 * d);
+      const top = FL_Y0 - 5 + dip, bot = FL_Y0 + 5, ramp = Math.min(1, u * 4), w = Math.max((bot - top) * ramp, 0.4);
+      P.push([px, bot - w / 2, w]);   // слој вода што ја следи површината на водата и се спушта кон работ
+    }   // слој вода внатре во чашата, до работ
+    const tEnd = flT(yEnd), N = 28;
+    for (let i = 1; i <= N; i++) {
+      const t = tEnd * i / N;
+      { const yy = FL_Y0 + 1.8 + FL_G * t * t; P.push([FL_X0 + FL_A * (1 - Math.exp(-t / FL_TAU)), yy, flW(yy) * (1 + 0.05 * Math.sin(t * 0.55))]); }
+    }
+    const Lf = [], Rg = [];
+    P.forEach((p, i) => {
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+      let tx = b[0] - a[0], ty = b[1] - a[1]; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
+      Lf.push([p[0] - ty * p[2] / 2, p[1] + tx * p[2] / 2]); Rg.push([p[0] + ty * p[2] / 2, p[1] - tx * p[2] / 2]);
+    });
+    const smooth = E => { for (let k = 0; k < 6; k++) { const C = E.map(q => q.slice()); for (let i = 1; i < E.length - 1; i++) { E[i][0] = (C[i - 1][0] + 2 * C[i][0] + C[i + 1][0]) / 4; E[i][1] = (C[i - 1][1] + 2 * C[i][1] + C[i + 1][1]) / 4; } } return E; };
+    smooth(Lf); smooth(Rg);
+    const f = p => p[0].toFixed(1) + "," + p[1].toFixed(1);
+    return { d: "M" + Lf.map(f).join(" L") + " L" + Rg.reverse().map(f).join(" L") + " Z", h: "M" + P.slice(17).map(p => f([p[0] - 0.6, p[1]])).join(" L") };
+  }
+
+
   let FL = null;
   (function () {
     if (document.getElementById("ti-flask-css")) return;
@@ -1437,12 +1468,13 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   <defs>
     <clipPath id="tiFlIn"><path d="${FL_PATH}"/></clipPath>
     <linearGradient id="tiFlGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dbe9f6" stop-opacity=".55"/><stop offset=".5" stop-color="#f4f9fe" stop-opacity=".25"/><stop offset="1" stop-color="#c9dcec" stop-opacity=".5"/></linearGradient>
+    <clipPath id="tiBkIn"><path d="M-107,-60 L-105,110 Q-104,116 -96,116 L-14,116 Q-3,116 -1,110 L-1.2,28 Q-0.4,8 11.5,-1.5 L-27,-48 Z"/></clipPath>
     <clipPath id="tiFlLens"><circle cx="440" cy="130" r="105"/></clipPath>
     <clipPath id="tiFlNeck"><rect x="360" y="-300" width="160" height="900"/></clipPath>
   </defs>
   <g class="ti-vfl-bk" data-r="beaker" style="transform:${FL_BK_REST}">
-    <path d="M-107,40 L-105,110 Q-104,116 -96,116 L-14,116 Q-6,116 -5,110 L-3,40 Z" fill="#4aa3ff" fill-opacity=".55"/>
-    <path d="M-110,0 L-106,112 Q-105,120 -96,120 L-14,120 Q-5,120 -4,112 L0,0" fill="none" stroke="#6b7a8c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <g clip-path="url(#tiBkIn)"><g data-r="bkw" style="transform:${FL_BW_REST};transition:transform .3s ease-out"><path d="M-400,0 L-24,0 C-8,0 0,1.6 9.8,3.6 L9.8,400 L-400,400 Z" fill="#4aa3ff" fill-opacity=".55"/><path d="M-400,0 L-24,0 C-8,0 0,1.6 9.8,3.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></g></g>
+    <path d="M-115,-3 Q-110,-2 -110,0 L-106,112 Q-105,120 -96,120 L-14,120 Q-5,120 -4,112 L-1.5,28 Q-0.5,9 9.8,3.4" fill="none" stroke="#6b7a8c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
     <text x="-55" y="88" font-size="18" text-anchor="middle" fill="#14406b" font-weight="700">H₂O</text>
   </g>
   <g data-r="dropper" opacity="0">
@@ -1460,15 +1492,18 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   <ellipse cx="190" cy="0" rx="22" ry="4.5" fill="#eef5fb" fill-opacity=".8" stroke="#6b7a8c" stroke-width="3.5"/>
   <text x="190" y="366" font-size="17" text-anchor="middle" fill="#3b4a5c" font-weight="700" opacity=".8">${cap} mL</text>
   <text x="190" y="386" font-size="13" text-anchor="middle" fill="#3b4a5c" opacity=".8">20 °C</text>
-  <path d="M170,60 Q190,52 210,60" fill="none" stroke="#111" stroke-opacity=".3" stroke-width="2"/>
-  <path d="M170,60 Q190,68 210,60" fill="none" stroke="#111" stroke-width="2.6"/>
+  <path d="M168,60 Q190,52 212,60" fill="none" stroke="#111" stroke-opacity=".3" stroke-width="2"/>
   <text x="222" y="66" font-size="15" fill="#2a1f2d" font-weight="700">${cap} mL</text>
   <g data-r="stopper" style="transform:translateY(-46px);opacity:0;transition:transform .5s ease-out,opacity .3s">
     <path d="M174,-2 L206,-2 L202,18 L178,18 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
     <path d="M156,-14 L224,-14 L224,-2 L156,-2 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
     <path d="M162,-14 L170,-28 L210,-28 L218,-14 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
   </g>
-  <line data-r="stream" x1="190" y1="-12" x2="190" y2="100" stroke="#4aa3ff" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" display="none"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur=".45s" repeatCount="indefinite"/></line>
+  <path data-r="stream" d="" fill="#9cccff" display="none"/>
+  <path data-r="streamh" d="" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="9 12" display="none"><animate attributeName="stroke-dashoffset" from="0" to="-21" dur=".35s" repeatCount="indefinite"/></path>
+  <ellipse data-r="rip" cx="190" cy="100" rx="6" ry="2" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" display="none"><animate attributeName="rx" values="4;16" dur=".5s" repeatCount="indefinite"/><animate attributeName="ry" values="1.2;4" dur=".5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur=".5s" repeatCount="indefinite"/></ellipse>
+  <path d="M168,0 A22,4.5 0 0 0 212,0" fill="none" stroke="#6b7a8c" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M170,60 Q190,67.6 210,60" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="butt"/>
   <g data-r="fx"></g>
   <circle cx="190" cy="60" r="27" fill="none" stroke="#8b7a8f" stroke-width="1.4" stroke-dasharray="3 3"/>
   <path d="M208,40 L350,76 M208,80 L350,184" fill="none" stroke="#8b7a8f" stroke-width="1.3" stroke-dasharray="3 3"/>
@@ -1515,7 +1550,8 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
       const yl = 130 + (y - 60) * 4;
       q("lwater").setAttribute("d", `M340,400 L550,400 L550,${yl - 28} L520,${yl - 28} Q440,${yl + 28} 360,${yl - 28} L340,${yl - 28} Z`);
       q("lhint").textContent = yl > 230 ? "↓ нивото е под ознаката" : yl < 35 ? "↑ нивото е над ознаката" : "";
-      q("stream").setAttribute("y2", y);
+      const st = flStream(y); q("stream").setAttribute("d", st.d); q("streamh").setAttribute("d", st.h);
+      const rp = q("rip"); rp.setAttribute("cx", flStreamX(y).toFixed(1)); rp.setAttribute("cy", y);
     };
     const kick = () => {
       if (F.raf) return;
@@ -1530,8 +1566,9 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     };
     const setPour = on => {
       F.pouring = on;
-      q("stream").setAttribute("display", on ? "inline" : "none");
+      ["stream", "streamh", "rip"].forEach(k => q(k).setAttribute("display", on ? "inline" : "none"));
       q("beaker").style.transform = on ? FL_BK_POUR : FL_BK_REST;
+      q("bkw").style.transform = on ? FL_BW_POUR : FL_BW_REST;
     };
     const stopPour = () => { clearInterval(F.timer); F.timer = null; if (F.pouring) setPour(false); };
     const ctl = [];

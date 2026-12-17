@@ -1485,9 +1485,12 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     <text x="-66" y="86" font-size="17" text-anchor="middle" fill="#14406b" font-weight="700">H₂O</text>
   </g>
   <g data-r="dropper" opacity="0">
-    <circle cx="190" cy="-84" r="12" fill="#d64545"/>
-    <rect x="185" y="-72" width="10" height="42" rx="2" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
-    <path d="M185,-30 L195,-30 L190,-20 Z" fill="#fff" fill-opacity=".7" stroke="#6b7a8c" stroke-width="1.5"/>
+    <path d="M186.5,-108 L186.5,-44 L190.6,-21 L189.4,-21 L193.5,-44 L193.5,-108 Z" fill="#f4f8fb" fill-opacity=".85" stroke="#6b7a8c" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M187.3,-62 L187.3,-44 L190.5,-23 L189.5,-23 L192.7,-44 L192.7,-62 Z" fill="#4aa3ff" fill-opacity=".55"/>
+    <path d="M188.2,-104 L188.2,-66" stroke="#fff" stroke-opacity=".9" stroke-width="1.2" stroke-linecap="round"/>
+    <rect x="184.5" y="-112" width="11" height="4.5" rx="2" fill="#f4f8fb" stroke="#6b7a8c" stroke-width="1.5"/>
+    <path d="M186,-112 C185.2,-117 184,-120 184.2,-126 C184.5,-131 187.5,-134 190,-134 C192.5,-134 195.5,-131 195.8,-126 C196,-120 194.8,-117 194,-112 Z" fill="#d64545" stroke="#9f2d2d" stroke-width="1.1"/>
+    <path d="M187,-116 C186.5,-121 186.8,-127 188.2,-130" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
   </g>
   <g clip-path="url(#tiFlIn)"><path data-r="water" d="" fill="#4aa3ff" fill-opacity=".55"/></g>
   <path d="${FL_PATH}" fill="url(#tiFlGlass)" stroke="none"/>

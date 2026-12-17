@@ -1468,14 +1468,21 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
   <defs>
     <clipPath id="tiFlIn"><path d="${FL_PATH}"/></clipPath>
     <linearGradient id="tiFlGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dbe9f6" stop-opacity=".55"/><stop offset=".5" stop-color="#f4f9fe" stop-opacity=".25"/><stop offset="1" stop-color="#c9dcec" stop-opacity=".5"/></linearGradient>
-    <clipPath id="tiBkIn"><path d="M-107,-60 L-105,110 Q-104,116 -96,116 L-14,116 Q-3,116 -1,110 L-1.2,28 Q-0.4,8 11.5,-1.5 L-27,-48 Z"/></clipPath>
+    <clipPath id="tiBkIn"><path d="M-106,-60 L-106,112 Q-106,118 -100,118 L-10,118 Q-4,118 -4,112 L-4,16 Q-4,8 11.5,-1.5 L-27,-48 Z"/></clipPath>
     <clipPath id="tiFlLens"><circle cx="440" cy="130" r="105"/></clipPath>
     <clipPath id="tiFlNeck"><rect x="360" y="-300" width="160" height="900"/></clipPath>
   </defs>
+  <path data-r="stream" d="" fill="#9ccdff" display="none"/>
+  <path data-r="streamh" d="" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="9 12" display="none"><animate attributeName="stroke-dashoffset" from="0" to="-21" dur=".35s" repeatCount="indefinite"/></path>
+  <ellipse data-r="rip" cx="190" cy="100" rx="6" ry="2" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" display="none"><animate attributeName="rx" values="4;16" dur=".5s" repeatCount="indefinite"/><animate attributeName="ry" values="1.2;4" dur=".5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur=".5s" repeatCount="indefinite"/></ellipse>
   <g class="ti-vfl-bk" data-r="beaker" style="transform:${FL_BK_REST}">
-    <g clip-path="url(#tiBkIn)"><g data-r="bkw" style="transform:${FL_BW_REST};transition:transform .3s ease-out"><path d="M-400,0 L-24,0 C-8,0 0,1.6 9.8,3.6 L9.8,400 L-400,400 Z" fill="#4aa3ff" fill-opacity=".55"/><path d="M-400,0 L-24,0 C-8,0 0,1.6 9.8,3.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></g></g>
-    <path d="M-115,-3 Q-110,-2 -110,0 L-106,112 Q-105,120 -96,120 L-14,120 Q-5,120 -4,112 L-1.5,28 Q-0.5,9 9.8,3.4" fill="none" stroke="#6b7a8c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="-55" y="88" font-size="18" text-anchor="middle" fill="#14406b" font-weight="700">H₂O</text>
+    <g clip-path="url(#tiBkIn)"><g data-r="bkw" style="transform:${FL_BW_REST};transition:transform .3s ease-out"><path d="M-400,0 L-24,0 C-8,0 0,1.6 9.8,3.6 L9.8,400 L-400,400 Z" fill="#9ccdff"/><path d="M-400,0 L-24,0 C-8,0 0,1.6 9.8,3.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></g></g>
+    <path d="M-108,110 Q-108,118 -100,118 L-10,118 Q-4,118 -4,110 L-4,16 L-108,16 Z" fill="url(#tiFlGlass)" opacity=".55"/>
+    <rect x="-100" y="60" width="62" height="40" rx="4" fill="#fff" fill-opacity=".55"/>
+    <g stroke="#6b7a8c" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M-106,34 L-88,34 M-106,52 L-96,52 M-106,70 L-88,70 M-106,88 L-96,88 M-106,106 L-88,106"/></g>
+    <path d="M-97,16 L-97,104" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M-111,-2 Q-108,-3 -108,1 L-108,110 Q-108,120 -98,120 L-12,120 Q-2,120 -2,110 L-2,16 Q-2,6 9.8,3.4" fill="none" stroke="#6b7a8c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="-66" y="86" font-size="17" text-anchor="middle" fill="#14406b" font-weight="700">H₂O</text>
   </g>
   <g data-r="dropper" opacity="0">
     <circle cx="190" cy="-84" r="12" fill="#d64545"/>
@@ -1499,9 +1506,6 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     <path d="M156,-14 L224,-14 L224,-2 L156,-2 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
     <path d="M162,-14 L170,-28 L210,-28 L218,-14 Z" fill="#dbe7f3" stroke="#6b7a8c" stroke-width="3" stroke-linejoin="round"/>
   </g>
-  <path data-r="stream" d="" fill="#9cccff" display="none"/>
-  <path data-r="streamh" d="" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="9 12" display="none"><animate attributeName="stroke-dashoffset" from="0" to="-21" dur=".35s" repeatCount="indefinite"/></path>
-  <ellipse data-r="rip" cx="190" cy="100" rx="6" ry="2" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" display="none"><animate attributeName="rx" values="4;16" dur=".5s" repeatCount="indefinite"/><animate attributeName="ry" values="1.2;4" dur=".5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur=".5s" repeatCount="indefinite"/></ellipse>
   <path d="M168,0 A22,4.5 0 0 0 212,0" fill="none" stroke="#6b7a8c" stroke-width="3.5" stroke-linecap="round"/>
   <path d="M170,60 Q190,67.6 210,60" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="butt"/>
   <g data-r="fx"></g>
@@ -1566,7 +1570,9 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     };
     const setPour = on => {
       F.pouring = on;
-      ["stream", "streamh", "rip"].forEach(k => q(k).setAttribute("display", on ? "inline" : "none"));
+      clearTimeout(F.stTimer);
+      const showSt = v => ["stream", "streamh", "rip"].forEach(k => q(k).setAttribute("display", v ? "inline" : "none"));
+      if (on) { showSt(false); F.stTimer = setTimeout(() => { if (F.pouring) showSt(true); }, 330); } else showSt(false);
       q("beaker").style.transform = on ? FL_BK_POUR : FL_BK_REST;
       q("bkw").style.transform = on ? FL_BW_POUR : FL_BW_REST;
     };
@@ -1603,7 +1609,7 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     hold.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startPour(); } });
     hold.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") stopPour(); });
 
-    const plus = btn(`＋ ${fmt(small, 2)} mL`, "btn ghost", () => { setPour(true); add(small, "pour"); later(() => { if (!F.timer) setPour(false); }, 450); });
+    const plus = btn(`＋ ${fmt(small, 2)} mL`, "btn ghost", () => { setPour(true); add(small, "pour"); later(() => { if (!F.timer) setPour(false); }, 800); });
     const dropBtn = btn(`🧴 Капалка: 1 капка (${fmt(drop, 2)} mL)`, "btn ghost");
     dropBtn.addEventListener("pointerdown", () => {
       F.ptr = true; add(drop, "drop");

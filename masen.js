@@ -688,7 +688,7 @@
     const others = shuffle(same).concat(shuffle(cls)).concat(shuffle(rest)).concat(shuffle(D.filter(x => x !== d))).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
     const opts = shuffle([d].concat(others)).map(x => ({ v: x.id, t: x.n + " (" + sub(x.f) + ")", ok: x === d }));
     return {
-      d, opt: { hl: hasM(d) ? [S.M] : [] }, hideName: true, title: "Кое соединение дава овој спектар?",
+      d, opt: { hl: hasM(d) ? [S.M] : [] }, hideName: true, title: "Кое соединение го дава овој спектар?",
       sub: hasM(d) ? `M⁺• е на m/z ${S.M}${S.M % 2 ? " (непарна маса: размислете за азот)" : ""}. Основен пик: m/z ${S.base}.` : `M⁺• е многу слаб или го нема. Основен пик: m/z ${S.base}.`,
       options: opts, why: `${d.n} (${sub(d.f)}). ${d.note}`, reveal: d
     };

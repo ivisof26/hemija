@@ -538,7 +538,7 @@
   }
 
   // експорт за тестирање
-  window.MassSpec = { D, spectrum, parseF, nomMass, pattern, LOSS, FRAG_REF, CLASS_GUIDE };
+  window.MassSpec = { difficulty, D, spectrum, parseF, nomMass, pattern, LOSS, FRAG_REF, CLASS_GUIDE };
 
   // ---------- UI ----------
   const root = document.getElementById("ms-root");
@@ -696,7 +696,7 @@
   const GEN = { mol: qMol, base: qBase, nitro: qNitro, loss: qLoss, halo: qHalo, frag: qFrag, id: qId };
 
   // ---------- состојба и приказ ----------
-  const st = { tab: "ex", level: 0, type: "all", ok: 0, n: 0, streak: 0, cur: null, done: false, dcl: "all", dok: 0, dn: 0, draw: null, mol: { atoms: [], bonds: [], hist: [] } };
+  const st = { tab: "ex", level: 0, type: "all", ok: 0, n: 0, streak: 0, cur: null, done: false, dcl: "all", dm: "all", dok: 0, dn: 0, draw: null, mol: { atoms: [], bonds: [], hist: [] } };
   root.textContent = "";
   const tabs = el("div", "ms-tabs");
   const body = el("div", "ms-body");
@@ -982,8 +982,30 @@
   const nameOk = (d, t) => nameVariants(d).indexOf(normN(t)) >= 0;
   const findByName = t => D.find(x => nameOk(x, t));
 
+  // ниво на тежина: 1 = лесно, 2 = средно, 3 = тешко (според тоа колку јасно се гледа M⁺•, дали има препознатлив
+  // изотопски образец (Cl, Br, S), колку изомери со иста формула има во збирката и колку е долг/разгранет спектарот)
+  const DIFF_OVR = {};
+  function difficulty(d) {
+    if (DIFF_OVR[d.id]) return DIFF_OVR[d.id];
+    const c = parseF(d.f), S = spectrum(d);
+    let sc = 2;
+    if (c.Cl || c.Br) sc -= 2; else if (c.S || c.I) sc -= 1;
+    if (!hasM(d)) sc += d.noM ? 3 : 2; else if (d.fr[0][1] >= 60) sc -= 1;
+    if (/арен|халоарен|нитрил/.test(d.cl) && hasM(d)) sc -= 1;
+    if (d.cl === "неорганско") sc -= 2;
+    const iso = D.filter(x => x !== d && x.f === d.f).length;
+    sc += Math.min(iso, 3);
+    if (S.M <= 46) sc -= 1;
+    if (S.M > 130 || S.peaks.length > 14) sc += 1;
+    return sc <= 1 ? 1 : sc <= 3 ? 2 : 3;
+  }
+  const LEVELS = [["all", "Сите нивоа"], ["1", "🟢 Лесно"], ["2", "🟡 Средно"], ["3", "🔴 Тешко"]];
+  const drawPool = () => D.filter(d => (st.dcl === "all" || d.cl === st.dcl) && (st.dm === "all" || String(difficulty(d)) === st.dm));
+
   function pickDraw() {
-    const pool = D.filter(d => st.dcl === "all" || d.cl === st.dcl);
+    st.dmEmpty = false;
+    let pool = drawPool();
+    if (!pool.length) { st.dm = "all"; st.dmEmpty = true; pool = drawPool(); }
     let d, tries = 0;
     do { d = pick(pool); tries++; } while (st.draw && d === st.draw.d && pool.length > 1 && tries < 8);
     st.draw = { d, shown: false, hint: false };
@@ -997,13 +1019,18 @@
     [["all", "Сите класи"]].concat(classes.map(c => [c, c])).forEach(([v, t]) => { const o = el("option", "", t); o.value = v; cls.appendChild(o); });
     cls.value = st.dcl;
     cls.addEventListener("change", () => { st.dcl = cls.value; pickDraw(); render(); });
+    const mass = el("select", "ms-sel"); mass.setAttribute("aria-label", "Тежина");
+    LEVELS.forEach(([v, t]) => { const o = el("option", "", t); o.value = v; mass.appendChild(o); });
+    mass.value = st.dm;
+    mass.addEventListener("change", () => { st.dm = mass.value; pickDraw(); render(); });
     const sc = el("span", "ms-score", `Погодено: ${st.dok} / ${st.dn}`);
     const nw = el("button", "ms-link", "Нова задача"); nw.type = "button";
     nw.addEventListener("click", () => { pickDraw(); render(); });
-    bar.append(cls, sc, nw);
+    bar.append(cls, mass, sc, nw);
     body.appendChild(bar);
 
     if (!st.draw) pickDraw();
+    if (st.dmEmpty) { body.appendChild(el("p", "ms-note", "Нема соединенија од таа класа на избраното ниво, па се прикажани „Сите нивоа“.")); st.dmEmpty = false; }
     const q = st.draw, d = q.d, S = spectrum(d);
     const card = el("div", "ms-card");
     card.appendChild(el("h3", "ms-q", "Кое соединение го дава овој спектар?"));
@@ -1780,7 +1807,7 @@
      "Погледни M+1 и M+2: M+2 ≈ 32 % → Cl; ≈ 97 % → Br; ≈ 4–5 % → S. M+1 (≈ 1,1 % по С атом) ја кажува приближно бројката на јаглеродни атоми.",
      "Пресметај ги разликите M − m/z и препознај ги загубените честички.",
      "Препознај ги карактеристичните јони (77, 91, 105, 43, 31, 45…) и основниот пик.",
-     "Состави структура што ги објаснува сите пикови и провери ги фрагментите."].forEach(x => ul.appendChild(el("li", "", x)));
+     "Состави структура што ги објаснува сите пикови и провери ги отпадоците."].forEach(x => ul.appendChild(el("li", "", x)));
     c.appendChild(ul);
     c.appendChild(el("p", "ms-note", "Спектрите се за вежбање: m/z и изотопските групи се пресметани, а релативните интензитети се ориентациони (во реални спектри зависат од уредот и условите)."));
     body.appendChild(c);

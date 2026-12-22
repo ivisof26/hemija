@@ -707,6 +707,63 @@
     tabs.appendChild(b);
   });
 
+
+  // ---------- странична фиока со табели за помош (како на испит) ----------
+  const ISO_TBL = [
+    ["1 Cl", "M : M+2", "100 : 32  (≈ 3 : 1)"], ["2 Cl", "M : M+2 : M+4", "100 : 64 : 10  (≈ 9 : 6 : 1)"], ["3 Cl", "M : M+2 : M+4 : M+6", "100 : 96 : 31 : 3"],
+    ["1 Br", "M : M+2", "100 : 97  (≈ 1 : 1)"], ["2 Br", "M : M+2 : M+4", "51 : 100 : 49  (≈ 1 : 2 : 1)"], ["3 Br", "M : M+2 : M+4 : M+6", "34 : 100 : 97 : 32"],
+    ["1 Br + 1 Cl", "M : M+2 : M+4", "77 : 100 : 24"], ["1 Br + 2 Cl", "M : M+2 : M+4 : M+6", "62 : 100 : 45 : 6"],
+    ["1 S", "M+2", "≈ 4,4 % од M"], ["C атоми", "M+1", "≈ 1,1 % од M по секој C атом (n(C) ≈ (M+1)/M · 100 / 1,1)"],
+    ["Азотно правило", "M⁺•", "непарна маса → непарен број N; парна маса → 0 или парен број N"]
+  ];
+  const DOCK_TABS = [["frag", "Јони (m/z)"], ["loss", "Загуби (M−x)"], ["cls", "По класа"], ["iso", "Изотопи"]];
+  st.dock = false; st.dockTab = "frag"; st.dockQ = "";
+  const dockBtn = el("button", "ms-dockbtn", "📋 Табели за помош"); dockBtn.type = "button"; dockBtn.setAttribute("aria-expanded", "false");
+  const dock = el("aside", "ms-dock"); dock.hidden = true; dock.setAttribute("aria-label", "Табели за помош");
+  const dockHead = el("div", "ms-dock-h");
+  const dockClose = el("button", "ms-link", "✕ затвори"); dockClose.type = "button";
+  dockHead.append(el("strong", "", "📋 Табели за помош"), dockClose);
+  const dockTabs = el("div", "ms-dock-tabs");
+  const dockQ = el("input", "ms-sel ms-dock-q"); dockQ.type = "search"; dockQ.placeholder = "барај по m/z или збор…"; dockQ.setAttribute("aria-label", "Пребарај");
+  const dockBody = el("div", "ms-dock-b");
+  dock.append(dockHead, dockTabs, dockQ, dockBody);
+  root.append(dockBtn, dock);
+
+  function dockTable(heads, rows) {
+    const q = st.dockQ.trim().toLowerCase();
+    const t = el("table", "ms-tbl"); const h = el("tr"); heads.forEach(x => h.appendChild(el("th", "", x))); t.appendChild(h);
+    let n = 0;
+    rows.forEach(a => {
+      if (q && !a.some((x, i) => (i === 0 ? String(x).toLowerCase().startsWith(q) || String(x).toLowerCase() === q : false) || String(x).toLowerCase().includes(q))) return;
+      const r = el("tr"); a.forEach(x => r.appendChild(el("td", "", x))); t.appendChild(r); n++;
+    });
+    const w = el("div", "ms-tw"); w.appendChild(t);
+    if (!n) w.appendChild(el("p", "ms-note", "Нема резултат."));
+    return w;
+  }
+  function fillDock() {
+    dockTabs.textContent = "";
+    DOCK_TABS.forEach(([k, t]) => {
+      const b = el("button", "ms-tool" + (k === st.dockTab ? " on" : ""), t); b.type = "button";
+      b.addEventListener("click", () => { st.dockTab = k; fillDock(); });
+      dockTabs.appendChild(b);
+    });
+    dockBody.textContent = "";
+    if (st.dockTab === "frag") { dockBody.appendChild(dockTable(["m/z", "јон", "каде се среќава"], FRAG_REF)); dockBody.appendChild(el("p", "ms-note", FRAG_REF_NOTE)); }
+    else if (st.dockTab === "loss") dockBody.appendChild(dockTable(["M − …", "честичка"], Object.keys(LOSS).sort((a, b) => LOSS[a] - LOSS[b]).map(k => [LOSS[k], LOSS_TXT[k]])));
+    else if (st.dockTab === "cls") dockBody.appendChild(dockTable(["класа", "M⁺•", "типични јони и загуби"], CLASS_GUIDE));
+    else dockBody.appendChild(dockTable(["елементи", "пикови", "однос"], ISO_TBL));
+  }
+  function setDock(open) {
+    st.dock = open; dock.hidden = !open; dockBtn.hidden = open || !(st.tab === "ex" || st.tab === "draw");
+    dockBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) fillDock();
+  }
+  function syncDock() { const ok = st.tab === "ex" || st.tab === "draw"; if (!ok && st.dock) setDock(false); else setDock(st.dock && ok); }
+  dockBtn.addEventListener("click", () => setDock(true));
+  dockClose.addEventListener("click", () => setDock(false));
+  dockQ.addEventListener("input", () => { st.dockQ = dockQ.value; fillDock(); });
+
   function newQ() {
     let types = Object.keys(TYPES);
     if (st.type !== "all") types = [st.type];
@@ -717,6 +774,7 @@
   }
 
   function render() {
+    syncDock();
     body.textContent = "";
     if (st.tab === "ex") renderEx(); else if (st.tab === "draw") renderDraw(); else if (st.tab === "lib") renderLib(); else if (st.tab === "mech") renderMech(); else renderRef();
   }

@@ -580,6 +580,33 @@
       if (v >= 4 && !opt.noLabels || hl)
         svg.appendChild(sv("text", { x: X(mz), y: Y(v) - 4, "text-anchor": "middle", "font-size": 14, "font-weight": hl ? 700 : 400, fill: hl ? "#1d4ed8" : "#2a1f2d" }, mz));
     });
+    // интензитет на пик: со глувче (hover) или допир/клик; повторен клик го откачува
+    if (!opt.noInt) {
+      const fmtI = v => (v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10).replace(".", ",")) + " %";
+      const tip = sv("g", { "pointer-events": "none", visibility: "hidden" });
+      const tr = sv("rect", { rx: 6, ry: 6, height: 24, fill: "#2a1f2d", opacity: .92 });
+      const tt = sv("text", { "font-size": 14, fill: "#fff", "text-anchor": "middle" });
+      tip.append(tr, tt);
+      let pinned = null;
+      const show = (mz, v) => {
+        tt.textContent = "m/z " + mz + " · " + fmtI(v);
+        const w = 11 + tt.textContent.length * 7.6, cx = Math.min(Math.max(X(mz), L + w / 2), W - R - w / 2);
+        let ty = Y(v) - 46; if (ty < 2) ty = Math.min(Y(v) + 6, H - B - 26);
+        tr.setAttribute("x", cx - w / 2); tr.setAttribute("y", ty); tr.setAttribute("width", w);
+        tt.setAttribute("x", cx); tt.setAttribute("y", ty + 17);
+        tip.setAttribute("visibility", "visible");
+      };
+      const hide = () => { if (pinned === null) tip.setAttribute("visibility", "hidden"); };
+      S.peaks.forEach(([mz, v]) => {
+        const hit = sv("line", { x1: X(mz), x2: X(mz), y1: Y(0), y2: Y(v) - 6, stroke: "#000", "stroke-opacity": 0, "stroke-width": 14, style: "cursor:pointer;pointer-events:stroke" });
+        hit.addEventListener("pointerenter", () => { if (pinned === null) show(mz, v); });
+        hit.addEventListener("pointerleave", hide);
+        hit.addEventListener("click", () => { if (pinned === mz) { pinned = null; hide(); } else { pinned = mz; show(mz, v); } });
+        svg.appendChild(hit);
+      });
+      svg.addEventListener("click", e => { if (e.target === svg || e.target.tagName === "rect") { pinned = null; tip.setAttribute("visibility", "hidden"); } });
+      svg.appendChild(tip);
+    }
     return svg;
   }
 
@@ -662,7 +689,7 @@
     const pk = {}; S.peaks.forEach(p => pk[p[0]] = p[1]);
     const r2 = (pk[S.M + 2] || 0) / pk[S.M] * 100;
     return {
-      d, opt: { hl: [S.M, S.M + 2], noLabels: false }, title: "Според изотопскиот образец на молекулскиот јон, што содржи соединението?",
+      d, opt: { hl: [S.M, S.M + 2], noLabels: false, noInt: true }, title: "Според изотопскиот образец на молекулскиот јон, што содржи соединението?",
       sub: "Cl: M+2 ≈ 32 % од M (35Cl : 37Cl ≈ 3 : 1). Br: M+2 ≈ 97 % од M (≈ 1 : 1). S: M+2 ≈ 4–5 % од M. Две Cl: M : M+2 : M+4 ≈ 9 : 6 : 1. Два Br: ≈ 1 : 2 : 1. Br и Cl заедно: M+2 ≈ 130 % од M.",
       options: opts4(ans, HALO),
       why: `M+2/M ≈ ${pct(r2)} %. Соединението е ${d.n} (${sub(d.f)}) и содржи: ${ans}.`,
@@ -803,6 +830,7 @@
     card.appendChild(el("h3", "ms-q", q.title));
     if (q.sub) card.appendChild(el("p", "ms-sub", q.sub));
     card.appendChild(drawSpectrum(q.d, q.opt));
+    if (!q.opt.noInt) card.appendChild(el("p", "ms-hint", "💡 Задржи го курсорот (или допри/кликни) на пик за да го видиш неговиот релативен интензитет."));
     const ol = el("div", "ms-opts");
     q.options.forEach(o => {
       const b = el("button", "ms-opt", o.t); b.type = "button";
@@ -1097,6 +1125,7 @@
     const paint = hl => { specBox.textContent = ""; specBox.appendChild(drawSpectrum(d, { hl: hl || [] })); };
     paint(q.hint ? (hasM(d) ? [S.M, S.base] : [S.base]) : []);
     card.appendChild(specBox);
+    card.appendChild(el("p", "ms-hint", "💡 Задржи го курсорот (или допри/кликни) на пик за да го видиш неговиот релативен интензитет."));
     const hintBtn = el("button", "ms-link", "💡 Помош: покажи M⁺• и основен пик"); hintBtn.type = "button";
     const hintTx = el("p", "ms-note");
     hintBtn.addEventListener("click", () => {
@@ -1183,6 +1212,7 @@
       out.appendChild(el("h3", "ms-q", d.n + " — " + sub(d.f)));
       out.appendChild(el("p", "ms-sub", `M = ${S.M}${d.noM ? " (M⁺• практично го нема)" : ""} · основен пик m/z ${S.base} · класа: ${d.cl}`));
       out.appendChild(drawSpectrum(d, { hl: [S.base] }));
+      out.appendChild(el("p", "ms-hint", "💡 Задржи го курсорот (или допри/кликни) на пик за да го видиш неговиот релативен интензитет."));
       out.appendChild(el("p", "ms-note", d.note));
       const t = el("table", "ms-tbl");
       const h = el("tr"); ["m/z", "јон", "губење од M⁺•"].forEach(x => h.appendChild(el("th", "", x))); t.appendChild(h);

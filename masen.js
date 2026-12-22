@@ -667,7 +667,7 @@
     const pool = S.peaks.map(p => p[0]).filter(x => x !== S.base);
     const extra = [S.base + 1, S.base - 1, S.base + 14, S.base - 14].filter(x => x > 5);
     return {
-      d, opt: {}, title: "Кој е основниот пик (најинтензивниот пик во спектарот)?",
+      d, opt: {}, title: "Кој е основниот пик во спектарот?",
       sub: "Основниот пик е со 100 % релативен интензитет.",
       options: opts4(S.base, pool.concat(extra), v => "m/z " + v),
       why: `Основниот пик е на m/z ${S.base}.` + (S.base === S.M ? " Тоа е и молекулскиот јон, што е типично за ароматични соединенија." : ""),

@@ -639,7 +639,11 @@
     loss:  { name: "Загубена честичка", lvl: 2 },
     halo:  { name: "Изотопи: Cl, Br, S", lvl: 2 },
     frag:  { name: "Структура на фрагмент", lvl: 2 },
-    id:    { name: "Препознај го соединението", lvl: 3 }
+    id:    { name: "Препознај го соединението", lvl: 3 },
+    cls:   { name: "Класа на соединението", lvl: 2 },
+    carbon:  { name: "M+1: број на јаглероди", lvl: 2 },
+    formula: { name: "Молекулска формула (M и M+1)", lvl: 3 },
+    basion:  { name: "Основен пик: кинење и јон", lvl: 3 }
   };
 
   function opts4(correct, pool, fmt) {
@@ -741,7 +745,76 @@
       options: opts, why: `${d.n} (${sub(d.f)}). ${d.note}`, reveal: d
     };
   }
-  const GEN = { mol: qMol, base: qBase, nitro: qNitro, loss: qLoss, halo: qHalo, frag: qFrag, id: qId };
+  // ---------- M+1: број на јаглероди и молекулска формула ----------
+  // само соединенија со C, H и O, парна маса, 3–9 C; M+1 ≈ 1,1 % по јаглерод (¹³C)
+  const m1ratio = (d, S) => { const pk = {}; S.peaks.forEach(p => pk[p[0]] = p[1]); return (pk[S.M + 1] || 0) / pk[S.M] * 100; };
+  // M+1 мора да се гледа во спектарот и правилото (≈ 1,1 % по C) да го дава точниот број јаглероди
+  const chOk = d => {
+    const c = parseF(d.f); if (!hasM(d) || !Object.keys(c).every(e => e === "C" || e === "H" || e === "O") || c.C < 3 || c.C > 9) return false;
+    const S = spectrum(d); if (S.M % 2 !== 0 || !S.peaks.some(p => p[0] === S.M + 1)) return false;
+    return Math.round(m1ratio(d, S) / 1.1) === c.C;
+  };
+  // за формулата: потребни се најмалку 4 различни формули (со различен број C) за истата маса
+  const fOk = d => { const S = spectrum(d), n = parseF(d.f).C; return chOk(d) && new Set(formulasFor(S.M).filter(x => Math.abs(x.c - n) <= 3).map(x => x.c)).size >= 4; };
+  function qCarbon() {
+    const d = pick(D.filter(chOk)), S = spectrum(d), n = parseF(d.f).C, r = m1ratio(d, S);
+    const pool = [n - 2, n - 1, n + 1, n + 2, n + 3].filter(x => x >= 1 && x !== n);
+    return {
+      d, opt: { hl: [S.M, S.M + 1] }, title: `Молекулскиот јон е на m/z ${S.M}, а M+1 е околу ${pct(r)} % од M. Колку јаглеродни атоми има соединението?`,
+      sub: "Природниот ¹³C е 1,1 %, па секој јаглероден атом дава околу 1,1 % од M како M+1. Означи го пикот за да го видиш интензитетот. Соединението содржи само C, H и O.",
+      options: opts4(n, pool, v => v + " јаглеродни атоми"),
+      why: `${pct(r)} / 1,1 ≈ ${(r / 1.1).toFixed(1).replace(".", ",")}, т.е. ${n} јаглероди. Соединението е ${d.n} (${sub(d.f)}).`, reveal: d
+    };
+  }
+  function formulasFor(M) {   // можни формули CcHhOo со номинална маса M (o = 0–4)
+    const out = [];
+    for (let o = 0; o <= 4; o++) for (let c = 1; c * 12 + o * 16 < M; c++) { const h = M - 12 * c - 16 * o; if (h >= 1 && h <= 2 * c + 2) out.push({ c, h, o }); }
+    return out;
+  }
+  const fstr = x => "C" + (x.c > 1 ? x.c : "") + "H" + (x.h > 1 ? x.h : "") + (x.o ? "O" + (x.o > 1 ? x.o : "") : "");
+  function qFormula() {
+    const d = pick(D.filter(fOk)), S = spectrum(d), pc = parseF(d.f), r = m1ratio(d, S);
+    const right = { c: pc.C, h: pc.H, o: pc.O || 0 };
+    const alt = shuffle(formulasFor(S.M).filter(x => Math.abs(x.c - right.c) >= 1 && Math.abs(x.c - right.c) <= 3 && fstr(x) !== fstr(right)));
+    const dist = []; alt.forEach(x => { if (dist.length < 3 && !dist.some(y => y.c === x.c)) dist.push(x); });
+    const opts = shuffle([right].concat(dist)).map(x => ({ v: fstr(x), t: sub(fstr(x)), ok: fstr(x) === fstr(right) }));
+    return {
+      d, opt: { hl: [S.M, S.M + 1] }, title: `Соединението содржи само C, H и O. M⁺• е на m/z ${S.M}, а M+1 е околу ${pct(r)} % од M. Која е молекулската формула?`,
+      sub: "Прво од M+1 најди го бројот на јаглероди (≈ 1,1 % по атом), па од масата пресметај H и O (C = 12, H = 1, O = 16).",
+      options: opts,
+      why: `${pct(r)} / 1,1 ≈ ${Math.round(r / 1.1)} јаглероди. Формулата е ${sub(fstr(right))} (M = ${S.M}): ${d.n}.`, reveal: d
+    };
+  }
+
+  // ---------- основен пик: кинење и јон ----------
+  function qBaseIon() {
+    const cand = [];
+    D.forEach(d => { const S = spectrum(d); if (S.base === S.M) return; d.fr.slice(1).forEach(a => { if (a[2] && a[3] && LOSS[a[3]] !== undefined && nomMass(parseF(a[0])) === S.base && !/^M/.test(a[2])) cand.push([d, a]); }); });
+    const txt = a => "губење на " + LOSS_TXT[a[3]].split(" (")[0] + " → " + a[2];
+    const [d, a] = pick(cand), S = spectrum(d), right = txt(a);
+    const pool = cand.filter(x => x[1][2] !== a[1][2] && LOSS[x[1][3]] !== LOSS[a[3]]).map(x => txt(x[1])).filter((x, i, arr) => arr.indexOf(x) === i);
+    return {
+      d, opt: { hl: [S.base] }, title: `Основниот пик на ${d.n} е на m/z ${S.base} (M = ${S.M}). Како настанува?`,
+      sub: "Избери ја загубата од M⁺• и јонот што го дава основниот пик.",
+      options: opts4(right, pool, v => v),
+      why: `${S.M} − ${S.base} = ${S.M - S.base}: ${right}. ${d.note}`, reveal: d
+    };
+  }
+
+  // ---------- класа на соединението ----------
+  const CLS_OK = ["алкан", "алкен", "алкин", "циклоалкан", "арен", "алкохол", "етер", "алдехид", "кетон", "карбоксилна киселина", "естер", "амин", "халоалкан", "нитрил"];
+  function qClass() {
+    const d = pick(D.filter(x => CLS_OK.includes(x.cl))), S = spectrum(d);
+    const pool = CLS_OK.filter(c => c !== d.cl && (c !== "арен" || d.cl === "арен") && !(d.cl === "халоалкан" && c === "алкан") && !(d.cl === "алкан" && c === "халоалкан"));
+    return {
+      d, opt: { hl: hasM(d) ? [S.M] : [] }, hideName: true, title: "Според јоните во спектарот, кон која класа припаѓа соединението?",
+      sub: hasM(d) ? `M⁺• е на m/z ${S.M}${S.M % 2 ? " (непарна маса: размислете за азот)" : ""}. Основен пик: m/z ${S.base}.` : `M⁺• е многу слаб или го нема. Основен пик: m/z ${S.base}.`,
+      options: opts4(d.cl, pool, v => v),
+      why: `${d.n} (${sub(d.f)}) е ${d.cl}. ${d.note}`, reveal: d
+    };
+  }
+  const GEN = { mol: qMol, base: qBase, nitro: qNitro, loss: qLoss, halo: qHalo, frag: qFrag, id: qId, cls: qClass, carbon: qCarbon, formula: qFormula, basion: qBaseIon };
+  window.MassSpec.GEN = GEN;
 
   // ---------- состојба и приказ ----------
   const st = { tab: "ex", level: 0, type: "all", ok: 0, n: 0, streak: 0, cur: null, done: false, dcl: "all", dm: "all", dok: 0, dn: 0, draw: null, mol: { atoms: [], bonds: [], hist: [] } };
@@ -830,7 +903,7 @@
   function renderEx() {
     const bar = el("div", "ms-bar");
     const lv = el("select", "ms-sel"); lv.setAttribute("aria-label", "Ниво");
-    [[0, "Сите нивоа"], [1, "Лесно (M⁺•, основен пик, N)"], [2, "Средно (загуби, изотопи, фрагменти)"], [3, "Тешко (препознај соединение)"]].forEach(([v, t]) => { const o = el("option", "", t); o.value = v; lv.appendChild(o); });
+    [[0, "Сите нивоа"], [1, "Лесно (M⁺•, основен пик, N)"], [2, "Средно (загуби, изотопи, фрагменти, класа, M+1)"], [3, "Тешко (препознај соединение, формула, основен пик)"]].forEach(([v, t]) => { const o = el("option", "", t); o.value = v; lv.appendChild(o); });
     lv.value = st.level;
     const ty = el("select", "ms-sel"); ty.setAttribute("aria-label", "Тип на задача");
     const fill = () => { ty.textContent = ""; const o0 = el("option", "", "Сите типови"); o0.value = "all"; ty.appendChild(o0);

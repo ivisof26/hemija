@@ -517,7 +517,7 @@
     ["Нитро-соединенија", "алифатичните: го нема", "M−46 (NO2•), M−30 (NO•); јони 30 и 46; нитробензен: 77, 51"],
     ["Амиди", "видлив M⁺•", "44 (примарни амиди, NH2C≡O⁺); 59 (McLafferty)"]
   ];
-  const FRAG_REF_NOTE = "Значењата се типични, не секогаш еднозначни: едниот m/z може да одговара на повеќе јони.";
+  const FRAG_REF_NOTE = "Фрагментите се типични, но не секогаш еднозначни: еден m/z може да одговара на повеќе јони.";
 
   // ---------- спектар ----------
   const specCache = {};
@@ -727,7 +727,7 @@
   const dockQ = el("input", "ms-sel ms-dock-q"); dockQ.type = "search"; dockQ.placeholder = "барај по m/z или збор…"; dockQ.setAttribute("aria-label", "Пребарај");
   const dockBody = el("div", "ms-dock-b");
   dock.append(dockHead, dockTabs, dockQ, dockBody);
-  root.append(dockBtn, dock);
+  document.body.append(dockBtn, dock); // директно во body, за position:fixed да се мери од екранот
 
   function dockTable(heads, rows) {
     const q = st.dockQ.trim().toLowerCase();
@@ -749,13 +749,13 @@
       dockTabs.appendChild(b);
     });
     dockBody.textContent = "";
-    if (st.dockTab === "frag") { dockBody.appendChild(dockTable(["m/z", "јон", "каде се среќава"], FRAG_REF)); dockBody.appendChild(el("p", "ms-note", FRAG_REF_NOTE)); }
+    if (st.dockTab === "frag") { dockBody.appendChild(el("p", "ms-note", FRAG_REF_NOTE)); dockBody.appendChild(dockTable(["m/z", "јон", "каде се среќава"], FRAG_REF)); }
     else if (st.dockTab === "loss") dockBody.appendChild(dockTable(["M − …", "честичка"], Object.keys(LOSS).sort((a, b) => LOSS[a] - LOSS[b]).map(k => [LOSS[k], LOSS_TXT[k]])));
     else if (st.dockTab === "cls") dockBody.appendChild(dockTable(["класа", "M⁺•", "типични јони и загуби"], CLASS_GUIDE));
     else dockBody.appendChild(dockTable(["елементи", "пикови", "однос"], ISO_TBL));
   }
   function setDock(open) {
-    st.dock = open; dock.hidden = !open; dockBtn.hidden = open || !(st.tab === "ex" || st.tab === "draw");
+    st.dock = open; dock.hidden = !open; document.body.classList.toggle("ms-dock-open", open); dockBtn.hidden = open || !(st.tab === "ex" || st.tab === "draw");
     dockBtn.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) fillDock();
   }

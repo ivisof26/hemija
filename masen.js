@@ -875,13 +875,18 @@
     else if (st.dockTab === "cls") dockBody.appendChild(dockTable(["класа", "M⁺•", "типични јони и загуби"], CLASS_GUIDE));
     else dockBody.appendChild(dockTable(["елементи", "пикови", "однос"], ISO_TBL));
   }
+  // табелите се само за „Масени спектри“: кога е отворена друга алатка, копчето и табелата се кријат
+  const panelEl = root.closest("[id^='at-panel-']");
+  function panelOn() { return !panelEl || !panelEl.hidden; }
   function setDock(open) {
-    st.dock = open; dock.hidden = !open; document.body.classList.toggle("ms-dock-open", open); dockBtn.hidden = open || !(st.tab === "ex" || st.tab === "draw");
+    if (open && !panelOn()) open = false;
+    st.dock = open; dock.hidden = !open; document.body.classList.toggle("ms-dock-open", open); dockBtn.hidden = open || !(st.tab === "ex" || st.tab === "draw") || !panelOn();
     dockBtn.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) fillDock();
   }
   function syncDock() { const ok = st.tab === "ex" || st.tab === "draw"; if (!ok && st.dock) setDock(false); else setDock(st.dock && ok); }
   dockBtn.addEventListener("click", () => setDock(true));
+  if (panelEl) new MutationObserver(syncDock).observe(panelEl, { attributes: true, attributeFilter: ["hidden"] });
   dockClose.addEventListener("click", () => setDock(false));
   dockQ.addEventListener("input", () => { st.dockQ = dockQ.value; fillDock(); });
 

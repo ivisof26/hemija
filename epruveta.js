@@ -333,9 +333,12 @@ function initLab(P, D) {
       { duration: T(2400), fill: "forwards", easing: "ease-out" });
   }
   function ringAnim(x) {
+    // прстенот се формира на место (на границата на слоевите): нема движење надолу,
+    // само се појавува и се задебелува околу својата средина
     ringEl.style.fill = x.hex;
-    ringEl.animate([{ opacity: 0, transform: "translateY(6px) scaleY(.4)" }, { opacity: 0.95, transform: "translateY(0) scaleY(1)" }],
-      { duration: T(2200), fill: "forwards", easing: "ease-out" });
+    ringEl.style.transformBox = "fill-box"; ringEl.style.transformOrigin = "50% 50%";
+    ringEl.animate([{ opacity: 0, transform: "scaleY(.25)" }, { opacity: 0.35, transform: "scaleY(.6)", offset: 0.45 }, { opacity: 0.95, transform: "scaleY(1)" }],
+      { duration: T(3200), fill: "forwards", easing: "ease-in-out" });
   }
   function fumes(col) {
     // 1) гасот го исполнува горниот дел од епруветата (густ при течноста, редок кон отворот)

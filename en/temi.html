@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Topics – I Love Chemistry</title>
+  <meta name="description" content="Atoms, acids and bases, chemical bonds and the periodic table – explanations with animations and mini quizzes.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../temi.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2d1b4e">
+  <link rel="icon" type="image/png" href="../icon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chemistry">
+  <link rel="stylesheet" href="../mobile.css">
+  <style>.lang-switch{position:fixed;right:10px;bottom:84px;z-index:999;padding:8px 14px;border-radius:20px;background:#2d1b4e;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 2px 8px #0004}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">⚗️ Chemistry<span>for everyone</span></a>
+      <a href="../temi.html" lang="mk" class="lang-switch">MK</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="temi.html" class="active" aria-current="page">📚 Topics</a>
+        <a href="kvizovi.html">Quizzes</a>
+        <a href="../igri.html">Games (MK)</a>
+        <a href="testovi.html">Tests</a>
+        <a href="../alatki.html">🧮 Tools (MK)</a>
+        <a href="../aplikacija.html">📱 App (MK)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-head">
+      <div class="container">
+        <h1>Topics</h1>
+        <p>Explanations with animations you can try yourself.</p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab active" role="tab" data-tab="atom">⚛️ Atom</button>
+        <button class="tab" role="tab" data-tab="kiselini">🧪 Acids and bases</button>
+        <button class="tab" role="tab" data-tab="vrski">🔗 Chemical bonds</button>
+        <button class="tab" role="tab" data-tab="periodenSistem">📊 Periodic table</button>
+      </div>
+
+      <!-- ===================== АТОМ ===================== -->
+      <div class="tab-panel" id="atom">
+        <p class="t-lead">Water, air, your body, your phone – everything is made of <b>atoms</b>. An atom is so small that it cannot be seen even with an ordinary microscope, yet all of chemistry starts with it.</p>
+
+        <div class="t-grid">
+          <div class="t-note"><h4>🟠 Protons (p⁺)</h4><p>Positive particles in the nucleus. Their number is the <b>atomic number Z</b> and it determines exactly which element it is.</p></div>
+          <div class="t-note"><h4>⚪ Neutrons (n⁰)</h4><p>Neutral particles in the nucleus. Together with the protons they give the atom its mass (mass number A = p + n).</p></div>
+          <div class="t-note"><h4>🔵 Electrons (e⁻)</h4><p>Very light, negative particles that move around the nucleus in shells (energy levels).</p></div>
+        </div>
+
+        <h3 class="t-h">Build your own atom</h3>
+        <p class="section-sub">Change the number of particles with + and −. Watch what happens to the name, mass and charge.</p>
+        <div class="t-box">
+          <svg id="atom-svg" viewBox="0 0 340 340" role="img" aria-label="Model of an atom"></svg>
+          <div class="legend"><span><i style="background:#e85d04"></i>proton</span><span><i style="background:#94a3b8"></i>neutron</span><span><i style="background:#2563eb"></i>electron</span></div>
+          <div class="t-row" id="atom-ctl"></div>
+          <div class="t-row" id="atom-presets"></div>
+          <p class="t-read" id="atom-read"></p>
+        </div>
+
+        <h3 class="t-h">Things worth remembering</h3>
+        <div class="t-grid">
+          <div class="t-note"><h4>⚖️ Neutral atom</h4><p>Number of protons = number of electrons, so the positive and negative charges cancel out.</p></div>
+          <div class="t-note"><h4>➕➖ Ions</h4><p>If an atom loses an electron, it becomes a positive ion (cation, e.g. Na⁺). If it gains an electron, a negative ion (anion, e.g. Cl⁻).</p></div>
+          <div class="t-note"><h4>🧬 Isotopes</h4><p>Atoms of the same element with the same number of protons but different numbers of neutrons. For example, carbon-12 and carbon-14.</p></div>
+          <div class="t-note"><h4>🎯 Shells</h4><p>The first shell holds at most 2 electrons, the second at most 8. The last (valence) shell determines how the atom bonds with other atoms.</p></div>
+        </div>
+        <div class="t-fun"><b>💡 Did you know?</b> An atom is almost entirely empty space. If it were enlarged to the size of a football pitch, the nucleus would be about as big as a pea – yet almost all the mass is concentrated there.</div>
+        <h3 class="t-h">Practise</h3>
+        <div class="t-links"><a class="t-btn" href="../igri.html">🃏 Memory: symbol and element</a><a class="t-btn" href="../alatki.html">📊 Periodic table</a><a class="t-btn" href="kvizovi.html">🧪 Quiz: chemistry basics</a></div>
+        <div class="mq" data-quiz="atom"></div>
+      </div>
+
+      <!-- ===================== КИСЕЛИНИ И БАЗИ ===================== -->
+      <div class="tab-panel" id="kiselini" hidden>
+        <p class="t-lead">Lemon is sour, soap is “slippery”, and pure water is somewhere in between. Chemists measure this with a number – the <b>pH value</b>.</p>
+
+        <div class="t-grid">
+          <div class="t-note"><h4>🍋 Acids</h4><p>In water they release <b>H⁺</b> ions. They taste sour and have a pH below 7. E.g. HCl, citric acid, acetic acid.</p></div>
+          <div class="t-note"><h4>🧼 Bases</h4><p>In water they give <b>OH⁻</b> ions. They feel “slippery” and have a pH above 7. E.g. NaOH, ammonia, soap.</p></div>
+          <div class="t-note"><h4>💧 Neutral</h4><p>Pure water has pH 7: H⁺ and OH⁻ ions are present in equal amounts.</p></div>
+        </div>
+
+        <h3 class="t-h">pH scale: move the slider</h3>
+        <p class="section-sub">Watch how the colour of the universal indicator and the ratio of H⁺ to OH⁻ ions change.</p>
+        <div class="t-box">
+          <svg id="ph-svg" viewBox="0 0 300 260" role="img" aria-label="Beaker with a solution and ions"></svg>
+          <div class="ph-big" id="ph-big">pH 7.0</div>
+          <p class="t-read" id="ph-read"></p>
+          <div class="t-row"><input class="ph-range" id="ph-range" type="range" min="0" max="14" step="0.1" value="7" aria-label="pH value"></div>
+          <div class="ph-bar" aria-hidden="true"></div>
+          <div class="legend"><span><i style="background:#e11d48"></i>H⁺ ion</span><span><i style="background:#2563eb"></i>OH⁻ ion</span></div>
+          <div class="t-row" id="ph-chips"></div>
+        </div>
+
+        <h3 class="t-h">Neutralisation</h3>
+        <p class="t-lead">When an acid and a base are mixed, they neutralise each other: <b>acid + base → salt + water</b>. Example: <b>HCl + NaOH → NaCl + H₂O</b> (table salt and water). That is why baking soda helps with stomach “acidity”.</p>
+        <div class="t-box">
+          <p class="t-read" id="neu-read">Set the slider to an acid or a base, then press the button.</p>
+          <div class="t-row"><button class="t-btn" id="neu-btn">⚗️ Neutralise</button></div>
+        </div>
+
+        <h3 class="t-h">Indicators</h3>
+        <div class="t-grid">
+          <div class="t-note"><h4>🌈 Universal indicator</h4><p>Its colour shows the approximate pH value: red (acidic) → green (neutral) → violet (basic).</p></div>
+          <div class="t-note"><h4>🌸 Phenolphthalein</h4><p>It is colourless in acidic and neutral media and turns pink in a basic medium.</p></div>
+          <div class="t-note"><h4>🥬 Red cabbage</h4><p>Red cabbage juice is a natural indicator: it is red in acid and blue to green in base.</p></div>
+        </div>
+        <div class="t-fun"><b>💡 Did you know?</b> The pH scale is logarithmic: each unit means 10 times more (or fewer) H⁺ ions. Lemon juice (pH ≈ 2) has about 100,000 times more H⁺ ions than pure water!</div>
+        <h3 class="t-h">Practise</h3>
+        <div class="t-links"><a class="t-btn" href="../alatki.html">🧮 pH calculator</a><a class="t-btn" href="../igri.html">⚖️ Game: balance equations</a><a class="t-btn" href="../alatki.html">🧪 Qualitative analysis and titrations</a></div>
+        <div class="mq" data-quiz="kiselini"></div>
+      </div>
+
+      <!-- ===================== ХЕМИСКИ ВРСКИ ===================== -->
+      <div class="tab-panel" id="vrski" hidden>
+        <p class="t-lead">Atoms rarely stay alone. They tend to have a <b>filled outermost energy level</b> – like the noble gases (the octet rule: 8 electrons, and 2 for hydrogen). To achieve this, they form <b>chemical bonds</b>.</p>
+
+        <div class="t-grid">
+          <div class="t-note"><h4>🧂 Ionic bond</h4><p>Metal + non-metal. The metal <b>gives away</b> an electron and the non-metal <b>accepts</b>it. The oppositely charged ions attract each other. E.g. NaCl.</p></div>
+          <div class="t-note"><h4>🤝 Covalent bond</h4><p>Non-metal + non-metal. The atoms <b>share</b> pairs of electrons. E.g. H₂, O₂, H₂O, CO₂.</p></div>
+          <div class="t-note"><h4>🌊 Metallic bond</h4><p>Metal atoms release their valence electrons into a common “sea” of electrons that move freely among the cations.</p></div>
+        </div>
+
+        <h3 class="t-h">1. Ionic bond: Na + Cl</h3>
+        <div class="t-box">
+          <svg id="ion-svg" viewBox="0 0 400 200" data-step="0" role="img" aria-label="Transfer of an electron from sodium to chlorine">
+            <g transform="translate(110 100)"><g class="na">
+              <circle class="ring" r="44"/>
+              <circle r="22" fill="#fbbf24"/>
+              <text class="l0" y="5">Na</text>
+              <text class="l1" y="5">Na<tspan class="sup" dy="-7">+</tspan></text>
+            </g></g>
+            <circle id="ion-e" class="edot from" cx="154" cy="100" r="6"/>
+            <g transform="translate(290 100)"><g class="cl">
+              <circle class="ring" r="52"/>
+              <circle r="26" fill="#86efac"/>
+              <text class="l0" y="5">Cl</text>
+              <text class="l1" y="5">Cl<tspan class="sup" dy="-7">−</tspan></text>
+              <circle class="edot" cx="52" cy="0" r="5"/>
+              <circle class="edot" cx="36.8" cy="36.8" r="5"/>
+              <circle class="edot" cx="0" cy="52" r="5"/>
+              <circle class="edot" cx="-36.8" cy="36.8" r="5"/>
+              <circle class="edot" cx="-36.8" cy="-36.8" r="5"/>
+              <circle class="edot" cx="0" cy="-52" r="5"/>
+              <circle class="edot" cx="36.8" cy="-36.8" r="5"/>
+              <circle class="edot from new" cx="-52" cy="0" r="6"/>
+            </g></g>
+            <text class="attr" x="213" y="180" text-anchor="middle">attraction + ⟷ −</text>
+          </svg>
+          <p class="t-read" id="ion-read"></p>
+          <div class="t-row"><button class="t-btn" id="ion-btn">▶ Show</button></div>
+        </div>
+
+        <h3 class="t-h">2. Covalent bond: H + H</h3>
+        <div class="t-box">
+          <svg id="cov-svg" viewBox="0 0 400 200" data-step="0" role="img" aria-label="Two hydrogen atoms share a pair of electrons">
+            <ellipse class="glow" cx="200" cy="100" rx="20" ry="15"/>
+            <g transform="translate(120 100)"><g class="h1">
+              <circle class="ring" r="40"/>
+              <circle r="16" fill="#fbbf24"/>
+              <text y="5">H</text>
+              <circle class="edot d1" cx="40" cy="0" r="6"/>
+            </g></g>
+            <g transform="translate(280 100)"><g class="h2">
+              <circle class="ring" r="40"/>
+              <circle r="16" fill="#fbbf24"/>
+              <text y="5">H</text>
+              <circle class="edot d2" cx="-40" cy="0" r="6"/>
+            </g></g>
+            <text class="pair" x="200" y="165" text-anchor="middle">shared electron pair</text>
+          </svg>
+          <p class="t-read" id="cov-read"></p>
+          <div class="t-row"><button class="t-btn" id="cov-btn">▶ Show</button></div>
+        </div>
+        <div class="t-grid">
+          <div class="t-note"><h4>H–H, Cl–Cl</h4><p>One shared electron pair = <b>single</b> bond.</p></div>
+          <div class="t-note"><h4>O=O, O=C=O</h4><p>Two shared electron pairs = <b>double</b> bond (in O₂ and CO₂).</p></div>
+          <div class="t-note"><h4>N≡N</h4><p>Three shared electron pairs = <b>triple</b> bond. That is why the nitrogen in air is very stable.</p></div>
+        </div>
+
+        <h3 class="t-h">3. Metallic bond: a sea of electrons</h3>
+        <div class="t-box">
+          <svg id="met-svg" viewBox="0 0 400 220" role="img" aria-label="Metal cations and free electrons"></svg>
+          <p class="t-read" id="met-read">The electrons “wander” freely among the metal ions.</p>
+          <div class="t-row"><button class="t-btn" id="met-btn">🔋 Apply voltage</button></div>
+        </div>
+
+        <h3 class="t-h">How to recognise them by their properties</h3>
+        <div class="t-grid">
+          <div class="t-note"><h4>Ionic compounds</h4><p>Hard crystals with a high melting point. They conduct electricity when molten or dissolved in water.</p></div>
+          <div class="t-note"><h4>Covalent compounds</h4><p>Often gases or liquids with a low melting point. Most do not conduct electricity.</p></div>
+          <div class="t-note"><h4>Metals</h4><p>Shiny, malleable, good conductors of electricity and heat – thanks to the free electrons.</p></div>
+        </div>
+        <div class="t-fun"><b>💡 Did you know?</b> Table salt is an ionic crystal: in every grain billions of Na⁺ and Cl⁻ ions alternate in a regular cubic lattice.</div>
+        <h3 class="t-h">Practise</h3>
+        <div class="t-links"><a class="t-btn" href="../igri.html">🔬 Game: naming compounds</a><a class="t-btn" href="../alatki.html">🔷 Molecular symmetry</a><a class="t-btn" href="../igri.html">🌊 Game: the lake (pH and acids)</a></div>
+        <div class="mq" data-quiz="vrski"></div>
+      </div>
+
+      <!-- ===================== ПЕРИОДЕН СИСТЕМ ===================== -->
+      <div class="tab-panel" id="periodenSistem" hidden>
+        <p class="t-lead">The periodic table is a “map” of all the elements. They are arranged by increasing atomic number so that elements with similar properties fall below one another.</p>
+
+        <div class="t-grid">
+          <div class="t-note"><h4>↔️ Periods</h4><p>Horizontal rows (there are 7). The period number shows how many electron shells the atom has.</p></div>
+          <div class="t-note"><h4>↕️ Groups</h4><p>Vertical columns (there are 18). Elements in the same group have the same number of valence electrons, so they behave similarly.</p></div>
+          <div class="t-note"><h4>🔢 Atomic number</h4><p>Each following element has one more proton. They are arranged in this way from left to right.</p></div>
+        </div>
+
+        <h3 class="t-h">Explore the first 36 elements</h3>
+        <p class="section-sub">Tap an element for more information, or choose a group to highlight it.</p>
+        <div class="t-box">
+          <div class="t-row" id="pt-filters"></div>
+          <div class="pt-wrap"><div class="pt" id="pt"></div></div>
+          <div class="pt-leg" id="pt-leg"></div>
+          <div class="el-card" id="el-card"></div>
+        </div>
+
+        <h3 class="t-h">Trends in the table</h3>
+        <div class="t-grid">
+          <div class="t-note"><h4>⬇️ Down a group</h4><p>The atomic radius <b>increases</b> (more shells) and metallic character is stronger.</p></div>
+          <div class="t-note"><h4>➡️ Across a period</h4><p>The atomic radius <b>decreases</b>, and electronegativity (the “desire” for electrons) <b>increases</b>.</p></div>
+          <div class="t-note"><h4>⚡ Valence electrons</h4><p>Group 1 has 1, group 2 has 2, and groups 13–18 have 3 to 8 valence electrons (helium has 2).</p></div>
+        </div>
+        <div class="t-fun"><b>💡 Did you know?</b> Mendeleev created the periodic table in 1869 and left gaps for elements that had not yet been discovered. They were later found with the very properties he predicted!</div>
+        <h3 class="t-h">Practise</h3>
+        <div class="t-links"><a class="t-btn" href="../alatki.html">📊 The complete periodic table (118 elements)</a><a class="t-btn" href="../igri.html">🃏 Memory</a><a class="t-btn" href="../igri.html">🔤 Anagram</a></div>
+        <div class="mq" data-quiz="periodenSistem"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Sakam hemija (I Love Chemistry) · Created by: Ivona Sofronievska</div>
+  </footer>
+
+  <script src="temi.js"></script>
+  <script src="app.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="mobile.js"></script>
+<script src="../analitika.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Organic chemistry test – Chemistry for Everyone</title>
+  <meta name="description" content="Organic chemistry test: laboratory glassware, extraction, melting point and functional group tests.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2d1b4e">
+  <link rel="icon" type="image/png" href="../icon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chemistry">
+  <link rel="stylesheet" href="../mobile.css">
+  <style>.lang-switch{position:fixed;right:10px;bottom:84px;z-index:999;padding:8px 14px;border-radius:20px;background:#2d1b4e;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 2px 8px #0004}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">⚗️ Chemistry<span>for everyone</span></a>
+      <a href="../test-organska.html" lang="mk" class="lang-switch">MK</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="temi.html">📚 Topics</a>
+        <a href="kvizovi.html">Quizzes</a>
+        <a href="../igri.html">Games (MK)</a>
+        <a href="testovi.html" class="active" aria-current="page">Tests</a>
+        <a href="../alatki.html">🧮 Tools (MK)</a>
+        <a href="../aplikacija.html">📱 App (MK)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="page-head">
+      <div class="container">
+        <h1>Organic chemistry test</h1>
+        <p>Answer all the questions, then click “Submit and check” at the end.</p>
+      </div>
+    </section>
+
+    <!-- ТЕСТ ПО КВАЛИТАТИВНА АНАЛИЗА -->
+    <section id="organska" class="container section">
+      <p class="back-wrap"><a class="back-link" href="testovi.html">← All tests</a></p>
+
+      <div class="quiz" id="qa-quiz">
+        <div class="qa-sticky" id="qa-sticky">
+          <div class="progress"><div class="progress-bar" id="qa-bar"></div></div>
+          <div class="quiz-meta">
+            <span id="qa-counter"></span>
+            <span id="qa-score"></span>
+          </div>
+        </div>
+
+        <div class="stage" id="qa-stage"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Chemistry for Everyone</div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="organska-questions.js"></script>
+  <script src="qa-quiz.js"></script>
+  <script src="app.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="mobile.js"></script>
+<script src="../analitika.js" defer></script>
+</body>
+</html>

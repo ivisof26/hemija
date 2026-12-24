@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="757U35GRRpz-citF34Vdss3DPtDx2b-UmY7ng4AJ7CU" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>I Love Chemistry</title>
+  <meta name="description" content="Learn chemistry through quizzes, games and tests.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2d1b4e">
+  <link rel="icon" type="image/png" href="../icon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chemistry">
+  <style>
+    /* Содржина: списоци внатре во картичките (ист фонт насекаде) */
+    #start .hub-title { margin: 0 0 14px; padding-top: 56px; }   /* спуштено под виолетовата лента */
+    #start .hub { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+    #start .hub-card { display: flex; flex-direction: column; }
+    #start .hub-list { list-style: none; margin: 8px 0 14px; padding: 0; text-align: left; font: inherit; font-size: .92rem; line-height: 1.35; color: var(--muted, #6b5b6e); }
+    #start .hub-list li { position: relative; margin: 0; padding: 5px 0 5px 16px; border-top: 1px solid #f1e8e0; }
+    #start .hub-list li:first-child { border-top: 0; }
+    #start .hub-list li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary, #c2410c); }
+    #start .hub-card .hub-go { margin-top: auto; }
+    a.topic-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+    a.topic-card .hub-go { margin-top: 12px; font-weight: 700; color: var(--primary); }
+  </style>
+  <link rel="stylesheet" href="../mobile.css">
+  <style>.lang-switch{position:fixed;right:10px;bottom:84px;z-index:999;padding:8px 14px;border-radius:20px;background:#2d1b4e;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 2px 8px #0004}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">⚗️ Chemistry<span>for everyone</span></a>
+      <a href="../index.html" lang="mk" class="lang-switch">MK</a>
+      <nav>
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="temi.html">📚 Topics</a>
+        <a href="kvizovi.html">Quizzes</a>
+        <a href="../igri.html">Games (MK)</a>
+        <a href="testovi.html">Tests</a>
+        <a href="../alatki.html">🧮 Practice & tools (MK)</a>
+        <a href="../aplikacija.html">📱 App (MK)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <svg class="atom" viewBox="0 0 200 200" role="img" aria-label="Animated atom: electrons orbiting the nucleus">
+          <defs>
+            <radialGradient id="nuc" cx="40%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#ffe29a"/>
+              <stop offset=".55" stop-color="#ff9f1c"/>
+              <stop offset="1" stop-color="#e85d04"/>
+            </radialGradient>
+          </defs>
+          <g transform="rotate(0 100 100)">
+            <ellipse class="orbit" cx="100" cy="100" rx="82" ry="28"/>
+            <circle class="electron" r="5.5"><animateMotion dur="3.2s" repeatCount="indefinite" path="M18,100 a82,28 0 1,0 164,0 a82,28 0 1,0 -164,0"/></circle>
+          </g>
+          <g transform="rotate(60 100 100)">
+            <ellipse class="orbit" cx="100" cy="100" rx="82" ry="28"/>
+            <circle class="electron" r="5.5"><animateMotion dur="4.4s" begin="-1.3s" repeatCount="indefinite" path="M18,100 a82,28 0 1,0 164,0 a82,28 0 1,0 -164,0"/></circle>
+          </g>
+          <g transform="rotate(120 100 100)">
+            <ellipse class="orbit" cx="100" cy="100" rx="82" ry="28"/>
+            <circle class="electron" r="5.5"><animateMotion dur="5.6s" begin="-2.7s" repeatCount="indefinite" path="M18,100 a82,28 0 1,0 164,0 a82,28 0 1,0 -164,0"/></circle>
+          </g>
+          <circle class="nucleus" cx="100" cy="100" r="12" fill="url(#nuc)"/>
+        </svg>
+        <h1>I Love Chemistry</h1>
+        <p class="hero-sub">Learn chemistry and test your knowledge.</p>
+      </div>
+    </section>
+    <!-- ПОЛИЊА: КВИЗОВИ, ИГРИ, ТЕСТОВИ -->
+    <section id="start" class="container section hub-section">
+      <h2 class="hub-title">Contents</h2>
+      <div class="hub">
+        <a class="hub-card" href="temi.html">
+          <span class="hub-ico">📚</span>
+          <h3>Topics</h3>
+          <ul class="hub-list"><li>Atom</li><li>Acids and bases</li><li>Chemical bonds</li><li>Periodic table</li></ul>
+          <span class="hub-go">Open →</span>
+        </a>
+        <a class="hub-card" href="kvizovi.html">
+          <span class="hub-ico">🧪</span>
+          <h3>Quizzes</h3>
+          <ul class="hub-list"><li>Quiz: chemistry basics</li><li>Ten questions, each with an explanation</li></ul>
+          <span class="hub-go">Open →</span>
+        </a>
+        <a class="hub-card" href="../igri.html">
+          <span class="hub-ico">🎮</span>
+          <h3>Games (MK)</h3>
+          <ul class="hub-list"><li>Anagram</li><li>Memory</li><li>Balancing equations</li><li>Naming compounds</li><li>Hangman</li><li>Laboratory safety (MK)</li><li>Save the Lake</li><li>Crossword</li></ul>
+          <span class="hub-go">Open →</span>
+        </a>
+        <a class="hub-card" href="testovi.html">
+          <span class="hub-ico">📝</span>
+          <h3>Tests</h3>
+          <ul class="hub-list"><li>Organic chemistry</li><li>Qualitative analysis of cations and anions</li></ul>
+          <span class="hub-go">Open →</span>
+        </a>
+        <a class="hub-card" href="../alatki.html">
+          <span class="hub-ico">🧮</span>
+          <h3>Practice and tools</h3>
+          <ul class="hub-list"><li>Periodic table</li><li>Molar mass calculator</li><li>pH calculator</li><li>Qualitative analysis of cations</li><li>Instrumental methods: photometry and titrations</li><li>Titrations</li><li>Chromatographic methods</li><li>Mass spectra</li><li>Molecular symmetry</li></ul>
+          <span class="hub-go">Open →</span>
+        </a>
+      </div>
+    </section>
+
+
+
+    <section class="container app-banner-wrap">
+      <a class="app-banner" href="../aplikacija.html">
+        <span class="app-banner-ico">📱</span>
+        <span><strong>Get the app</strong><br>Install “Sakam hemija” on your phone.</span>
+        <span class="hub-go">How →</span>
+      </a>
+    </section>
+
+    <!-- ДЕНЕС ВО ХЕМИЈАТА -->
+    
+    <!-- ТЕМИ -->
+    <section id="temi" class="container section">
+      <h2>Topics</h2>
+      <p class="section-sub">Clearly explained, with animations and mini quizzes.</p>
+      <div class="cards">
+        <a class="card topic-card" href="temi.html#atom">
+          <h3>⚛️ Atom</h3>
+          <p>Protons, neutrons and electrons – the structure of matter.</p>
+          <span class="hub-go">Build your own atom →</span>
+        </a>
+        <a class="card topic-card" href="temi.html#kiselini">
+          <h3>🧪 Acids and bases</h3>
+          <p>pH value, indicators and neutralisation.</p>
+          <span class="hub-go">Move along the pH scale →</span>
+        </a>
+        <a class="card topic-card" href="temi.html#vrski">
+          <h3>🔗 Chemical bonds</h3>
+          <p>Ionic, covalent and metallic bonds.</p>
+          <span class="hub-go">Watch how atoms bond →</span>
+        </a>
+        <a class="card topic-card" href="temi.html#periodenSistem">
+          <h3>📊 Periodic table</h3>
+          <p>Elements, groups and periods.</p>
+          <span class="hub-go">Explore the elements →</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="love-band">
+    <div class="container">
+      <div class="tiles small" role="img" aria-label="I love chemistry">
+        <span class="row" aria-hidden="true"><span class="tile" style="--i:0"><span class="num">53</span><span class="sym">I</span><span class="nm">Iodine</span></span></span>
+        <span class="row" aria-hidden="true"><span class="tile" style="--i:1"><span class="num">3</span><span class="sym two">L<span class="lt">i</span></span><span class="nm">Lithium</span></span><span class="tile" style="--i:2"><span class="num">8</span><span class="sym">O</span><span class="nm">Oxygen</span></span><span class="tile" style="--i:3"><span class="num">23</span><span class="sym">V</span><span class="nm">Vanadium</span></span><span class="tile" style="--i:4"><span class="num">63</span><span class="sym two">E<span class="lt">u</span></span><span class="nm">Europium</span></span></span>
+        <span class="row long" aria-hidden="true"><span class="part"><span class="tile" style="--i:5"><span class="num">6</span><span class="sym">C</span><span class="nm">Carbon</span></span><span class="tile" style="--i:6"><span class="num">1</span><span class="sym">H</span><span class="nm">Hydrogen</span></span><span class="tile" style="--i:7"><span class="num">68</span><span class="sym two">E<span class="lt">r</span></span><span class="nm">Erbium</span></span><span class="tile" style="--i:8"><span class="num">12</span><span class="sym two">M<span class="lt">g</span></span><span class="nm">Magnesium</span></span></span><span class="part"><span class="tile" style="--i:9"><span class="num">77</span><span class="sym two">I<span class="lt">r</span></span><span class="nm">Iridium</span></span><span class="tile" style="--i:10"><span class="num">16</span><span class="sym">S</span><span class="nm">Sulfur</span></span><span class="tile" style="--i:11"><span class="num">22</span><span class="sym two">T<span class="lt">i</span></span><span class="nm">Titanium</span></span><span class="tile" style="--i:12"><span class="num">88</span><span class="sym two">R<span class="lt">a</span></span><span class="nm">Radium</span></span><span class="tile" style="--i:13"><span class="num">39</span><span class="sym">Y</span><span class="nm">Yttrium</span></span></span></span>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Sakam hemija (I Love Chemistry) · Created by: Ivona Sofronievska · <a href="#" id="contact-link">Contact</a></div>
+  </footer>
+
+  
+  
+  <script>
+    // Ако некој има исклучено анимации во системот, го запираме атомот
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const a = document.querySelector(".atom");
+      if (a && a.pauseAnimations) a.pauseAnimations();
+    }
+  </script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    // Е-поштата се составува овде за да не ја читаат лесно автоматски програми (спам ботови)
+    const mailUser = "sofronievska.ivona", mailDomain = "gmail.com";
+    document.getElementById("contact-link").href = "mailto:" + mailUser + "@" + mailDomain;
+  </script>
+  <script src="mobile.js"></script>
+<script src="../analitika.js" defer></script>
+</body>
+</html>

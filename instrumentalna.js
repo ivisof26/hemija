@@ -721,7 +721,7 @@
         tools.appendChild(btn("🪄 Автоматски предлог за гранки", "btn ghost", () => { if (p.length < 8) { msgT.textContent = "Потребни се барем 8 мерења."; msgT.className = "in-msg warn"; return; } const br = M.autoBranches(p, nb); if (br) { run.br = br; renderTable(); renderCharts(); } }));
         tools.appendChild(btn("↺ Ресетирај гранки", "btn ghost", () => { run.br = []; renderTable(); renderCharts(); }));
         anBox.appendChild(tools);
-        anBox.appendChild(el("p", "in-hint", `Означи во табелата која точка припаѓа на која права (1–${nb}); точките околу прегибот остави ги „–“. Од пресекот на правите се чита завршната точка.`));
+        anBox.appendChild(el("p", "in-hint", `Означи во табелата која точка припаѓа на која права (1–${nb}); точките околу пресекот остави ги „–“. Од пресекот на правите се чита завршната точка.`));
         L.forEach((l, k) => { if (l) anBox.appendChild(el("div", "in-eq", `Права ${k + 1}: y = ${fmt(l.a, 2)}·x ${l.b < 0 ? "−" : "+"} ${fmt(Math.abs(l.b), 1)}   (R² = ${fmt(l.r2, 4)}, ${l.n} точки)`)); });
         if (inter.length === nb - 1 && inter.every(isFinite)) { inter.forEach((x, k) => anBox.appendChild(el("div", "in-eq strong", `Пресек ${k + 1}: V = ${fmt(x, 2)} cm³`))); answers(inter); }
       } else {

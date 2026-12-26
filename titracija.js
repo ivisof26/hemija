@@ -742,7 +742,7 @@
   setup.append(selLab, sel, newBtn);
 
   const layout = el("div", "in-layout");
-  const stageCol = el("div", "in-stagecol");
+  const stageCol = el("div", "in-stagecol ti-stickycol");
   const stage = el("div", "in-stage");
   stage.innerHTML = `
 <svg id="ti-svg" class="ti-svg" viewBox="0 0 300 470" role="img" aria-label="Бирета и ерленмаер">

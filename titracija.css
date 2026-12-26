@@ -75,3 +75,12 @@
 .ti-svg.boiling .ti-bub.b5 { animation-delay: .6s; animation-duration: .65s; }
 @keyframes ti-bub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .85; } 100% { transform: translateY(-36px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ti-svg.boiling .ti-bub { animation: none; opacity: .6; } }
+
+/* Мобилен: сликата со биретата останува прикачена горе додека се лизгаат копчињата под неа, за да се гледа што се случува */
+@media (max-width: 760px) {
+  .site-header { position: static; } /* заглавието не го покрива прикачената слика */
+  .in-stagecol.ti-stickycol { position: sticky; top: 0; z-index: 30; max-width: none; margin: 0 -4px; padding: 4px 0 6px; background: var(--bg, #fff7f0); box-shadow: 0 6px 12px -8px rgba(0,0,0,.35); }
+  .ti-stickycol .in-stage { padding: 4px 6px 2px; }
+  .ti-stickycol .ti-svg { max-height: 34vh; width: auto; max-width: 100%; margin: 0 auto; }
+  .ti-stickycol .in-meter { margin-top: 4px; padding: 4px 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+}

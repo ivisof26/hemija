@@ -845,7 +845,18 @@
   })();
 
   /* ---------- Сцена ---------- */
+  // боја на титрантот во биретата и во капките: KMnO₄ е розово-виолетов, K₂Cr₂O₇ портокалов, I₂ кафеав; останатите се безбојни (прикажани светлосино)
+  const TCOL = { "KMnO₄": ["#b4349e", 0.9], "K₂Cr₂O₇": ["#f19a2a", 0.85], "I₂": ["#c07a2c", 0.85] };
+  function titrantCol() { return (S.sys && TCOL[S.sys.tshort]) || ["#8ec9ee", 0.8]; }
+  function applyTitrantColor() {
+    const [c, o] = titrantCol();
+    const r = burLiq.querySelector("rect"), m = burLiq.querySelector("ellipse");
+    if (r) { r.setAttribute("fill", c); r.setAttribute("fill-opacity", o); }
+    if (m) m.setAttribute("fill", c);
+    stream.setAttribute("fill", c); drop.setAttribute("fill", c);
+  }
   function sceneReset() {
+    applyTitrantColor();
     burLiq.style.transform = "translateY(230px)";
     stopEl.classList.remove("open");
     fliq.style.transform = "scaleY(0)";
@@ -1154,7 +1165,7 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
       later(() => stream.setAttribute("opacity", 0), 300 + (a >= 50 ? 150 : 0));
     } else {
       drop.setAttribute("opacity", 0);
-      fall("#8cc4e8", 150, 298, 404, 420, idrops);
+      fall(titrantCol()[0], 150, 298, 404, 420, idrops);
     }
     later(() => stopEl.classList.remove("open"), big ? 420 : 200);
     later(() => { setFlaskColor(); }, big ? 350 : 300);

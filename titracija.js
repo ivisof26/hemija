@@ -766,8 +766,8 @@
     </g>
     <g id="ti-ticks"></g>
     <rect x="135" y="44" width="30" height="218" rx="3" fill="none" stroke="#8fa6bd" stroke-width="2.5"/>
-    <path d="M139 266 H161 L157 276 H143 Z" fill="#e6eef5" stroke="#8fa6bd" stroke-width="2"/>
-    <path d="M146 276 H154 L152.5 297 H147.5 Z" fill="#e6eef5" stroke="#8fa6bd" stroke-width="1.8"/>
+    <path id="ti-tip1" d="M139 266 H161 L157 276 H143 Z" fill="#e6eef5" stroke="#8fa6bd" stroke-width="2"/>
+    <path id="ti-tip2" d="M146 276 H154 L152.5 297 H147.5 Z" fill="#e6eef5" stroke="#8fa6bd" stroke-width="1.8"/>
     <g transform="translate(150 271)"><g id="ti-stop" class="ti-stop"><rect x="7" y="-3" width="24" height="6" rx="3" fill="#c2410c"/></g></g>
   </g>
   <g id="ti-hp" class="ti-hp" style="opacity:0"><rect x="92" y="452" width="116" height="10" rx="3" fill="#475569"/><rect x="100" y="452" width="100" height="3.2" rx="1.6" class="ti-hp-glow"/><rect x="104" y="462" width="92" height="3" rx="1.5" fill="#94a3b8"/></g>
@@ -855,8 +855,13 @@
     if (m) m.setAttribute("fill", c);
     stream.setAttribute("fill", c); drop.setAttribute("fill", c);
   }
+  // врвот на биретата (под чешмичето) е исполнет со титрант откако биретата ќе се наполни
+  function setTip(on) {
+    const [c, o] = titrantCol();
+    ["ti-tip1", "ti-tip2"].forEach(id => { const p = $(id); if (!p) return; p.setAttribute("fill", on ? c : "#e6eef5"); p.setAttribute("fill-opacity", on ? o : 1); });
+  }
   function sceneReset() {
-    applyTitrantColor();
+    applyTitrantColor(); setTip(false);
     burLiq.style.transform = "translateY(230px)";
     stopEl.classList.remove("open");
     fliq.style.transform = "scaleY(0)";
@@ -1061,6 +1066,7 @@ const secLab = el("div", "in-step"); secLab.hidden = true;
     stepBtns.ind.classList.toggle("done", S.prep.ind);
     stepBtns.fill.classList.toggle("done", S.prep.fill);
     ctlBox.hidden = !S.prep.fill;
+    setTip(S.prep.fill);
     dispBtns.forEach(b => (b.disabled = !S.active || S.busy));
     finBtn.disabled = !S.active || S.busy;
     boilBtn.hidden = !S.sys.boil;

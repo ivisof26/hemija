@@ -858,7 +858,7 @@
   // врвот на биретата (под чешмичето) е исполнет со титрант откако биретата ќе се наполни
   function setTip(on) {
     const [c, o] = titrantCol();
-    ["ti-tip1", "ti-tip2"].forEach(id => { const p = $(id); if (!p) return; p.setAttribute("fill", on ? c : "#e6eef5"); p.setAttribute("fill-opacity", on ? o : 1); });
+    ["ti-tip2"].forEach(id => { const p = $(id); if (!p) return; p.setAttribute("fill", on ? c : "#e6eef5"); p.setAttribute("fill-opacity", on ? o : 1); });
   }
   function sceneReset() {
     applyTitrantColor(); setTip(false);

@@ -276,7 +276,35 @@
     };
   }
 
-  const builders = { mc, multi, text, textrows, scheme, dnd, fill };
+  // бројчени одговори (прима запирка или точка, со толеранција)
+  function num(q, onChange) {
+    const nodes = [G.el("p", "qa-hint", "Внеси само броеви (запирка или точка).")];
+    const fields = q.parts.map(p => { const row = G.el("label", "qa-ion qa-ion-wide"), f = G.el("input", "qa-fill inline"); f.type = "text"; f.inputMode = "decimal"; f.autocomplete = "off"; f.addEventListener("input", onChange); row.append(G.el("span", "", p.label), f); nodes.push(row); return f; });
+    return {
+      nodes, answered: () => fields.some(f => f.value.trim()),
+      grade() {
+        let got = 0;
+        fields.forEach((f, i) => { f.disabled = true; const p = q.parts[i], v = Number(f.value.trim().replace(",", ".") || NaN), ok = Math.abs(v - p.v) <= p.tol + 1e-9; mark(f, ok ? "ok" : "bad"); if (ok) got++; });
+        return { got, total: q.parts.length };
+      }
+    };
+  }
+
+  // избор од паѓачко мени
+  function pick(q, onChange) {
+    const nodes = [];
+    const fields = q.parts.map(p => { const row = G.el("label", "qa-ion qa-ion-wide"), s = G.el("select", "qa-fill inline"); ["—", ...q.choices].forEach((t, i) => { const o = G.el("option", "", t); o.value = i ? t : ""; s.appendChild(o); }); s.addEventListener("change", onChange); row.append(G.el("span", "", p.label), s); nodes.push(row); return s; });
+    return {
+      nodes, answered: () => fields.some(f => f.value),
+      grade() {
+        let got = 0;
+        fields.forEach((f, i) => { f.disabled = true; const ok = f.value === q.parts[i].a; mark(f, ok ? "ok" : "bad"); if (ok) got++; });
+        return { got, total: q.parts.length };
+      }
+    };
+  }
+
+  const builders = { mc, multi, text, textrows, scheme, dnd, fill, num, pick };
 
   function build() {
     submitted = false; total = 0; warned = false;
@@ -298,6 +326,7 @@
   function submit() {
     const left = items.filter(i => !i.answered()).length;
     if (left && !warned) { warned = true; submitNote.textContent = `Има ${left} неодговорени прашања. Кликни повторно за да предадеш.`; return; }
+    if (window.QUIZ_GUARD && !window.QUIZ_GUARD()) return;
     submitted = true; total = 0; const missed = [];
     items.forEach(it => {
       const r = it.grade(), frac = r.got / r.total; total += frac * pts(it.q);
@@ -318,6 +347,7 @@
       sum.appendChild(list);
     }
     stage.insertBefore(sum, stage.firstChild);
+    if (window.QUIZ_DONE) window.QUIZ_DONE({ total: Math.round(total * 10) / 10, max: MAX, pct, missed: missed.map(i => i.q.n), box: sum });
     const again = btn("Обиди се пак", "btn primary");
     again.addEventListener("click", () => { build(); quizBox.scrollIntoView({ behavior: "smooth", block: "start" }); });
     submitRow.replaceChildren(again); meta(); sum.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -329,10 +329,17 @@
     if (window.QUIZ_GUARD && !window.QUIZ_GUARD()) return;
     submitted = true; total = 0; const missed = [];
     items.forEach(it => {
+      // QUIZ_HIDE: решението се гледа само за целосно одговорено прашање
+      const fields = [...it.el.querySelectorAll("input, select")];
+      const complete = it.q.type === "mc" ? it.answered() : fields.every(f => f.value.trim());
+      if (window.QUIZ_HIDE && it.q.type === "mc" && !complete) {
+        it.el.querySelectorAll("button.option").forEach(b => (b.disabled = true));
+        it.badge.textContent = "Без одговор"; it.badge.classList.add("bad"); missed.push(it); return;
+      }
       const r = it.grade(), frac = r.got / r.total; total += frac * pts(it.q);
       it.badge.textContent = frac > 0.999 ? "✔ Точно" : r.total === 1 ? "✘ Погрешно" : `Точно: ${r.got} од ${r.total}`;
       it.badge.classList.add(frac > 0.999 ? "good" : "bad");
-      if (it.ans) it.ans.classList.add("show");
+      if (it.ans && (complete || !window.QUIZ_HIDE)) it.ans.classList.add("show");
       if (frac <= 0.999) missed.push(it);
     });
     const pct = Math.round((total / MAX) * 100), [emoji, msg] = G.grade(pct), sum = G.el("div", "qa-summary");

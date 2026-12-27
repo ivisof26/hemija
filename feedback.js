@@ -1,8 +1,7 @@
 // Копче „Мислење“ на секоја страница. Одговорите се запишуваат во Google Sheets (само сопственикот има пристап), со автоматско резиме.
 // Поставување: види го упатството (Apps Script) и залепи го URL-то на веб-апликацијата подолу.
 (function () {
-  const ENDPOINT = ""; // ← залепи го тука URL-то од Apps Script (ако е празно, копчето не се прикажува)
-  if (!ENDPOINT) return;
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbxho_KwAoygisZK_06fWtEWxEeJUoDOBPPxn9vX8vyjpRUWM6Vq9lnwlmO_mwoCYbHH4w/exec"; //  if (!ENDPOINT) return;
 
   const css = document.createElement("style");
   css.textContent = `

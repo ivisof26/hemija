@@ -531,4 +531,8 @@ nav a.active { color: var(--primary); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
-```[cite: 3, 8]
+
+/* задачи со податоци: одделни редови и порамнети полиња */
+.qa-data { white-space: pre-line; line-height: 1.8; margin: 4px 0 16px; }
+.qa-data ~ .qa-ion-wide { margin-bottom: 12px; }
+.qa-data ~ .qa-ion-wide > span { min-width: 12em; }

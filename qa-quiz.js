@@ -312,7 +312,9 @@
       const it = builders[q.type](q, meta); it.q = q;
       const el = G.el("section", "qa-item"), head = G.el("div", "qa-head");
       it.badge = G.el("span", "qa-badge"); head.append(G.el("span", "qa-num", `Прашање ${q.n}`), it.badge);
-      el.append(head, G.el("h3", "question qa-q", q.q));
+      el.append(head);
+      if (q.data) el.appendChild(G.el("p", "qa-data", q.data));
+      el.append(G.el("h3", "question qa-q", q.q));
       if (q.img) { const im = G.el("img", "qa-img qa-q-img"); im.src = q.img; im.alt = "Слика кон прашањето"; el.appendChild(im); }
       el.append(...it.nodes);
       if (typeof q.answer === "string") { it.ans = answerBox(q); el.appendChild(it.ans); }

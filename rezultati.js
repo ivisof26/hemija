@@ -1,7 +1,7 @@
 // Анонимна евиденција на резултати во Google Sheets (без име, индекс или друг идентификатор).
 // Залепи го URL-то од Apps Script подолу. Додека е празно, не се испраќа ништо.
 (function () {
-  const ENDPOINT = "";
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbza5Gu2XMCXHcqeAQYCc4_YuyIVj7nVsjv-O1SuDkaVhhEWtI0CcugUeCr-71pwBZWF/exec";
   if (!ENDPOINT) return;
   const quiz = document.getElementById("qa-quiz");
   quiz.parentNode.insertBefore(G.el("p", "qa-hint", "Тестот е анонимен. Се бележи само резултатот, без име и индекс."), quiz);

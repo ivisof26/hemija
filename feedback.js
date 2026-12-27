@@ -1,7 +1,7 @@
 // Копче „Мислење“ на секоја страница. Одговорите се запишуваат во Google Sheets (само сопственикот има пристап), со автоматско резиме.
 // Поставување: види го упатството (Apps Script) и залепи го URL-то на веб-апликацијата подолу.
 (function () {
-  const ENDPOINT = "https://script.google.com/macros/s/AKfycbxho_KwAoygisZK_06fWtEWxEeJUoDOBPPxn9vX8vyjpRUWM6Vq9lnwlmO_mwoCYbHH4w/exec"; // ← залепи го тука URL-то од Apps Script (ако е празно, копчето не се прикажува)
+  const ENDPOINT = ""; // ← залепи го тука URL-то од Apps Script (ако е празно, копчето не се прикажува)
   if (!ENDPOINT) return;
 
   const css = document.createElement("style");
@@ -24,6 +24,7 @@
   .fb-row button:disabled{opacity:.5;cursor:default}
   .fb-msg{font-size:.9rem;min-height:1.2em;margin:2px 0 4px}
   .fb-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  @media (max-width:760px),(pointer:coarse) and (max-height:500px){.fb-btn{left:10px;bottom:calc(var(--bn-h,0px) + env(safe-area-inset-bottom,0px) + 10px);padding:7px 13px;font-size:.85rem;opacity:.92}}
   @media print{.fb-btn,.fb-ov{display:none!important}}`;
   document.head.appendChild(css);
 
@@ -31,7 +32,7 @@
   const btn = el("button", "fb-btn", "💬 Мислење"); btn.type = "button";
   const ov = el("div", "fb-ov"); ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
   const box = el("div", "fb-box");
-  box.append(el("h2", "", "Твоето мислење"), el("p", "", "Што ви се допаѓа, што ви е нејасно и што би предложиле да се подобри? Одговорите се анонимни, освен ако самите не оставите контакт."));
+  box.append(el("h2", "", "Твоето мислење"), el("p", "", "Што ти се допаѓа, што не е јасно или што да се подобри? Одговорот е анонимен, освен ако сам оставиш контакт."));
   let rating = 0;
   const stars = el("div", "fb-stars");
   const sb = [1, 2, 3, 4, 5].map(n => { const b = el("button", "", "★"); b.type = "button"; b.setAttribute("aria-label", n + " од 5"); b.addEventListener("click", () => { rating = n; sb.forEach((x, i) => x.classList.toggle("on", i < n)); }); stars.appendChild(b); return b; });

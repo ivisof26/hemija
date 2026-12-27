@@ -31,7 +31,7 @@
   const btn = el("button", "fb-btn", "💬 Мислење"); btn.type = "button";
   const ov = el("div", "fb-ov"); ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
   const box = el("div", "fb-box");
-  box.append(el("h2", "", "Твоето мислење"), el("p", "", "Што ти се допаѓа, што не е јасно или што да се подобри? Одговорот е анонимен, освен ако сам оставиш контакт."));
+  box.append(el("h2", "", "Твоето мислење"), el("p", "", "Што ви се допаѓа, што ви е нејасно и што би предложиле да се подобри? Одговорите се анонимни, освен ако самите не оставите контакт."));
   let rating = 0;
   const stars = el("div", "fb-stars");
   const sb = [1, 2, 3, 4, 5].map(n => { const b = el("button", "", "★"); b.type = "button"; b.setAttribute("aria-label", n + " од 5"); b.addEventListener("click", () => { rating = n; sb.forEach((x, i) => x.classList.toggle("on", i < n)); }); stars.appendChild(b); return b; });

@@ -3,19 +3,19 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 1,
-  "q": "In qualitative analysis it is important to remember the colours of solutions and precipitates. Which solution–precipitate combination gives the wrong colour?",
+  "q": "In qualitative analysis, you need to know the colours of solutions and precipitates. Which statement about colour is incorrect?",
   "options": [
-   "An aqueous solution of Co²⁺ is pink, and CdS is black.",
-   "An aqueous solution of Pb²⁺ is colourless, and PbS is black.",
-   "An aqueous solution of Ni²⁺ and the NiS precipitate do not have the same colour.",
-   "An aqueous solution of K₂CrO₄ and the Ag₂CrO₄ precipitate have the same colour."
+   "A Co²⁺ solution is pink, and CdS is black.",
+   "A Pb²⁺ solution is colourless, and PbS is black.",
+   "A Ni²⁺ solution and the NiS precipitate have different colours.",
+   "A K₂CrO₄ solution and the Ag₂CrO₄ precipitate have the same colour."
   ],
   "answer": 3
  },
  {
   "type": "mc",
   "n": 2,
-  "q": "In which pair of salts are both soluble in water?",
+  "q": "In which pair are both salts soluble in water?",
   "options": [
    "K₂CO₃ and BaCl₂",
    "AgCl and AgNO₃",
@@ -27,7 +27,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 3,
-  "q": "Dilute HCl solution and H₂S are added to an aqueous solution containing Hg₂²⁺, Hg²⁺ and Pb²⁺. This will cause precipitation of:",
+  "q": "Dilute HCl and H₂S are added to a solution containing Hg₂²⁺, Hg²⁺ and Pb²⁺. Which precipitates will form?",
   "options": [
    "Hg₂S and HgS",
    "HgS only",
@@ -39,7 +39,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 4,
-  "q": "When NH₄OH is added to a white precipitate, it turns black. Which precipitate could it be?",
+  "q": "A white precipitate turns black when NH₄OH is added. Which precipitate could it be?",
   "options": [
    "PbCl₂",
    "AgCl",
@@ -51,7 +51,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 5,
-  "q": "M is a cation present in aqueous solution as a nitrate. When H₂S is added to the solution, a black precipitate forms. When NaOH is added, a white precipitate forms that dissolves in excess NaOH. Which cation is it?",
+  "q": "A solution contains the nitrate of cation M. With H₂S it gives a black precipitate. With NaOH it gives a white precipitate that dissolves in excess NaOH. Which cation is M?",
   "options": [
    "Ag⁺",
    "Pb²⁺",
@@ -63,7 +63,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 6,
-  "q": "1 mL portions of solution Q are placed in two separate cuvettes. NaOH(aq) is gradually added to the first, giving a white precipitate that dissolves in excess NaOH. NH₄OH(aq) is gradually added to the second, again giving a white precipitate, which does not dissolve in excess NH₄OH. What could solution Q be?",
+  "q": "1 mL of solution Q is placed in each of two test tubes. When NaOH(aq) is added gradually to the first, a white precipitate forms and then dissolves in excess NaOH. When NH₄OH(aq) is added gradually to the second, a white precipitate also forms, but it does not dissolve in excess NH₄OH. What could Q be?",
   "options": [
    "Lead chloride",
    "Aluminium chloride",
@@ -75,7 +75,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 7,
-  "q": "Dilute (NH₄)₂CO₃ solution is added to an aqueous solution containing Ba²⁺, Pb²⁺, Sr²⁺, Zn²⁺ and Na⁺. This will cause precipitation of:",
+  "q": "Dilute (NH₄)₂CO₃ is added to a solution containing Ba²⁺, Pb²⁺, Sr²⁺, Zn²⁺ and Na⁺. Which precipitates will form?",
   "options": [
    "BaCO₃ and SrCO₃",
    "BaCO₃, PbCO₃, SrCO₃, ZnCO₃",
@@ -87,7 +87,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 8,
-  "q": "Which of the following pairs of ions cannot be separated by precipitation with H₂S in the presence of HCl?",
+  "q": "Which pair of ions cannot be separated using H₂S in the presence of HCl?",
   "options": [
    "Cr³⁺, Hg²⁺",
    "Zn²⁺, Cu²⁺",
@@ -99,7 +99,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 9,
-  "q": "Two bottles contain aqueous solutions of Pb(NO₃)₂ and Al(NO₃)₃. Which of the solutions below could not be used to tell which bottle contains which?",
+  "q": "One bottle contains Pb(NO₃)₂ solution and another contains Al(NO₃)₃ solution. Which reagent cannot be used to tell them apart?",
   "options": [
    "Dilute hydrochloric acid.",
    "Dilute sulfuric acid.",
@@ -111,19 +111,19 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 10,
-  "q": "Two unlabelled bottles are known to contain aqueous solutions of sodium iodide and sodium chloride. Which of the following can be used to identify them?",
+  "q": "Two unlabelled bottles contain solutions of sodium iodide and sodium chloride. How can you tell which is which?",
   "options": [
-   "Adding aqueous lead nitrate.",
-   "Adding dilute sulfuric acid.",
-   "Adding aqueous sodium hydroxide.",
-   "Using blue litmus paper."
+   "Add lead nitrate solution.",
+   "Add dilute sulfuric acid.",
+   "Add sodium hydroxide solution.",
+   "Use blue litmus paper."
   ],
   "answer": 0
  },
  {
   "type": "mc",
   "n": 11,
-  "q": "Adding NaOH to a solution of an unknown inorganic compound gives a red-brown precipitate. Which compound could the solution contain?",
+  "q": "A solution of an unknown inorganic compound gives a red-brown precipitate with NaOH. Which compound could it contain?",
   "options": [
    "Hg₂(NO₃)₂",
    "CuCl₂",
@@ -135,7 +135,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 12,
-  "q": "Which of the following combinations of ions can be identified from the colour of the solution alone?",
+  "q": "Which set of ions can be identified just from the colour of the solution?",
   "options": [
    "Co²⁺, Cu²⁺, Fe³⁺, Ca²⁺",
    "Zn²⁺, Pb²⁺, Co²⁺, Ni²⁺",
@@ -147,7 +147,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 13,
-  "q": "In which of the following groups of cations can the ions not be identified by the flame test alone?",
+  "q": "Which group of cations cannot be identified by flame tests alone?",
   "options": [
    "Li⁺, Cu²⁺, Ba²⁺",
    "Li⁺, Na⁺, Mg²⁺",
@@ -171,7 +171,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 15,
-  "q": "Match the ions in column I with the colour they give to the flame in column II.\n\nColumn I: (A) Na⁺, (B) Li⁺, (C) Ca²⁺, (D) Ba²⁺\nColumn II: (P) green, (Q) carmine red, (R) yellow, (S) orange",
+  "q": "Match each ion in column I with its flame colour in column II.\n\nColumn I: (A) Na⁺, (B) Li⁺, (C) Ca²⁺, (D) Ba²⁺\nColumn II: (P) green, (Q) carmine red, (R) yellow, (S) orange",
   "options": [
    "A–P, B–Q, C–S, D–R",
    "A–R, B–Q, C–S, D–P",
@@ -183,7 +183,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 16,
-  "q": "The salt labelled X in the following diagram is:",
+  "q": "Which salt is X in the diagram below?",
   "options": [
    "NH₄NO₃",
    "NH₄Cl",
@@ -196,7 +196,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 17,
-  "q": "Which of the following anions: I⁻, Br⁻, Cl⁻, NO₂⁻, NO₃⁻, PO₄³⁻, SO₄²⁻, can be identified by adding chloroform and chlorine water in the presence of sulfuric acid?",
+  "q": "Which of these anions can be identified with chloroform and chlorine water in the presence of sulfuric acid: I⁻, Br⁻, Cl⁻, NO₂⁻, NO₃⁻, PO₄³⁻, SO₄²⁻?",
   "options": [
    "NO₂⁻ and NO₃⁻",
    "I⁻ and Br⁻",
@@ -208,7 +208,7 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 18,
-  "q": "With FeSO₄ in the presence of concentrated sulfuric acid, nitrate anions give a brown ring of:",
+  "q": "Nitrate ions react with FeSO₄ and concentrated sulfuric acid to form a brown ring. What is the ring made of?",
   "options": [
    "[Fe(NO)SO₄]",
    "FeSO₄·NO₂",
@@ -220,31 +220,31 @@ const QA_TEST_2 = [
  {
   "type": "mc",
   "n": 19,
-  "q": "Which of the following combinations of anions can be identified using AgNO₃ alone?",
+  "q": "Which set of anions can be identified using only AgNO₃?",
   "options": [
    "PO₄³⁻, SO₄²⁻, I⁻",
    "Cl⁻, NO₃⁻, I⁻",
    "CO₃²⁻, NO₃⁻, SO₄²⁻",
-   "they cannot be determined with AgNO₃ alone; BaCl₂ must also be tried."
+   "AgNO₃ is not enough; BaCl₂ is also needed."
   ],
   "answer": 1
  },
  {
   "type": "mc",
   "n": 20,
-  "q": "Which of the following combinations of anions can be identified using BaCl₂ alone?",
+  "q": "Which set of anions can be identified using only BaCl₂?",
   "options": [
    "CO₃²⁻, SO₄²⁻, I⁻",
    "PO₄³⁻, NO₃⁻, Cl⁻",
    "CO₃²⁻, NO₃⁻, SO₄²⁻",
-   "they cannot be determined with BaCl₂ alone; AgNO₃ must also be tried."
+   "BaCl₂ is not enough; AgNO₃ is also needed."
   ],
   "answer": 3
  },
  {
   "type": "text",
   "n": 21,
-  "q": "The following is known about two solutions (see the table). Fill in the blanks.",
+  "q": "The table shows test results for two solutions. Identify the ions.",
   "img": "kv2-q21.png",
   "fields": [
    {
@@ -286,7 +286,7 @@ const QA_TEST_2 = [
  {
   "type": "multi",
   "n": 22,
-  "q": "A student carried out three tests to determine the composition of an unknown solution and obtained these results:\n• pH of the sample → pH = 3\n• dilute HCl and aqueous BaCl₂ → white precipitate\n• dilute nitric acid and aqueous AgNO₃ → white precipitate\n\nWhich of the following ions are definitely present in the solution?",
+  "q": "A student carried out three tests to determine the composition of an unknown solution and got these results:\n• pH of the sample → pH = 3\n• dilute HCl and aqueous BaCl₂ → white precipitate\n• dilute nitric acid and aqueous AgNO₃ → white precipitate\n\nWhich of the following ions are definitely present in the solution?",
   "options": [
    "Ca²⁺",
    "H⁺",
@@ -304,7 +304,7 @@ const QA_TEST_2 = [
  {
   "type": "multi",
   "n": 23,
-  "q": "A student analysed two unknown samples and obtained these results:\n• Sample A: with NaOH(aq) → blue precipitate; with BaCl₂(aq) → white precipitate\n• Sample B: with NaOH(aq) → brown precipitate; with BaCl₂(aq) → no precipitate\n\nWhat can be proven with certainty from these results alone?",
+  "q": "A student analysed two unknown samples and obtained these results:\n• Sample A: with NaOH(aq) → blue precipitate; with BaCl₂(aq) → white precipitate\n• Sample B: with NaOH(aq) → brown precipitate; with BaCl₂(aq) → no precipitate\n\nBased only on these results, what can be identified with certainty?",
   "options": [
    "Cu²⁺ in sample A",
    "SO₄²⁻ in sample A",
@@ -320,7 +320,7 @@ const QA_TEST_2 = [
  {
   "type": "text",
   "n": 24,
-  "q": "A student carried out qualitative analysis of a KCl solution and some unknown solutions, with these results:\n• KCl: flame → violet; NaOH → no reaction; AgNO₃ → white precipitate\n• A: flame → yellow; NaOH → no reaction; AgNO₃ → white precipitate\n• B: no flame colour; NaOH → green precipitate; AgNO₃ → cream precipitate\n\nIdentify the unknown compounds (write their formulas). Then write the reactions on paper and compare them with the answer.",
+  "q": "A student analysed a KCl solution and two unknown solutions, A and B, and got these results:\n• KCl: flame → violet; NaOH → no reaction; AgNO₃ → white precipitate\n• A: flame → yellow; NaOH → no reaction; AgNO₃ → white precipitate\n• B: no flame colour; NaOH → green precipitate; AgNO₃ → cream precipitate\n\nIdentify the unknown compounds (write their formulas). Then write the equations on paper and check them against the answer.",
   "fields": [
    {
     "label": "A:",
@@ -479,7 +479,7 @@ const QA_TEST_2 = [
  {
   "type": "dnd",
   "n": 26,
-  "q": "Propose the fastest strategy for identifying aqueous solutions of the following compounds. First step: sort them by colour and reaction with NaOH. Then work out how to tell apart the solutions within a group and compare with the answer.",
+  "q": "What is the fastest way to identify solutions of these compounds? First, sort them by colour and by their reaction with NaOH. Then think about how to tell apart the ones in the same group, and check the answer.",
   "poolLabel": "Compounds (drag them into the groups, or click a compound and then a group):",
   "ions": [
    "CrCl₃",
@@ -534,6 +534,6 @@ const QA_TEST_2 = [
     ]
    ]
   ],
-  "answer": "1. Colour: the green solution is CrCl₃ and the violet one is Cr(NO₃)₃.\n2. NaOH drop by drop, then in excess: brown precipitate – AgNO₃; yellow – Hg(NO₃)₂; white, soluble in excess – ZnCl₂, Pb(NO₃)₂, Al(NO₃)₃; none – BaCl₂, (NH₄)₂CO₃, NaCl, KI, NH₄Cl.\n3. Heat the samples with no precipitate: (NH₄)₂CO₃ and NH₄Cl give off the smell of NH₃.\n4. With AgNO₃ (on new samples): NH₄Cl – white precipitate; (NH₄)₂CO₃ – yellowish-white precipitate; KI – yellow precipitate; NaCl and BaCl₂ – white precipitate.\n5. With (NH₄)₂CO₃: BaCl₂ gives a white precipitate, NaCl does not.\n6. With KI: Pb(NO₃)₂ gives a yellow precipitate.\n7. ZnCl₂ and Al(NO₃)₃ are told apart with AgNO₃: only ZnCl₂ gives a white precipitate."
+  "answer": "1. Colour: the green solution is CrCl₃ and the violet one is Cr(NO₃)₃.\n2. NaOH drop by drop, then in excess: brown precipitate – AgNO₃; yellow – Hg(NO₃)₂; white, soluble in excess – ZnCl₂, Pb(NO₃)₂, Al(NO₃)₃; no precipitate – BaCl₂, (NH₄)₂CO₃, NaCl, KI, NH₄Cl.\n3. Heat the samples with no precipitate: (NH₄)₂CO₃ and NH₄Cl give off the smell of NH₃.\n4. With AgNO₃ (using fresh samples): NH₄Cl – white precipitate; (NH₄)₂CO₃ – yellowish-white precipitate; KI – yellow precipitate; NaCl and BaCl₂ – white precipitate.\n5. With (NH₄)₂CO₃: BaCl₂ gives a white precipitate, NaCl does not.\n6. With KI: Pb(NO₃)₂ gives a yellow precipitate.\n7. ZnCl₂ and Al(NO₃)₃ can be told apart with AgNO₃: only ZnCl₂ gives a white precipitate."
  }
 ];

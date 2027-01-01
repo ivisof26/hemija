@@ -577,7 +577,7 @@
   // SVG спектар
   function drawSpectrum(d, opt) {
     opt = opt || {};
-    const S = spectrum(d), W = 640, H = 280, L = 50, R = 12, T = 22, B = 44;
+    const S = spectrum(d), ann = opt.ann || null, W = 640, H = ann ? 410 : 280, L = 50, R = 12, T = ann ? 154 : 22, B = 44;
     const lo = Math.max(0, Math.floor((S.peaks[0][0] - 6) / 10) * 10), hi = Math.ceil((S.max + 6) / 10) * 10;
     const X = mz => L + (mz - lo) / (hi - lo) * (W - L - R), Y = v => T + (100 - v) / 100 * (H - T - B);
     const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "ms-svg", role: "img", "aria-label": "Масен спектар" });
@@ -600,6 +600,10 @@
       svg.appendChild(sv("line", { x1: X(mz), x2: X(mz), y1: Y(0), y2: Y(v), stroke: hl ? "#1d4ed8" : "#9a3412", "stroke-width": hl ? 3.5 : 2.2 }));
       if (v >= 4 && !opt.noLabels || hl)
         svg.appendChild(sv("text", { x: X(mz), y: Y(v) - 4, "text-anchor": "middle", "font-size": 14, "font-weight": hl ? 700 : 400, fill: hl ? "#1d4ed8" : "#2a1f2d" }, mz));
+    });
+    if (ann) S.peaks.forEach(([mz, v]) => {
+      const t = ann[mz]; if (!t) return;
+      svg.appendChild(sv("text", { x: X(mz) + 4, y: Y(v) - 22, "font-size": 13, fill: "#166534", "font-weight": 600, transform: `rotate(-90 ${X(mz) + 4} ${Y(v) - 22})` }, t));
     });
     // интензитет на пик: со глувче (hover) или допир/клик; повторен клик го откачува
     if (!opt.noInt) {
@@ -1154,7 +1158,7 @@
     const card = el("div", "ms-card");
     card.appendChild(el("h3", "ms-q", q.title));
     if (q.sub) card.appendChild(el("p", "ms-sub", q.sub));
-    card.appendChild(drawSpectrum(q.d, q.opt));
+    let spEl = drawSpectrum(q.d, q.opt); card.appendChild(spEl);
     if (!q.opt.noInt) card.appendChild(el("p", "ms-hint", "💡 Задржи го курсорот (или допри/кликни) на пик за да го видиш неговиот релативен интензитет."));
     const ol = el("div", "ms-opts");
     q.options.forEach(o => {
@@ -1169,6 +1173,12 @@
         fb.appendChild(el("b", "", o.ok ? "Точно! " : "Не баш. "));
         fb.appendChild(document.createTextNode(fm(q.why)));
         card.appendChild(fb);
+        if (q.reveal) {
+          const sp2 = drawSpectrum(q.d, Object.assign({}, q.opt, { ann: peakAnn(q.d), noInt: true }));
+          card.replaceChild(sp2, spEl); spEl = sp2;
+          card.appendChild(el("h4", "ms-h4", "Од што е секој пик"));
+          card.appendChild(peakTable(q.d));
+        }
         const nx = el("button", "btn ms-next", "Следна задача →"); nx.type = "button";
         nx.addEventListener("click", () => { newQ(); render(); });
         card.appendChild(nx);
@@ -1372,6 +1382,26 @@
     });
   }
 
+  // кратки ознаки на јоните за на спектарот (без изотопските пикови)
+  function peakAnn(d) {
+    const map = {}, M = spectrum(d).M;
+    explainPeaks(d).forEach(p => {
+      if (!p.ion || /^изотопски/.test(p.ion)) return;
+      let t = p.ion.replace(/ \(.*\)$/, "").replace(/^McLafferty: /, "");
+      if (p.mz === M && /молекулски/.test(p.how) && !/^M/.test(t)) t = "M⁺˙ " + t;
+      t = sub(t);
+      map[p.mz] = t.length > 17 ? t.slice(0, 16) + "…" : t;
+    });
+    return map;
+  }
+  function peakTable(d) {
+    const rows = explainPeaks(d).slice().sort((a, b) => b.v - a.v);
+    const t = el("table", "ms-tbl ms-peaks");
+    const h = el("tr"); ["m/z", "%", "јон", "како настанува"].forEach(x => h.appendChild(el("th", "", x))); t.appendChild(h);
+    rows.forEach(p => { const r = el("tr", "ms-prow" + (p.base ? " base" : "")); r.append(el("td", "", p.mz), el("td", "", pct(p.v)), el("td", "", p.ion), el("td", "", p.how + (p.base ? " · основен пик (100%)" : ""))); t.appendChild(r); });
+    const w = el("div", "ms-tw"); w.appendChild(t); return w;
+  }
+
   function drawStructure(d, w, h) {
     const svg = sv("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, class: "ms-struct" });
     const smi = window.MS_SMILES && window.MS_SMILES[d.id];
@@ -1447,7 +1477,8 @@
     card.appendChild(el("h3", "ms-q", "Кое соединение го дава овој спектар?"));
     card.appendChild(el("p", "ms-sub", "1. Разгледај го спектарот. 2. Нацртај ја структурата. 3. Напиши го името и провери. На крај ќе видиш од што е секој пик."));
     const specBox = el("div", "ms-specbox");
-    const paint = hl => { specBox.textContent = ""; specBox.appendChild(drawSpectrum(d, { hl: hl || [] })); };
+    let annOn = false;
+    const paint = hl => { specBox.textContent = ""; specBox.appendChild(drawSpectrum(d, { hl: hl || [], ann: annOn ? peakAnn(d) : null })); };
     paint(q.hint ? (hasM(d) ? [S.M, S.base] : [S.base]) : []);
     card.appendChild(specBox);
     card.appendChild(el("p", "ms-hint", "💡 Задржи го курсорот (или допри/кликни) на пик за да го видиш неговиот релативен интензитет."));
@@ -1503,6 +1534,7 @@
       a2.appendChild(img); cmp.appendChild(a2);
       out.appendChild(cmp);
 
+      annOn = true;
       out.appendChild(el("h4", "ms-h4", "Од што е секој пик"));
       out.appendChild(el("p", "ms-note", "Кликни на ред за да го означиш пикот во спектарот."));
       const rows = explainPeaks(d).slice().sort((a, b) => b.v - a.v);

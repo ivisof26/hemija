@@ -276,7 +276,21 @@
     };
   }
 
-  const builders = { mc, multi, text, textrows, scheme, dnd, fill };
+  // drop-down choice
+  function pick(q, onChange) {
+    const nodes = [];
+    const fields = q.parts.map(p => { const row = G.el("label", "qa-ion qa-ion-wide"), s = G.el("select", "qa-fill inline"); ["—", ...q.choices].forEach((t, i) => { const o = G.el("option", "", t); o.value = i ? t : ""; s.appendChild(o); }); s.addEventListener("change", onChange); row.append(G.el("span", "", p.label), s); nodes.push(row); return s; });
+    return {
+      nodes, answered: () => fields.some(f => f.value),
+      grade() {
+        let got = 0;
+        fields.forEach((f, i) => { f.disabled = true; const ok = f.value === q.parts[i].a; mark(f, ok ? "ok" : "bad"); if (ok) got++; });
+        return { got, total: q.parts.length };
+      }
+    };
+  }
+
+  const builders = { mc, multi, text, textrows, scheme, dnd, fill, pick };
 
   function build() {
     submitted = false; total = 0; warned = false;

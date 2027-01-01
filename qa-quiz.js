@@ -279,12 +279,56 @@
   // бројчени одговори (прима запирка или точка, со толеранција)
   function num(q, onChange) {
     const nodes = [G.el("p", "qa-hint", "Внеси само броеви (запирка или точка).")];
-    const fields = q.parts.map(p => { const row = G.el("label", "qa-ion qa-ion-wide"), f = G.el("input", "qa-fill inline"); f.type = "text"; f.inputMode = "decimal"; f.autocomplete = "off"; f.addEventListener("input", onChange); row.append(G.el("span", "", p.label), f); nodes.push(row); return f; });
+    const num0 = s => Number(String(s).trim().replace(",", ".") || NaN);
+    // графикон на диференцијалната крива (ΔpH/ΔV наспроти средна вредност на волуменот)
+    let plot = null;
+    if (q.plot) {
+      const n = q.plot.n, st = q.plot.step || 0.1;
+      const xs = q.parts.slice(0, n).map(p => { const m = /V = ([\d,\.]+)/.exec(p.label); return m ? num0(m[1]) - st / 2 : NaN; });
+      const ys = q.parts.slice(0, n).map(p => p.v);
+      const zp = q.parts.find(p => /^V\(З\.Т\.Т\./.test(p.label));
+      const ymax = Math.ceil(Math.max(...ys) / 5) * 5, x0 = xs[0] - st, x1 = xs[n - 1] + st;
+      const W = 520, H = 250, L = 52, R = 14, T = 14, B = 46;
+      const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - y / ymax) * (H - T - B);
+      const fmt = v => String(Math.round(v * 100) / 100).replace(".", ",");
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, a, t) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; return e; };
+      const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, class: "qa-plot", role: "img", "aria-label": "Диференцијална крива" });
+      svg.style.cssText = "width:100%;max-width:560px;height:auto;background:#fff;border:1px solid #e5e7eb;border-radius:10px";
+      svg.appendChild(mk("rect", { x: 0, y: 0, width: W, height: H, fill: "#fff" }));
+      for (let y = 0; y <= ymax; y += 5) { svg.appendChild(mk("line", { x1: L, x2: W - R, y1: Y(y), y2: Y(y), stroke: "#e5e7eb" })); svg.appendChild(mk("text", { x: L - 6, y: Y(y) + 4, "text-anchor": "end", "font-size": 12, fill: "#555" }, y)); }
+      for (let x = Math.ceil(x0 * 10 - 1e-6) / 10; x <= x1 + 1e-6; x += 0.1) { svg.appendChild(mk("line", { x1: X(x), x2: X(x), y1: T, y2: H - B, stroke: "#eee" })); svg.appendChild(mk("text", { x: X(x), y: H - B + 16, "text-anchor": "middle", "font-size": 12, fill: "#555" }, fmt(x))); }
+      svg.appendChild(mk("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "none", stroke: "#444" }));
+      svg.appendChild(mk("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 13, fill: "#222" }, "средна вредност на V(NaOH) / cm³"));
+      svg.appendChild(mk("text", { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", "font-size": 13, fill: "#222", transform: `rotate(-90 14 ${(T + H - B) / 2})` }, "ΔpH/ΔV"));
+      const layer = mk("g", {}), extra = mk("g", {});
+      svg.append(layer, extra);
+      const wrap = G.el("div", "qa-plot-wrap");
+      wrap.appendChild(G.el("p", "qa-hint", "Графиконот се црта од вредностите што ги внесуваш (на средината на секој интервал)."));
+      wrap.appendChild(svg);
+      plot = { wrap, xs, ys, layer, extra, zp, X, Y, mk, ymax };
+    }
+    const redraw = () => {
+      if (!plot) return; plot.layer.textContent = "";
+      const pts = [];
+      fields.slice(0, q.plot.n).forEach((f, i) => { const v = num0(f.value); if (isFinite(v)) pts.push([plot.xs[i], Math.min(Math.max(v, 0), plot.ymax)]); });
+      if (pts.length > 1) plot.layer.appendChild(plot.mk("polyline", { points: pts.map(p => plot.X(p[0]) + "," + plot.Y(p[1])).join(" "), fill: "none", stroke: "#c00000", "stroke-width": 2 }));
+      pts.forEach(p => plot.layer.appendChild(plot.mk("circle", { cx: plot.X(p[0]), cy: plot.Y(p[1]), r: 4.5, fill: "#c00000" })));
+    };
+    const fields = q.parts.map((p, i) => { const row = G.el("label", "qa-ion qa-ion-wide"), f = G.el("input", "qa-fill inline"); f.type = "text"; f.inputMode = "decimal"; f.autocomplete = "off"; f.addEventListener("input", () => { redraw(); onChange(); }); row.append(G.el("span", "", p.label), f); nodes.push(row); if (plot && i === q.plot.n - 1) nodes.push(plot.wrap); return f; });
     return {
       nodes, answered: () => fields.some(f => f.value.trim()),
       grade() {
         let got = 0;
-        fields.forEach((f, i) => { f.disabled = true; const p = q.parts[i], v = Number(f.value.trim().replace(",", ".") || NaN), ok = Math.abs(v - p.v) <= p.tol + 1e-9; mark(f, ok ? "ok" : "bad"); if (ok) got++; });
+        fields.forEach((f, i) => { f.disabled = true; const p = q.parts[i], v = num0(f.value), ok = Math.abs(v - p.v) <= p.tol + 1e-9; mark(f, ok ? "ok" : "bad"); if (ok) got++; });
+        if (plot) {
+          // точната крива (зелено) и З.Т.Т. (испрекината линија)
+          plot.xs.forEach((x, i) => plot.extra.appendChild(plot.mk("circle", { cx: plot.X(x), cy: plot.Y(plot.ys[i]), r: 6, fill: "none", stroke: "#15803d", "stroke-width": 2 })));
+          if (plot.zp) {
+            plot.extra.appendChild(plot.mk("line", { x1: plot.X(plot.zp.v), x2: plot.X(plot.zp.v), y1: plot.Y(0), y2: plot.Y(plot.ymax), stroke: "#15803d", "stroke-dasharray": "5 4", "stroke-width": 1.6 }));
+            plot.extra.appendChild(plot.mk("text", { x: plot.X(plot.zp.v) + 5, y: plot.Y(plot.ymax) + 14, "font-size": 12, fill: "#15803d" }, "З.Т.Т. = " + String(plot.zp.v).replace(".", ",") + " cm³"));
+          }
+        }
         return { got, total: q.parts.length };
       }
     };

@@ -577,8 +577,26 @@
   // SVG спектар
   function drawSpectrum(d, opt) {
     opt = opt || {};
-    const S = spectrum(d), ann = opt.ann || null, W = 640, H = ann ? 410 : 280, L = 50, R = 12, T = ann ? 154 : 22, B = 44;
+    const S = spectrum(d), ann = opt.ann || null, W = 640, L = 50, R = 12, B = 44, PH = 214;
     const lo = Math.max(0, Math.floor((S.peaks[0][0] - 6) / 10) * 10), hi = Math.ceil((S.max + 6) / 10) * 10;
+    // ознаки на јоните: распоред без преклопување (по потреба се качуваат повисоко)
+    let T = 22, lab = [];
+    if (ann) {
+      const px = mz => L + (mz - lo) / (hi - lo) * (W - L - R), placed = [];
+      const pk = S.peaks.map(([mz, v]) => ({ mz, x: px(mz), h: v / 100 * PH }));
+      pk.filter(p => ann[p.mz]).forEach(p => {
+        const len = ann[p.mz].length * 7.6 + 6; let st = p.h + 22, moved = true, guard = 0;
+        while (moved && guard++ < 60) {
+          moved = false;
+          pk.forEach(q => { if (q !== p && Math.abs(q.x - p.x) < 12 && st < q.h + 22 && st + len > q.h - 2) { st = q.h + 22; moved = true; } });
+          placed.forEach(l => { if (Math.abs(l.x - p.x) < 14 && st < l.st + l.len + 4 && st + len + 4 > l.st) { st = l.st + l.len + 6; moved = true; } });
+        }
+        placed.push({ x: p.x, st, len, t: ann[p.mz], mz: p.mz, h: p.h });
+      });
+      lab = placed;
+      T = Math.min(330, Math.max(22, Math.max(0, ...lab.map(l => l.st + l.len)) - PH + 8));
+    }
+    const H = T + PH + B;
     const X = mz => L + (mz - lo) / (hi - lo) * (W - L - R), Y = v => T + (100 - v) / 100 * (H - T - B);
     const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "ms-svg", role: "img", "aria-label": "Масен спектар" });
     svg.appendChild(sv("rect", { x: 0, y: 0, width: W, height: H, fill: "#fff" }));
@@ -601,9 +619,10 @@
       if (v >= 4 && !opt.noLabels || hl)
         svg.appendChild(sv("text", { x: X(mz), y: Y(v) - 4, "text-anchor": "middle", "font-size": 14, "font-weight": hl ? 700 : 400, fill: hl ? "#1d4ed8" : "#2a1f2d" }, mz));
     });
-    if (ann) S.peaks.forEach(([mz, v]) => {
-      const t = ann[mz]; if (!t) return;
-      svg.appendChild(sv("text", { x: X(mz) + 4, y: Y(v) - 22, "font-size": 13, fill: "#166534", "font-weight": 600, transform: `rotate(-90 ${X(mz) + 4} ${Y(v) - 22})` }, t));
+    lab.forEach(l => {
+      const y0 = H - B - l.st, x = X(l.mz);
+      if (l.st > l.h + 24) svg.appendChild(sv("line", { x1: x, x2: x, y1: H - B - l.h - 20, y2: y0 + 2, stroke: "#166534", "stroke-width": 1, "stroke-dasharray": "2 2", opacity: .6 }));
+      svg.appendChild(sv("text", { x: x + 4.5, y: y0, "font-size": 13, fill: "#166534", "font-weight": 600, transform: `rotate(-90 ${x + 4.5} ${y0})` }, l.t));
     });
     // интензитет на пик: со глувче (hover) или допир/клик; повторен клик го откачува
     if (!opt.noInt) {

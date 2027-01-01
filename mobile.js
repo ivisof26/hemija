@@ -5,7 +5,7 @@
     ["igri.html", "🎮", "Игри"], ["testovi.html", "📝", "Тестови"], ["alatki.html", "🧮", "Алатки"]
   ];
   var file = (location.pathname.split("/").pop() || "index.html");
-  if (file === "test-kvalitativna.html" || file === "test-organska.html" || file.indexOf("instrumentalni") > -1) file = "testovi.html";
+  if (file.indexOf("kvalitativna") > -1 || file === "test-organska.html" || file.indexOf("instrumentalni") > -1) file = "testovi.html";
   if (file === "atom.html") file = "igri.html";
   if (file === "aplikacija.html") file = "";
   var nav = document.createElement("nav");

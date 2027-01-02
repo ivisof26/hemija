@@ -22,14 +22,31 @@
   const choice = (pool) => { const [q, ok, ...no] = pick(pool); return { q, ok, opts: mix([ok, ...no]) }; };
   const STATIONS = [
     ["🗄️", "Шкаф за реагенси", () => choice(SAFE)],
-    ["⚖️", "Вага", () => { const [f, m] = pick(SALT), n = rnd(2, 5); return { q: `Колкава е масата на ${n} mol ${f}, изразена во g?<br><small>Ar: H = 1, C = 12, N = 14, O = 16, Na = 23, S = 32, Cl = 35,5, Ca = 40</small>`, num: n * m }; }],
+    ["⚖️", "Вага", () => { const [f, m] = pick(SALT), n = rnd(2, 5); return { q: `Колкава е масата на ${n} mol ${f}, изразена во грамови?<br><small>Ar: H = 1, C = 12, N = 14, O = 16, Na = 23, S = 32, Cl = 35,5, Ca = 40</small>`, num: n * m }; }],
     ["📟", "pH-метар", () => { const k = rnd(1, 4), acid = Math.random() < .5; return { q: `Колкав е pH на раствор од ${acid ? "HCl" : "NaOH"} со c = 10<sup>−${k}</sup> mol/L (25 °C)?`, num: acid ? k : 14 - k }; }],
-    ["🧪", "Епрувета со непозната супстанца", () => { const c = choice(ION); c.q = "Кој катјон е присутен во епруветата? " + c.q; return c; }]];
+    ["🧪", "Епрувета со непозната супстанца", () => { const c = choice(ION); c.q = "Кој катјон е присутен во епруветата? " + c.q; return c; }],
+    ["📜", "Порака на ѕидот", () => choice(RIDDLE)]];
+
+  const RIDDLE = [
+    ["Метал сум, а на собна температура течам. Кој сум?", "Жива", "Галиум", "Олово"],
+    ["Еднаш сум дијамант, еднаш графит во твојот молив. Кој сум?", "Јаглерод", "Силициум", "Сулфур"],
+    ["Жолт неметал сум, а со водородот мирисам на расипани јајца. Кој сум?", "Сулфур", "Фосфор", "Хлор"],
+    ["Во воздухот ме има околу 21 %, и без мене свеќата гаснее. Кој сум?", "Кислород", "Азот", "Аргон"],
+    ["Ме чуваат под петролеум, а пламенот го бојам жолто. Кој сум?", "Натриум", "Калиум", "Магнезиум"],
+    ["Неметал сум и црвенокафеава течност. Кој сум?", "Бром", "Јод", "Хлор"],
+    ["Ме има во прашокот за пециво, а при загревање испуштам CO₂. Што сум?", "NaHCO₃", "NaCl", "CaSO₄"],
+    ["Градам и мермер и лушпа од јајце. Што сум?", "CaCO₃", "SiO₂", "MgO"]];
+  const WORD = [
+    ["20 · 37 · 8 · 7", "CaRbON", "CaSrON", "KRbOP"],
+    ["32 · 28 · 92 · 16", "GeNiUS", "GaNiUS", "GeNeSi"],
+    ["3 · 8 · 7", "LiON", "BeON", "LiFN"],
+    ["83 · 8 · 19", "BiOK", "BOCa", "BiOCa"]];
+  const word = () => { const c = choice(WORD); c.q = `Тајна порака: замени ги атомските броеви со симболи на елементи.<br><b>${c.q}</b>`; return c; };
 
   // тешко ниво: две соби
   const SAFE2 = [
     ["Што не смее да се гаси со вода?", "Запален метален натриум", "Запалена хартија", "Запалено дрво"],
-    ["Кој пиктограм одговара на супстанца што ги нагризува кожата и металите?", "Корозивно", "Оксидирачко", "Под притисок"],
+    ["Кој пиктограм одговара на супстанца што ги разјадува кожата и металите?", "Корозивно", "Оксидирачко", "Под притисок"],
     ["Каде се работи со концентрирана HNO₃?", "Во дигестор", "Покрај пламеник", "Во затворена просторија без вентилација"],
     ["Се истури жива од скршен термометар. Што правиш?", "Го известувам наставникот и не ја допирам", "Ја бришам со рака", "Ја чистам со правосмукалка"]];
   const ION2 = [
@@ -45,17 +62,23 @@
     ["⚖️", "Аналитичка вага", () => { const v = pick([250, 500]), c = pick([.1, .2, .5]); return { q: `Колку грама NaOH (M = 40 g/mol) се потребни за ${v} mL раствор со c = ${String(c).replace(".", ",")} mol/L?`, num: c * v / 1000 * 40 }; }],
     ["📟", "Неисправен pH-метар", () => pick([{ q: "Пресметај pH на Ba(OH)₂ со c = 0,005 mol/L.", num: 12 }, { q: "Пресметај pH на H₂SO₄ со c = 0,005 mol/L (целосна дисоцијација).", num: 2 }, { q: "HCl со pH = 1 се разредува 100 пати. Колкав е новиот pH?", num: 3 }, { q: "NaOH со pH = 13 се разредува 10 пати. Колкав е новиот pH?", num: 12 }])],
     ["🧪", "Епрувета со непозната супстанца", () => { const c = choice(ION2); c.q = "Кој катјон е присутен во епруветата? " + c.q; return c; }],
+    ["✉️", "Шифрирано писмо", word],
     ["📋", "Таблата со равенки", () => { const [e, n] = pick(EQ); return { q: `Израмни и внеси го збирот на стехиометриските коефициенти:<br>${e}`, num: n }; }],
     ["💧", "Бирета", () => { const v = pick([10, 12.5, 15, 20]); return { q: `При титрација на 25,0 mL раствор на HCl се потрошени ${String(v).replace(".", ",")} mL раствор на NaOH со концентрација c = 0,100 mol/L. Колкава е концентрацијата на HCl во mol/L?`, num: v * .1 / 25 }; }],
     ["⚛️", "Сеф со изотопи", () => { const [iso, e, n] = pick([["⁵⁶Fe³⁺ (Z = 26)", 23, 30], ["³⁵Cl⁻ (Z = 17)", 18, 18], ["²⁷Al³⁺ (Z = 13)", 10, 14], ["⁴⁰Ca²⁺ (Z = 20)", 18, 20]]); return { q: `Јонот ${iso}: колку е збирот на електроните и неутроните?`, num: e + n }; }],
-    ["🔐", "Последната брава", () => { const [x, n] = pick(OX); return { q: `Кој е оксидацискиот број на ${x}?`, num: n }; }]];
+    ["🔐", "Последната брава", () => { const [x, n] = pick(OX); return { q: `Кој е оксидацискиот број на ${x}?`, num: n }; }],
+    ["🕯️", "Загатката на алхемичарот", () => pick([
+      { q: "Земи го бројот на протони во јаглерод, додај го бројот на неутрони во ¹⁶O и одземи ја валентноста на натриум.", num: 13 },
+      { q: "Колку вкупно атоми има во една формулска единка CuSO₄ · 5H₂O?", num: 21 },
+      { q: "Јас сум благороден гас од третата периода. Колкав е мојот атомски број?", num: 18 },
+      { q: "Колку електронски парови се заеднички во молекулата N₂, помножено со атомскиот број на хелиум?", num: 6 }])]];
   let level, room_, list;
 
   root.innerHTML = `<style>
     #beg-root.bg-full{position:fixed;inset:0;z-index:1000;overflow:auto;margin:0;width:100%;max-width:none;border:0;border-radius:0;padding:12px;background:#1c1033}
     .bg-box{max-width:640px;margin:0 auto;color:#fff;background:linear-gradient(#1c1033,#3b2463);border-radius:18px;padding:18px;text-align:center}
     .bg-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-variant-numeric:tabular-nums}
-    .bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+    .bg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
     .bg-box button,.bg-box input{font:inherit;border-radius:12px;border:1px solid rgba(255,255,255,.25);padding:10px 14px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
     .bg-box button:hover:not(:disabled){background:rgba(255,255,255,.18)}
     .bg-grid button{padding:8px}.bg-grid span{display:block;font-size:1.6rem;line-height:1.3}.bg-grid b{display:block;color:#5eead4;font-size:1.4rem}
@@ -70,7 +93,7 @@
   function stop() { clearInterval(timer); timer = null; }
   function quit() { stop(); root.classList.remove("bg-full"); document.body.style.overflow = ""; intro(); }
   function intro() {
-    box.innerHTML = `<p style="font-size:3rem;margin:0">🚪🔒</p><p>Заглавен си во лабораторијата! Реши ги задачите, откриј ги цифрите на шифрата и отвори ја вратата. За секој погрешен одговор се одземаат 30 секунди.</p><button type="button" data-l="0">🟢 Лесно: 1 соба, 10 минути</button> <button type="button" data-l="1">🔴 Тешко: 2 соби, 15 минути</button>`;
+    box.innerHTML = `<p style="font-size:3rem;margin:0">🚪🔒</p><p>Заглавен си во лабораторијата! Реши ги задачите, откриј ги цифрите на шифрата и отвори ја вратата. За секој погрешен одговор се одземаат 30 секунди.</p><button type="button" data-l="0">🟢 Лесно: 1 соба, 12 минути</button> <button type="button" data-l="1">🔴 Тешко: 2 соби, 18 минути</button>`;
     box.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { level = +b.dataset.l; start(); });
   }
   const clock = () => `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
@@ -80,11 +103,11 @@
     if (!left) end(false);
   }
   function newRoom(n) {
-    room_ = n; list = level ? HARD.slice(n * 4, n * 4 + 4) : STATIONS;
+    room_ = n; list = level ? HARD.slice(n * 5, n * 5 + 5) : STATIONS;
     tasks = list.map(s => s[2]()); digits = tasks.map(() => rnd(0, 9)); solved = [];
   }
   function start() {
-    newRoom(0); total = left = level ? 900 : 600;
+    newRoom(0); total = left = level ? 1080 : 720;
     root.classList.add("bg-full"); document.body.style.overflow = "hidden";
     stop(); timer = setInterval(() => tick(1), 1000); room();
   }
@@ -93,11 +116,11 @@
       <p style="margin:4px 0">${level ? `Соба ${room_ + 1} од 2` : ""}</p>
       <div class="bg-grid">${list.map((s, i) => `<button type="button" data-i="${i}" ${solved[i] ? "disabled" : ""}><span>${s[0]}</span>${i + 1}. ${s[1]}<b>${solved[i] ? digits[i] : "?"}</b></button>`).join("")}</div>
       <div class="bg-task"><p>Избери станица.</p></div><p class="bg-msg" aria-live="polite"></p>
-      <div class="bg-door">🚪 Шифра (по редослед 1–4)<br><input id="bg-code" inputmode="numeric" maxlength="4" aria-label="Шифра за вратата"> <button type="button" id="bg-open">Отвори</button></div>`;
+      <div class="bg-door">🚪 Шифра (по редослед 1–5)<br><input id="bg-code" inputmode="numeric" maxlength="5" aria-label="Шифра за вратата"> <button type="button" id="bg-open">Отвори</button></div>`;
     $("#bg-x").onclick = quit;
     box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => task(+b.dataset.i));
     $("#bg-open").onclick = () => {
-      if (solved.filter(Boolean).length === 4 && $("#bg-code").value === digits.join("")) {
+      if (solved.filter(Boolean).length === list.length && $("#bg-code").value === digits.join("")) {
         if (level && !room_) { newRoom(1); room(); $(".bg-msg").textContent = "Вратата се отвори, но зад неа има уште една соба!"; return; }
         return end(true);
       }

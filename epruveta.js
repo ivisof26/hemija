@@ -252,6 +252,7 @@ function initLab(P, D) {
     token++; timers.forEach(clearTimeout); timers = [];
     pptG.replaceChildren(); bubG.replaceChildren(); dropsG.replaceChildren();
     turb.style.opacity = 0;
+    $(P + "-dropper").style.display = "";
     [layerEl, ringEl, gasEl].forEach(e => { e.getAnimations().forEach(a => a.cancel()); e.style.opacity = 0; });
     fumeG.replaceChildren();
     tubeScene.style.display = ""; flameScene.style.display = "none"; rackBack.style.display = "";
@@ -279,6 +280,29 @@ function initLab(P, D) {
       a.onfinish = () => { c.remove(); ripple(); };
     }
     later(() => { pipLiq.style.fill = WATER; done(); }, n * 380 + 660);
+  }
+  // цврст метал: парчиња што паѓаат на дното на епруветата, без пипета
+  function metal(done) {
+    $(P + "-dropper").style.display = "none";
+    // секој метал со своја боја: цинк синкаво-сив, калај сребрено-бел, железо темносиво
+    const [fill, edge] = { Zn: ["#8fa3b8", "#4f6275"], SnMet: ["#e4e7ea", "#8b949c"], FeMet: ["#54565b", "#222326"] }[rg];
+    [[129, 363, -18], [146, 365, 24], [137, 354, 8], [150, 353, -30]].forEach(([px, py, rot], i) => {
+      const m = sv("path", { d: "M-7 -3 L-1 -6 L7 -2 L5 5 L-5 4 Z", fill, stroke: edge, "stroke-width": 1 });
+      dropsG.appendChild(m);
+      const end = `translate(${px}px,${py}px) rotate(${rot}deg)`;
+      m.animate([{ transform: `translate(140px,${tip}px) rotate(0deg)`, opacity: 0 }, { opacity: 1, offset: .15 }, { transform: end, opacity: 1 }],
+        { duration: T(800), delay: T(i * 220), easing: "cubic-bezier(.45,0,.8,.7)", fill: "both" });
+    });
+    later(done, 1600);
+  }
+  const isMetal = r => /^метал/.test(REAGENSI[r].name);
+  // издвоениот метал постепено се насобира врз парчињата на дното
+  function deposit(hex) {
+    for (let i = 0; i < 32; i++) {
+      const c = sv("circle", { cx: 127 + Math.random() * 27, cy: 348 + Math.random() * 20, r: 1.2 + Math.random() * 2.2, fill: hex });
+      dropsG.appendChild(c);
+      c.animate([{ opacity: 0 }, { opacity: .95 }], { duration: T(500), delay: T(i * 30), fill: "both" });
+    }
   }
   function ripple() {
     const r = sv("ellipse", { cx: 140, cy: surf + 1, rx: 2, ry: 0.7, fill: "none", stroke: "#ffffff", "stroke-width": 0.9 });
@@ -387,7 +411,7 @@ function initLab(P, D) {
   function badge(x) {
     const k = x ? x.kind : "none";
     const txt = { ppt: "Талог", soln: "Промена на боја", gas: "Гас", flame: "Пламен", layer: "Органски слој", ring: "Кафеав прстен", none: "Нема промена" }[k];
-    return el("span", "ep-badge " + k, txt);
+    return el("span", "ep-badge " + k, k === "ppt" && isMetal(x.r) ? "Наслага" : txt);
   }
 
   function react(r) {
@@ -400,10 +424,13 @@ function initLab(P, D) {
     info.replaceChildren(el("p", "ep-hint", "Се додава реагенсот…"));
     // пламен: нема капки; ако катјонот не го бои пламенот, тој останува блед син
     if (/пламен/i.test(REAGENSI[r].label)) { later(() => { flame(x && x.hex ? x.hex : "#9ec5ff"); showInfo(x); }, 100); return; }
-    drops((x && x.dropc) || "#cfe6f5", 5, () => {
+    const add = /^метал/.test(REAGENSI[r].name) ? metal : done => drops((x && x.dropc) || "#cfe6f5", 5, done);
+    add(() => {
       if (!x) { showInfo(null); return; }
       if (x.soln) setLiquid(x.soln, 0.93);
-      if (x.kind === "ppt") { precipitate(x.hex, x.stages); }
+      if (x.kind === "ppt") { if (isMetal(r)) deposit(x.hex); else precipitate(x.hex, x.stages); }
+      // во кисел раствор цинкот и железото ослободуваат и H₂
+      if ((r === "Zn" || r === "FeMet") && (cat.id === "Bi" || cat.id === "Sb")) bubbles(22);
       if (x.kind === "soln") { setLiquid(x.soln || x.hex, 0.93); }
       if (x.kind === "layer") layerAnim(x);
       if (x.kind === "ring") ringAnim(x);
@@ -521,7 +548,7 @@ function initLab(P, D) {
     ["Соли: карбонати, фосфати, сулфати", ["Na2CO3", "Na2HPO4", "MgPhos", "CaSO4", "C2O4", "CH3COONa"]],
     ["Соли: останати", ["AgNO3", "CoNO32", "UO2Ac", "K2CrO4", "K2Cr2O7", "KNO2", "KH2SbO4", "NH42S"]],
     ["Комплекси", ["K4FeCN6", "K3FeCN6", "HgSCN4", "NaCoNO2", "H2PtCl6", "K2HgI4", "DMG"]],
-    ["Метали и редокс", ["Zn", "Na2SnO2", "H2O2", "S2O8", "PbO2"]],
+    ["Метали и редокс", ["Zn", "SnMet", "FeMet", "Na2SnO2", "H2O2", "S2O8", "PbO2"]],
     ["Пламен и вода", ["Flame", "H2O"]]
   ];
   let rgCat = 0, rgQuery = "";
@@ -591,6 +618,7 @@ function initLab(P, D) {
     if (x.kind === "layer") return `Органскиот слој (на дното) се обојува ${x.col}.`;
     if (x.kind === "ring") return `На границата меѓу двата слоја се појавува ${x.col} прстен.`;
     if (x.kind === "flame") return x.obs;
+    if (x.kind === "ppt" && isMetal(x.r)) return `Врз металот се насобира ${x.col}а наслага` + ((x.r === "Zn" || x.r === "FeMet") && /^(Bi|Sb)$/.test(x.ion) ? " и се издвојуваат меурчиња H₂." : ".");
     if (x.kind === "ppt") return `Се образува ${x.col} талог` + (x.gas ? " и се ослободува гас." : ".");
     if (x.kind === "soln") return x.col ? `Растворот добива ${x.col} боја.` : "Растворот ја менува бојата.";
     if (x.kind === "gas") return "Се ослободува гас (проверка: мирис, влажна лакмус хартија).";
@@ -648,7 +676,7 @@ function initLab(P, D) {
     if (x && x.kind === "ppt") {
       const p = el("div", "ep-prod");
       const sw = el("span", "ep-sw"); sw.style.background = x.hex;
-      p.append(sw, el("span", "ep-col", `${x.col} талог`));
+      p.append(sw, el("span", "ep-col", isMetal(x.r) ? `${x.col}а наслага` : `${x.col} талог`));
       box.appendChild(p);
     }
     box.appendChild(el("p", "ep-obs", neutralObs(x)));

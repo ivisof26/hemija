@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Аналитичка хемија – Хемија за сите</title>
+  <meta name="description" content="Избери тест за вежбање по хемија.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2d1b4e">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Хемија">
+  <link rel="stylesheet" href="mobile.css">
+  <style>.lang-switch{position:fixed;right:10px;bottom:84px;z-index:999;padding:8px 14px;border-radius:20px;background:#2d1b4e;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 2px 8px #0004}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">⚗️ Хемија<span>за сите</span></a>
+      
+      <nav>
+        <a href="index.html">Почетна</a>
+        <a href="temi.html">📚 Теми</a>
+        <a href="kvizovi.html">Квизови</a>
+        <a href="igri.html">Игри</a>
+        <a href="testovi.html" class="active" aria-current="page">Тестови</a>
+        <a href="alatki.html">🧮 Алатки</a>
+        <a href="aplikacija.html">📱 Апликација</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+<section class="page-head"><div class="container"><h1>Аналитичка хемија</h1></div></section>
+<section class="container section">
+<p class="back-wrap"><a class="back-link" href="testovi.html">← Сите тестови</a></p><div class="hub tests-list"><a class="hub-card" href="test-analiticka-1.html" style="align-items:center; text-align:center;"><span class="hub-ico">⚖️</span><h3>Тест 1: Значајни цифри</h3><span class="hub-go">Отвори →</span></a><a class="hub-card" href="test-analiticka-2.html" style="align-items:center; text-align:center;"><span class="hub-ico">⚖️</span><h3>Тест 2: Подготовка на раствори</h3><span class="hub-go">Отвори →</span></a><a class="hub-card" href="test-analiticka-3.html" style="align-items:center; text-align:center;"><span class="hub-ico">⚖️</span><h3>Тест 3: Анализа на аналитички податоци</h3><span class="hub-go">Отвори →</span></a><a class="hub-card" href="test-analiticka-4.html" style="align-items:center; text-align:center;"><span class="hub-ico">⚖️</span><h3>Тест 4: Гравиметрија</h3><span class="hub-go">Отвори →</span></a><a class="hub-card" href="test-analiticka-5.html" style="align-items:center; text-align:center;"><span class="hub-ico">⚖️</span><h3>Тест 5: Пресметки на pH на раствори</h3><span class="hub-go">Отвори →</span></a></div>
+</section>
+</main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Хемија за сите</div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="mobile.js"></script>
+<script src="analitika.js" defer></script>
+<script src="feedback.js" defer></script>
+</body>
+</html>

@@ -56,7 +56,7 @@
 
   function answerBox(q) {
     const ans = G.el("div", "explain qa-answer");
-    ans.append(G.el("strong", "", "Точен одговор"), G.el("div", "qa-answer-text", q.answer));
+    ans.append(G.el("strong", "", q.expl ? "Објаснување" : "Точен одговор"), G.el("div", "qa-answer-text", q.expl || q.answer));
     if (q.imgAnswer) { const im = G.el("img", "qa-img"); im.src = q.imgAnswer; im.alt = "Шема со одговорите"; ans.appendChild(im); }
     return ans;
   }
@@ -361,7 +361,7 @@
       el.append(G.el("h3", "question qa-q", q.q));
       if (q.img) { const im = G.el("img", "qa-img qa-q-img"); im.src = q.img; im.alt = "Слика кон прашањето"; el.appendChild(im); }
       el.append(...it.nodes);
-      if (typeof q.answer === "string") { it.ans = answerBox(q); el.appendChild(it.ans); }
+      if (typeof q.answer === "string" || q.expl) { it.ans = answerBox(q); el.appendChild(it.ans); }
       it.el = el; return it;
     });
     submitNote = G.el("span", "qa-result"); submitBtn = btn("Предај и провери", "btn primary"); submitBtn.addEventListener("click", submit);

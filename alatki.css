@@ -421,3 +421,8 @@ select.calc-num { width: 100%; }
 .ep-title { overflow-wrap: anywhere; }
 .ep-rg-f, .ep-rg-n { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .ep-reagents { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } }
+
+/* формулите на реагенсите не се прекршуваат: картичката се шири според формулата */
+.ep-reagents { display: flex; flex-wrap: wrap; }
+.ep-rg { flex: 1 0 150px; max-width: 260px; }
+.ep-rg-f { white-space: nowrap; overflow-wrap: normal; }

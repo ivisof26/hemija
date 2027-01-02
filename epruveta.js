@@ -398,7 +398,8 @@ function initLab(P, D) {
     const x = find(cat.id, r);
     cur = x;
     info.replaceChildren(el("p", "ep-hint", "Се додава реагенсот…"));
-    if (x && x.kind === "flame") { later(() => { flame(x.hex); showInfo(x); }, 100); return; }
+    // пламен: нема капки; ако катјонот не го бои пламенот, тој останува блед син
+    if (/пламен/i.test(REAGENSI[r].label)) { later(() => { flame(x && x.hex ? x.hex : "#9ec5ff"); showInfo(x); }, 100); return; }
     drops((x && x.dropc) || "#cfe6f5", 5, () => {
       if (!x) { showInfo(null); return; }
       if (x.soln) setLiquid(x.soln, 0.93);
@@ -584,7 +585,7 @@ function initLab(P, D) {
 
   // Набљудување без да се открие катјонот или формулата
   function neutralObs(x) {
-    if (!x) return "Нема видлива промена.";
+    if (!x) return rg && /пламен/i.test(REAGENSI[rg].label) ? "Пламенот не се обојува." : "Нема видлива промена.";
     if (x.nobs) return x.nobs;
     if (x.kind === "none") return "Нема видлива промена.";
     if (x.kind === "layer") return `Органскиот слој (на дното) се обојува ${x.col}.`;

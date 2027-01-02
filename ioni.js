@@ -3,10 +3,21 @@
   const root = document.getElementById("ioni-root");
   if (!root) return;
   // [формула, полнеж (апсолутен), име, сложен јон]
-  const CAT = [["Na",1,"натриум"],["K",1,"калиум"],["Ag",1,"сребро"],["Ca",2,"калциум"],["Mg",2,"магнезиум"],["Cu",2,"бакар(II)"],["Al",3,"алуминиум"],["Fe",2,"железо(II)"],["Fe",3,"железо(III)"],["NH₄",1,"амониум",1]];
-  const AN = [["Cl",1,"хлорид"],["Br",1,"бромид"],["O",2,"оксид"],["S",2,"сулфид"],["OH",1,"хидроксид",1],["NO₃",1,"нитрат",1],["SO₄",2,"сулфат",1],["PO₄",3,"фосфат",1]];
-  // парови што не даваат стабилно соединение
-  const BAD = ["NH₄ O","NH₄ OH","Ag OH","Al S","Fe3 S"];
+  const CAT = [["Li",1,"литиум"],["Na",1,"натриум"],["K",1,"калиум"],["Ag",1,"сребро"],["NH₄",1,"амониум",1],["Cu",1,"бакар(I)"],
+    ["Mg",2,"магнезиум"],["Ca",2,"калциум"],["Sr",2,"стронциум"],["Ba",2,"бариум"],["Zn",2,"цинк"],["Mn",2,"манган(II)"],["Fe",2,"железо(II)"],["Cu",2,"бакар(II)"],["Pb",2,"олово(II)"],
+    ["Al",3,"алуминиум"],["Cr",3,"хром(III)"],["Fe",3,"железо(III)"]];
+  const AN = [["F",1,"флуорид"],["Cl",1,"хлорид"],["Br",1,"бромид"],["I",1,"јодид"],["OH",1,"хидроксид",1],["NO₃",1,"нитрат",1],["NO₂",1,"нитрит",1],["HCO₃",1,"хидрогенкарбонат",1],["CH₃COO",1,"ацетат",1],
+    ["O",2,"оксид"],["S",2,"сулфид"],["SO₄",2,"сулфат",1],["SO₃",2,"сулфит",1],["CO₃",2,"карбонат",1],["CrO₄",2,"хромат",1],
+    ["N",3,"нитрид"],["PO₄",3,"фосфат",1]];
+  // катјони (симбол + полнеж) со кои анјонот не дава стабилно соединение
+  const tri = "Al3 Cr3 Fe3";
+  const NOT = {
+    I: "Cu2 Fe3", OH: "NH₄1 Ag1 Cu1", O: "NH₄1", S: "Fe3", F: "Cu1", NO3: "Cu1",
+    "NO₃": "Cu1", "SO₄": "Cu1", "PO₄": "Cu1", "CH₃COO": "Cu1",
+    "NO₂": "Cu1 Cu2 NH₄1 Mn2 Fe2 Zn2 Pb2 " + tri, "CO₃": "Cu1 " + tri, "SO₃": "Cu1 " + tri, "CrO₄": "Cu1 Fe2 " + tri
+  };
+  // овие анјони одат само со наведените катјони
+  const ONLY = { "HCO₃": "Na1 K1 NH₄1 Mg2 Ca2", N: "Li1 Mg2 Ca2 Sr2 Ba2 Zn2 Al3 Cr3" };
   const SUP = ["","","²","³"], SUB = ["","","₂","₃"];
   const label = (i, plus) => i[0] + SUP[i[1]] + (plus ? "⁺" : "⁻");
   const part = (i, n) => (n > 1 && i[3] ? `(${i[0]})` : i[0]) + SUB[n];
@@ -31,14 +42,16 @@
   let na = 0;
 
   const need = a => { const l = cat[1] * a[1] / gcd(cat[1], a[1]); return [l / cat[1], l / a[1]]; };
-  const fits = a => !BAD.includes(cat[0] + " " + a[0]) && !BAD.includes(cat[0] + cat[1] + " " + a[0]);
+  const fits = a => {
+    const k = cat[0] + cat[1];
+    return ONLY[a[0]] ? ONLY[a[0]].split(" ").includes(k) : !(NOT[a[0]] || "").split(" ").includes(k);
+  };
   function newCation() { cat = pick(CAT); an = null; nc = 1; na = 0; drops = []; }
   function hud() {
     $("score").textContent = `Поени: ${score} · Рекорд: ${best} · Ниво ${1 + Math.floor(done / 3)}`;
     $("lives").textContent = "❤️".repeat(lives);
   }
   function cup() { return part(cat, nc) + (an ? part(an, na) : ""); }
-  const charge = () => nc * cat[1] - (an ? na * an[1] : 0);
   function say(t) { $("msg").innerHTML = t ; }
   function lose(why) {
     lives--; hud();
@@ -48,24 +61,26 @@
     $("end").querySelector("button").addEventListener("click", start);
   }
   function caught(d) {
+    let extra = "";
     if (d.plus) {
       if (d.ion !== cat) return lose("Два различни катјона не одат во ова соединение.");
-      if (nc >= (an ? need(an)[0] : 3)) return lose("Премногу позитивен полнеж.");
+      if (nc >= (an ? need(an)[0] : 3)) return lose(`Не ти треба уште еден ${label(cat, true)}.`);
       nc++;
     } else {
       if (an && d.ion !== an) return lose("Веќе собираш друг анјон.");
       if (!fits(d.ion)) return lose("Овие јони не даваат стабилно соединение.");
       const [c, a] = need(d.ion);
-      if (nc > c) { nc = 1; return lose(`За ${label(d.ion)} имаше премногу катјони.`); }
-      if (na >= a) return lose("Премногу негативен полнеж.");
+      if (na >= a) return lose(`Не ти треба уште еден ${label(d.ion)}.`);
+      // вишокот катјони се отстранува без казна: на пр. за AlBr₃ е доволен еден Al³⁺
+      if (nc > c) { extra = `Во ${part(cat, c)}${part(d.ion, a)} има само ${c} ${label(cat, true)}, па вишокот е отстранет. `; nc = c; }
       an = d.ion; na++;
     }
     if (an && nc === need(an)[0] && na === need(an)[1]) {
-      const msg = `✅ <b>${cup()}</b>, ${cat[2]} ${an[2]}!`;
+      const msg = `${extra}✅ <b>${cup()}</b>, ${cat[2]} ${an[2]}!`;
       score += 10 * (nc + na); done++; made.push(cup());
       if (score > best) { best = score; try { localStorage.setItem("ioni-best", best); } catch (e) {} }
       newCation(); hud(); say(msg);
-    } else say("Продолжи, соединението уште не е неутрално.");
+    } else say(extra + "Продолжи, соединението уште не е неутрално.");
   }
   function spawn() {
     let plus = false, ion;
@@ -83,7 +98,7 @@
     const f = g.createRadialGradient(d.x - 9, d.y - 10, 2, d.x, d.y, 27);
     c.forEach((col, i) => f.addColorStop(i / 2, col));
     g.fillStyle = f; g.beginPath(); g.arc(d.x, d.y, 30, 0, 7); g.fill();
-    g.fillStyle = "#fff"; g.font = "600 19px system-ui"; g.fillText(label(d.ion, d.plus), d.x, d.y + 1);
+    g.fillStyle = "#fff"; g.font = "600 19px system-ui"; g.fillText(label(d.ion, d.plus), d.x, d.y + 1, 54);
   }
   function draw() {
     const w = cv.clientWidth, k = w * (window.devicePixelRatio || 1) / 360;
@@ -104,9 +119,6 @@
     g.quadraticCurveTo(x - 30, 433, x - 24, 433); g.lineTo(x + 24, 433);
     g.quadraticCurveTo(x + 30, 433, x + 30, 427); g.lineTo(x + 30, 382); g.lineTo(x + 36, 376); g.stroke();
     if (!cat) return;
-    const q = charge();
-    g.font = "600 14px system-ui"; g.fillStyle = q > 0 ? "#fdba74" : "#5eead4";
-    g.fillText("уште полнеж: " + (q > 0 ? "−" : q < 0 ? "+" : "") + Math.abs(q), 180, 18);
     g.fillStyle = "#fff"; g.font = "700 17px system-ui";
     const lines = [(nc > 1 ? nc + " " : "") + label(cat, true)];
     if (an) lines.push((na > 1 ? na + " " : "") + label(an));
@@ -118,7 +130,7 @@
     if (cv.offsetParent) {
       x = Math.max(38, Math.min(322, x + ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 300 * dt));
       const speed = 85 + 15 * Math.floor(done / 3);
-      if ((wait -= dt) <= 0) { spawn(); wait = 150 / speed; }
+      if ((wait -= dt) <= 0) { spawn(); wait = 100 / speed; }
       for (const d of [...drops]) {
         if (!running || !drops.includes(d)) continue;
         const before = d.y; d.y += speed * dt;

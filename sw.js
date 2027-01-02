@@ -1,6 +1,6 @@
 // Service worker: сајтот работи и без интернет откако еднаш ќе се отвори.
 // Кога менувате датотеки, сменете го бројот на верзијата подолу.
-const CACHE = "hemija-v102";
+const CACHE = "hemija-v103";
 const FILES = [
   "./", "index.html", "temi.html", "temi.css", "temi.js", "kvizovi.html", "igri.html", "testovi.html", "test-kvalitativna.html", "test-organska.html", "test-bezbednost.html", "testovi-bezbednost.html", "bezbednost-testovi.js", "test-bezbednost-1.html", "test-bezbednost-2.html", "test-bezbednost-3.html", "test-bezbednost-4.html", "test-bezbednost-5.html", "test-bezbednost-6.html", "test-bezbednost-7.html", "test-bezbednost-8.html", "aplikacija.html", "za-proektot.html", "alatki.html", "alatki.css", "alatki.js", "ph.js", "imenuvanje.js", "imenuvanje-data.js", "imenuvanje.css", "bezbednost.js", "bezbednost.css", "reakcii.js", "anjoni-data.js", "analitika.js", "epruveta.js", "model.js", "instrumentalna.js", "merenje.js", "titracija.js", "titracija.css", "hromatografija.js", "hromatografija.css", "hr-tlc.js", "hr-column.js", "hr-gc.js", "hr-hplc.js", "masen.js", "masen.css", "masen-smiles.js", "smiles-drawer.min.js", "ezero.js", "ezero.css", "simetrija-data.js", "simetrija.js", "simetrija.css",
   "style.css", "mobile.css", "mobile.js", "app.js", "common.js", "feedback.js", "chemists.js", "today.js",
@@ -10,7 +10,7 @@ const FILES = [
   "org-q1.jpg", "org-q2.png", "org-q3.jpg", "org-q4.jpg", "org-q5.jpg", "org-q6.jpg", "org-q7.jpg", "org-q8.jpg",
   "org-q9.jpg", "org-q10.jpg", "org-q12.png", "org-q14.jpg",
   "instrumentalni-testovi.js", "ia-spektri.png", "ia-titracija-1.png", "ia-titracija-2.png", "ia-edna-1.png", "ia-edna-2.png", "ia-krivi-1.png", "ia-krivi-2.png", "rezultati.js", "test-instrumentalni-1.html", "test-instrumentalni-2.html", "test-instrumentalni-3.html", "ia-titracija-3.png", "ia-krivi-3.png", "testovi-instrumentalni.html",
-  "testovi-kvalitativna.html", "test-kvalitativna-2.html", "kvalitativna-testovi.js", "kv2-q16.png", "kv2-q21.png",
+  "testovi-kvalitativna.html", "test-kvalitativna-2.html", "test-kvalitativna-3.html", "kvalitativna-testovi.js", "kv2-q16.png", "kv2-q21.png",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"
 ];
 

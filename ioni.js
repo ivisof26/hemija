@@ -3,10 +3,10 @@
   const root = document.getElementById("ioni-root");
   if (!root) return;
   // [формула, полнеж (апсолутен), име, сложен јон]
-  const CAT = [["Na",1,"натриум"],["K",1,"калиум"],["Ag",1,"сребро"],["Ca",2,"калциум"],["Mg",2,"магнезиум"],["Cu",2,"бакар(II)"],["Al",3,"алуминиум"],["Fe",3,"железо(III)"],["NH₄",1,"амониум",1]];
+  const CAT = [["Na",1,"натриум"],["K",1,"калиум"],["Ag",1,"сребро"],["Ca",2,"калциум"],["Mg",2,"магнезиум"],["Cu",2,"бакар(II)"],["Al",3,"алуминиум"],["Fe",2,"железо(II)"],["Fe",3,"железо(III)"],["NH₄",1,"амониум",1]];
   const AN = [["Cl",1,"хлорид"],["Br",1,"бромид"],["O",2,"оксид"],["S",2,"сулфид"],["OH",1,"хидроксид",1],["NO₃",1,"нитрат",1],["SO₄",2,"сулфат",1],["PO₄",3,"фосфат",1]];
   // парови што не даваат стабилно соединение
-  const BAD = ["NH₄ O","NH₄ OH","Ag OH","Al S","Fe S"];
+  const BAD = ["NH₄ O","NH₄ OH","Ag OH","Al S","Fe3 S"];
   const SUP = ["","","²","³"], SUB = ["","","₂","₃"];
   const label = (i, plus) => i[0] + SUP[i[1]] + (plus ? "⁺" : "⁻");
   const part = (i, n) => (n > 1 && i[3] ? `(${i[0]})` : i[0]) + SUB[n];
@@ -15,25 +15,26 @@
 
   root.innerHTML = `<div class="quiz-meta"><span id="io-score"></span><span id="io-lives"></span></div>
     <p id="io-msg" aria-live="polite" style="min-height:3.2em;margin:8px 0;text-align:center"></p>
-    <canvas width="360" height="440" tabindex="0" aria-label="Поле за игра: движи ја чашата со стрелките или со прст" style="display:block;width:100%;max-width:420px;margin:0 auto;background:var(--accent);border-radius:var(--radius);touch-action:none"></canvas>
+    <canvas width="360" height="440" tabindex="0" aria-label="Поле за игра: движи ја чашата со стрелките или со прст" style="display:block;width:100%;max-width:440px;aspect-ratio:360/440;margin:0 auto;border-radius:18px;box-shadow:0 12px 32px rgba(45,27,78,.28);touch-action:none"></canvas>
     <p style="text-align:center"><button type="button" class="btn" id="io-start">▶ Почни</button></p>`;
   const cv = root.querySelector("canvas"), g = cv.getContext("2d");
   const $ = id => root.querySelector("#io-" + id);
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   let x = 180, drops, score = 0, lives = 3, done, cat, an, nc, running = false, last = 0, wait = 0, keys = {};
   let best = 0;
   try { best = +localStorage.getItem("ioni-best") || 0; } catch (e) {}
   let na = 0;
 
   const need = a => { const l = cat[1] * a[1] / gcd(cat[1], a[1]); return [l / cat[1], l / a[1]]; };
-  const fits = a => !BAD.includes(cat[0] + " " + a[0]);
+  const fits = a => !BAD.includes(cat[0] + " " + a[0]) && !BAD.includes(cat[0] + cat[1] + " " + a[0]);
   function newCation() { cat = pick(CAT); an = null; nc = 1; na = 0; drops = []; }
   function hud() {
     $("score").textContent = `Поени: ${score} · Рекорд: ${best} · Ниво ${1 + Math.floor(done / 3)}`;
     $("lives").textContent = "❤️".repeat(lives);
   }
   function cup() { return part(cat, nc) + (an ? part(an, na) : ""); }
-  function say(t) { $("msg").innerHTML = t + `<br>Во чашата: <b>${cup()}</b> (${label(cat, true)}${an ? " и " + label(an) : ""})`; }
+  const ions = () => (nc > 1 ? nc + " " : "") + label(cat, true) + (an ? "  +  " + (na > 1 ? na + " " : "") + label(an) : "");
+  const charge = () => nc * cat[1] - (an ? na * an[1] : 0);
+  function say(t) { $("msg").innerHTML = t + `<br><small>Во чашата: ${ions()}</small>`; }
   function lose(why) {
     lives--; hud();
     if (lives > 0) return say("❌ " + why);
@@ -72,18 +73,36 @@
     if (!ion) { plus = Math.random() < .3; ion = pick(plus ? CAT : AN); }
     drops.push({ x: 35 + Math.random() * 290, y: -24, ion, plus });
   }
+  function ball(d) {
+    const c = d.plus ? ["#ffd0a8", "#ea580c", "#9a3412"] : ["#b5f3ea", "#0d9488", "#115e59"];
+    const f = g.createRadialGradient(d.x - 9, d.y - 10, 2, d.x, d.y, 27);
+    c.forEach((col, i) => f.addColorStop(i / 2, col));
+    g.fillStyle = f; g.beginPath(); g.arc(d.x, d.y, 27, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.font = "600 16px system-ui"; g.fillText(label(d.ion, d.plus), d.x, d.y + 1);
+  }
   function draw() {
-    g.clearRect(0, 0, 360, 440);
-    g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 17px system-ui";
-    (drops || []).forEach(d => {
-      g.fillStyle = d.plus ? css("--primary") : "#2d1b4e";
-      g.beginPath(); g.arc(d.x, d.y, 26, 0, 7); g.fill();
-      g.fillStyle = "#fff"; g.fillText(label(d.ion, d.plus), d.x, d.y);
-    });
-    g.strokeStyle = "#2d1b4e"; g.lineWidth = 4; g.fillStyle = "#fff";
-    g.beginPath(); g.moveTo(x - 46, 378); g.lineTo(x - 40, 432); g.lineTo(x + 40, 432); g.lineTo(x + 46, 378);
-    g.fill(); g.stroke();
-    if (cat) { g.fillStyle = "#2d1b4e"; g.fillText(cup(), x, 408); }
+    const w = cv.clientWidth, k = w * (window.devicePixelRatio || 1) / 360;
+    if (w && cv.width !== Math.round(360 * k)) { cv.width = Math.round(360 * k); cv.height = Math.round(440 * k); }
+    g.setTransform(cv.width / 360, 0, 0, cv.height / 440, 0, 0);
+    const bg = g.createLinearGradient(0, 0, 0, 440);
+    bg.addColorStop(0, "#1c1033"); bg.addColorStop(1, "#3b2463");
+    g.fillStyle = bg; g.fillRect(0, 0, 360, 440);
+    g.strokeStyle = "rgba(255,255,255,.05)"; g.lineWidth = 1;
+    for (let i = 30; i < 440; i += 30) { g.beginPath(); g.moveTo(0, i); g.lineTo(360, i); g.moveTo(i, 0); g.lineTo(i, 440); g.stroke(); }
+    g.textAlign = "center"; g.textBaseline = "middle";
+    (drops || []).forEach(ball);
+    // стаклена чаша
+    const fill = cat ? Math.min(46, 12 + 6 * (nc + na)) : 12;
+    g.fillStyle = "rgba(167,139,250,.35)"; g.fillRect(x - 43, 431 - fill, 86, fill);
+    g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 2.5; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(x - 52, 372); g.lineTo(x - 45, 378); g.lineTo(x - 45, 426);
+    g.quadraticCurveTo(x - 45, 433, x - 38, 433); g.lineTo(x + 38, 433);
+    g.quadraticCurveTo(x + 45, 433, x + 45, 426); g.lineTo(x + 45, 378); g.lineTo(x + 52, 372); g.stroke();
+    if (!cat) return;
+    const q = charge();
+    g.fillStyle = "#fff"; g.font = "600 13px system-ui"; g.fillText(ions(), x, 397);
+    g.font = "12px system-ui"; g.fillStyle = q > 0 ? "#fdba74" : "#5eead4";
+    g.fillText("полнеж " + (q > 0 ? "+" : q < 0 ? "−" : "") + Math.abs(q), x, 418);
   }
   function loop(t) {
     if (!running) return draw();
@@ -112,5 +131,6 @@
   cv.addEventListener("keydown", e => { if (e.key.startsWith("Arrow")) { keys[e.key] = true; e.preventDefault(); } });
   cv.addEventListener("keyup", e => keys[e.key] = false);
   cv.addEventListener("blur", () => keys = {});
+  new ResizeObserver(() => { if (!running) draw(); }).observe(cv);
   done = 0; hud(); $("msg").textContent = "Состави неутрално соединение од јоните што паѓаат. Имаш три животи."; draw();
 })();

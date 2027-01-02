@@ -16,7 +16,7 @@
   root.innerHTML = `<div class="io-box"><button type="button" class="io-x" aria-label="Затвори" hidden>✕</button><div class="quiz-meta"><span id="io-score"></span><span id="io-lives"></span></div>
     <p id="io-msg" aria-live="polite" style="min-height:3.2em;margin:8px 0;text-align:center"></p>
     <canvas width="360" height="440" tabindex="0" aria-label="Поле за игра: движи ја чашата со стрелките или со прст" style="display:block;width:min(100%,560px,calc((100vh - 130px) * 0.818));aspect-ratio:360/440;margin:0 auto;border-radius:18px;box-shadow:0 12px 32px rgba(45,27,78,.28);touch-action:none"></canvas>
-    <p style="text-align:center"><button type="button" class="btn" id="io-start">▶ Почни</button></p><div id="io-end" hidden></div></div><style>.io-full{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--bg);padding:8px}.io-full .io-box{max-width:560px;margin:0 auto;text-align:center}.io-full .quiz-meta{padding-right:44px;font-size:1.05rem}.io-x{position:fixed;top:6px;right:8px;z-index:1;border:0;background:none;color:inherit;font-size:1.5rem;cursor:pointer}#io-end{padding:32px 20px;border-radius:18px;background:linear-gradient(#1c1033,#3b2463);color:#fff;text-align:center}#io-end strong{display:block;font-size:4rem;line-height:1.2;color:#fdba74}</style>`;
+    <p style="text-align:center"><button type="button" class="btn" id="io-start">▶ Почни</button></p><div id="io-end" hidden></div></div><style>#ioni-root.io-full{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--bg);padding:8px;margin:0;width:100%;max-width:none;border:0;border-radius:0;box-shadow:none}.io-full .io-box{max-width:560px;margin:0 auto;text-align:center}.io-full .quiz-meta{padding-right:44px;font-size:1.05rem}.io-x{position:fixed;top:6px;right:8px;z-index:1;border:0;background:none;color:inherit;font-size:1.5rem;cursor:pointer}#io-end{padding:32px 20px;border-radius:18px;background:linear-gradient(#1c1033,#3b2463);color:#fff;text-align:center}#io-end strong{display:block;font-size:4rem;line-height:1.2;color:#fdba74}</style>`;
   const box = root.querySelector(".io-box"), close = root.querySelector(".io-x");
   let made = [];
   function screen(play) { cv.hidden = !play; $("msg").hidden = !play; $("end").hidden = play; }
@@ -38,9 +38,8 @@
     $("lives").textContent = "❤️".repeat(lives);
   }
   function cup() { return part(cat, nc) + (an ? part(an, na) : ""); }
-  const ions = () => (nc > 1 ? nc + " " : "") + label(cat, true) + (an ? "  +  " + (na > 1 ? na + " " : "") + label(an) : "");
   const charge = () => nc * cat[1] - (an ? na * an[1] : 0);
-  function say(t) { $("msg").innerHTML = t + `<br><small>Во чашата: ${ions()}</small>`; }
+  function say(t) { $("msg").innerHTML = t ; }
   function lose(why) {
     lives--; hud();
     if (lives > 0) return say("❌ " + why);
@@ -83,8 +82,8 @@
     const c = d.plus ? ["#ffd0a8", "#ea580c", "#9a3412"] : ["#b5f3ea", "#0d9488", "#115e59"];
     const f = g.createRadialGradient(d.x - 9, d.y - 10, 2, d.x, d.y, 27);
     c.forEach((col, i) => f.addColorStop(i / 2, col));
-    g.fillStyle = f; g.beginPath(); g.arc(d.x, d.y, 27, 0, 7); g.fill();
-    g.fillStyle = "#fff"; g.font = "600 16px system-ui"; g.fillText(label(d.ion, d.plus), d.x, d.y + 1);
+    g.fillStyle = f; g.beginPath(); g.arc(d.x, d.y, 30, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.font = "600 19px system-ui"; g.fillText(label(d.ion, d.plus), d.x, d.y + 1);
   }
   function draw() {
     const w = cv.clientWidth, k = w * (window.devicePixelRatio || 1) / 360;
@@ -106,9 +105,12 @@
     g.quadraticCurveTo(x + 30, 433, x + 30, 427); g.lineTo(x + 30, 382); g.lineTo(x + 36, 376); g.stroke();
     if (!cat) return;
     const q = charge();
-    g.fillStyle = "#fff"; g.font = "600 18px system-ui"; g.fillText(ions(), 180, 20, 340);
-    g.fillStyle = q > 0 ? "#fdba74" : "#5eead4";
-    g.fillText((q > 0 ? "+" : q < 0 ? "−" : "") + Math.abs(q), x, 410);
+    g.font = "600 14px system-ui"; g.fillStyle = q > 0 ? "#fdba74" : "#5eead4";
+    g.fillText("уште полнеж: " + (q > 0 ? "−" : q < 0 ? "+" : "") + Math.abs(q), 180, 18);
+    g.fillStyle = "#fff"; g.font = "700 17px system-ui";
+    const lines = [(nc > 1 ? nc + " " : "") + label(cat, true)];
+    if (an) lines.push((na > 1 ? na + " " : "") + label(an));
+    lines.forEach((l, i) => g.fillText(l, x, (an ? 396 : 408) + i * 23, 56));
   }
   function loop(t) {
     if (!running) return draw();

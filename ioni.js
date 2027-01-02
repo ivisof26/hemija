@@ -15,7 +15,7 @@
 
   root.innerHTML = `<div class="quiz-meta"><span id="io-score"></span><span id="io-lives"></span></div>
     <p id="io-msg" aria-live="polite" style="min-height:3.2em;margin:8px 0;text-align:center"></p>
-    <canvas width="360" height="440" tabindex="0" aria-label="Поле за игра: движи ја чашата со стрелките или со прст" style="display:block;width:100%;max-width:440px;aspect-ratio:360/440;margin:0 auto;border-radius:18px;box-shadow:0 12px 32px rgba(45,27,78,.28);touch-action:none"></canvas>
+    <canvas width="360" height="440" tabindex="0" aria-label="Поле за игра: движи ја чашата со стрелките или со прст" style="display:block;width:min(100%,440px,max(240px,calc((100vh - 220px) * 0.818)));aspect-ratio:360/440;margin:0 auto;border-radius:18px;box-shadow:0 12px 32px rgba(45,27,78,.28);touch-action:none"></canvas>
     <p style="text-align:center"><button type="button" class="btn" id="io-start">▶ Почни</button></p>`;
   const cv = root.querySelector("canvas"), g = cv.getContext("2d");
   const $ = id => root.querySelector("#io-" + id);
@@ -108,7 +108,7 @@
     if (!running) return draw();
     const dt = Math.min((t - last) / 1000, .05); last = t;
     if (cv.offsetParent) {
-      x = Math.max(46, Math.min(314, x + ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 300 * dt));
+      x = Math.max(55, Math.min(305, x + ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 300 * dt));
       const speed = 85 + 15 * Math.floor(done / 3);
       if ((wait -= dt) <= 0) { spawn(); wait = 95 / speed; }
       for (const d of [...drops]) {
@@ -123,10 +123,10 @@
   $("start").addEventListener("click", () => {
     score = 0; lives = 3; done = 0; x = 180; wait = 0; newCation(); hud();
     say("Фаќај јони додека соединението не стане неутрално.");
-    $("start").hidden = true; running = true; cv.focus({ preventScroll: true });
+    $("start").hidden = true; running = true; cv.focus({ preventScroll: true }); cv.scrollIntoView({ block: "center" });
     last = performance.now(); requestAnimationFrame(loop);
   });
-  const move = e => { const r = cv.getBoundingClientRect(); x = Math.max(46, Math.min(314, (e.clientX - r.left) * 360 / r.width)); };
+  const move = e => { const r = cv.getBoundingClientRect(); x = Math.max(55, Math.min(305, (e.clientX - r.left) * 360 / r.width)); };
   cv.addEventListener("pointermove", move); cv.addEventListener("pointerdown", move);
   cv.addEventListener("keydown", e => { if (e.key.startsWith("Arrow")) { keys[e.key] = true; e.preventDefault(); } });
   cv.addEventListener("keyup", e => keys[e.key] = false);

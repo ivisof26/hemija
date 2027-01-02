@@ -13,14 +13,20 @@
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
   const pick = a => a[Math.floor(Math.random() * a.length)];
 
-  root.innerHTML = `<div class="quiz-meta"><span id="io-score"></span><span id="io-lives"></span></div>
+  root.innerHTML = `<div class="io-box"><button type="button" class="io-x" aria-label="Затвори" hidden>✕</button><div class="quiz-meta"><span id="io-score"></span><span id="io-lives"></span></div>
     <p id="io-msg" aria-live="polite" style="min-height:3.2em;margin:8px 0;text-align:center"></p>
-    <canvas width="360" height="440" tabindex="0" aria-label="Поле за игра: движи ја чашата со стрелките или со прст" style="display:block;width:min(100%,440px,max(240px,calc((100vh - 220px) * 0.818)));aspect-ratio:360/440;margin:0 auto;border-radius:18px;box-shadow:0 12px 32px rgba(45,27,78,.28);touch-action:none"></canvas>
-    <p style="text-align:center"><button type="button" class="btn" id="io-start">▶ Почни</button></p>`;
+    <canvas width="360" height="440" tabindex="0" aria-label="Поле за игра: движи ја чашата со стрелките или со прст" style="display:block;width:min(100%,560px,calc((100vh - 130px) * 0.818));aspect-ratio:360/440;margin:0 auto;border-radius:18px;box-shadow:0 12px 32px rgba(45,27,78,.28);touch-action:none"></canvas>
+    <p style="text-align:center"><button type="button" class="btn" id="io-start">▶ Почни</button></p><div id="io-end" hidden></div></div><style>.io-full{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--bg);padding:8px}.io-full .io-box{max-width:560px;margin:0 auto;text-align:center}.io-full .quiz-meta{padding-right:44px;font-size:1.05rem}.io-x{position:fixed;top:6px;right:8px;z-index:1;border:0;background:none;color:inherit;font-size:1.5rem;cursor:pointer}#io-end{padding:32px 20px;border-radius:18px;background:linear-gradient(#1c1033,#3b2463);color:#fff;text-align:center}#io-end strong{display:block;font-size:4rem;line-height:1.2;color:#fdba74}</style>`;
+  const box = root.querySelector(".io-box"), close = root.querySelector(".io-x");
+  let made = [];
+  function screen(play) { cv.hidden = !play; $("msg").hidden = !play; $("end").hidden = play; }
+  function quit() { running = false; keys = {}; root.classList.remove("io-full"); close.hidden = true; document.body.style.overflow = ""; screen(true); $("start").hidden = false; draw(); }
+  close.addEventListener("click", quit);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("io-full")) quit(); });
   const cv = root.querySelector("canvas"), g = cv.getContext("2d");
   const $ = id => root.querySelector("#io-" + id);
   let x = 180, drops, score = 0, lives = 3, done, cat, an, nc, running = false, last = 0, wait = 0, keys = {};
-  let best = 0;
+  let best = 0, frame = 0;
   try { best = +localStorage.getItem("ioni-best") || 0; } catch (e) {}
   let na = 0;
 
@@ -38,9 +44,9 @@
   function lose(why) {
     lives--; hud();
     if (lives > 0) return say("❌ " + why);
-    running = false;
-    $("msg").innerHTML = `Крај на играта. ${why}<br>Освои <b>${score}</b> поени.`;
-    $("start").textContent = "🔄 Играј пак"; $("start").hidden = false;
+    running = false; screen(false);
+    $("end").innerHTML = `<h3>Крај на играта</h3><strong>${score}</strong><p>поени (рекорд: ${best})</p><p>${why}</p><p>${made.length ? "Составени соединенија: <b>" + made.join(", ") + "</b>" : "Овој пат немаше составено соединение."}</p><button type="button" class="btn">🔄 Играј пак</button>`;
+    $("end").querySelector("button").addEventListener("click", start);
   }
   function caught(d) {
     if (d.plus) {
@@ -57,7 +63,7 @@
     }
     if (an && nc === need(an)[0] && na === need(an)[1]) {
       const msg = `✅ <b>${cup()}</b>, ${cat[2]} ${an[2]}!`;
-      score += 10 * (nc + na); done++;
+      score += 10 * (nc + na); done++; made.push(cup());
       if (score > best) { best = score; try { localStorage.setItem("ioni-best", best); } catch (e) {} }
       newCation(); hud(); say(msg);
     } else say("Продолжи, соединението уште не е неутрално.");
@@ -93,40 +99,42 @@
     (drops || []).forEach(ball);
     // стаклена чаша
     const fill = cat ? Math.min(46, 12 + 6 * (nc + na)) : 12;
-    g.fillStyle = "rgba(167,139,250,.35)"; g.fillRect(x - 43, 431 - fill, 86, fill);
+    g.fillStyle = "rgba(167,139,250,.35)"; g.fillRect(x - 28, 431 - fill, 56, fill);
     g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 2.5; g.lineJoin = "round";
-    g.beginPath(); g.moveTo(x - 52, 372); g.lineTo(x - 45, 378); g.lineTo(x - 45, 426);
-    g.quadraticCurveTo(x - 45, 433, x - 38, 433); g.lineTo(x + 38, 433);
-    g.quadraticCurveTo(x + 45, 433, x + 45, 426); g.lineTo(x + 45, 378); g.lineTo(x + 52, 372); g.stroke();
+    g.beginPath(); g.moveTo(x - 36, 376); g.lineTo(x - 30, 382); g.lineTo(x - 30, 427);
+    g.quadraticCurveTo(x - 30, 433, x - 24, 433); g.lineTo(x + 24, 433);
+    g.quadraticCurveTo(x + 30, 433, x + 30, 427); g.lineTo(x + 30, 382); g.lineTo(x + 36, 376); g.stroke();
     if (!cat) return;
     const q = charge();
-    g.fillStyle = "#fff"; g.font = "600 13px system-ui"; g.fillText(ions(), x, 397);
-    g.font = "12px system-ui"; g.fillStyle = q > 0 ? "#fdba74" : "#5eead4";
-    g.fillText("полнеж " + (q > 0 ? "+" : q < 0 ? "−" : "") + Math.abs(q), x, 418);
+    g.fillStyle = "#fff"; g.font = "600 18px system-ui"; g.fillText(ions(), 180, 20, 340);
+    g.fillStyle = q > 0 ? "#fdba74" : "#5eead4";
+    g.fillText((q > 0 ? "+" : q < 0 ? "−" : "") + Math.abs(q), x, 410);
   }
   function loop(t) {
     if (!running) return draw();
     const dt = Math.min((t - last) / 1000, .05); last = t;
     if (cv.offsetParent) {
-      x = Math.max(55, Math.min(305, x + ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 300 * dt));
+      x = Math.max(38, Math.min(322, x + ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 300 * dt));
       const speed = 85 + 15 * Math.floor(done / 3);
-      if ((wait -= dt) <= 0) { spawn(); wait = 95 / speed; }
+      if ((wait -= dt) <= 0) { spawn(); wait = 150 / speed; }
       for (const d of [...drops]) {
         if (!running || !drops.includes(d)) continue;
         const before = d.y; d.y += speed * dt;
-        const hit = before < 372 && d.y >= 372 && Math.abs(d.x - x) < 55;
+        const hit = before < 372 && d.y >= 372 && Math.abs(d.x - x) < 40;
         if (hit || d.y > 470) { drops.splice(drops.indexOf(d), 1); if (hit) caught(d); }
       }
     }
-    draw(); requestAnimationFrame(loop);
+    draw(); frame = requestAnimationFrame(loop);
   }
-  $("start").addEventListener("click", () => {
+  $("start").addEventListener("click", start);
+  function start() {
+    made = []; root.classList.add("io-full"); close.hidden = false; document.body.style.overflow = "hidden"; screen(true);
     score = 0; lives = 3; done = 0; x = 180; wait = 0; newCation(); hud();
     say("Фаќај јони додека соединението не стане неутрално.");
-    $("start").hidden = true; running = true; cv.focus({ preventScroll: true }); cv.scrollIntoView({ block: "center" });
-    last = performance.now(); requestAnimationFrame(loop);
-  });
-  const move = e => { const r = cv.getBoundingClientRect(); x = Math.max(55, Math.min(305, (e.clientX - r.left) * 360 / r.width)); };
+    $("start").hidden = true; running = true; cv.focus({ preventScroll: true }); root.scrollTop = 0;
+    last = performance.now(); cancelAnimationFrame(frame); frame = requestAnimationFrame(loop);
+  }
+  const move = e => { const r = cv.getBoundingClientRect(); x = Math.max(38, Math.min(322, (e.clientX - r.left) * 360 / r.width)); };
   cv.addEventListener("pointermove", move); cv.addEventListener("pointerdown", move);
   cv.addEventListener("keydown", e => { if (e.key.startsWith("Arrow")) { keys[e.key] = true; e.preventDefault(); } });
   cv.addEventListener("keyup", e => keys[e.key] = false);

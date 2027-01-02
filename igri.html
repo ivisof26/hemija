@@ -57,6 +57,7 @@
         <button class="tab" role="tab" id="tab-ezero" data-tab="ezero" aria-selected="false" aria-controls="panel-ezero" type="button">🌊 Езеро</button>
         <button class="tab" role="tab" id="tab-krstozbor" data-tab="krstozbor" aria-selected="false" aria-controls="panel-krstozbor" type="button">🧩 Крстозбор</button>
   <button class="tab" role="tab" id="tab-ioni" data-tab="ioni" aria-selected="false" aria-controls="panel-ioni" type="button">⚡ Јони</button>
+  <button class="tab" role="tab" id="tab-begstvo" data-tab="begstvo" aria-selected="false" aria-controls="panel-begstvo" type="button">🚪 Бегство</button>
       </div>
 
       <div class="tab-panel" id="panel-anagram" role="tabpanel">
@@ -153,6 +154,11 @@
         <p class="section-sub">Движи ја чашата и состави неутрално соединение.</p>
         <div class="quiz" id="ioni-root"></div>
       </div>
+      <div class="tab-panel" id="panel-begstvo" role="tabpanel" hidden>
+        <h3 class="game-title">Лабораториско бегство</h3>
+        <p class="section-sub">Реши ги задачите и отклучи ја вратата.</p>
+        <div class="quiz" id="beg-root"></div>
+      </div>
     </section>
 
   </main>
@@ -190,6 +196,7 @@
     })();
   </script>
   <script src="ioni.js"></script>
+  <script src="begstvo.js"></script>
   <script src="app.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
   <script src="mobile.js"></script>
